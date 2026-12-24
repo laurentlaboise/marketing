@@ -2639,13 +2639,12 @@ src="https://www.facebook.com/tr?id=870830501505334&ev=PageView&noscript=1"
                     const paygoText = plan.pay_as_you_go_text || '';
                     const discount = Number(plan.annual_discount_pct != null ? plan.annual_discount_pct : 20) || 0;
                     const planName = escapeHtml(plan.name);
+                    const planSlug = escapeHtml(plan.slug || plan.name);
                     const planPrice = Number(plan.price) || 0;
-                    // Prefer consultation modal with plan prefill over bare # links.
-                    // The button's portal redirect is bound post-render from
-                    // data-plan (no inline onclick — plan names are admin input).
-                    const ctaHtml = (ctaUrl && ctaUrl !== '#' && !/^#$/.test(ctaUrl))
+                    const affiliateCta = /affiliate-sales/i.test(ctaUrl);
+                    const ctaHtml = affiliateCta
                         ? `<a href="${escapeHtml(ctaUrl)}" class="btn btn-accent" data-plan="${planName}" data-price="${planPrice}" style="margin-top:auto;">${ctaText}</a>`
-                        : `<button type="button" class="btn btn-accent" data-plan="${planName}" data-price="${planPrice}" style="margin-top:auto;">${ctaText}</button>`;
+                        : `<button type="button" class="btn btn-accent" data-plan="${planSlug}" data-price="${planPrice}" style="margin-top:auto;">${ctaText}</button>`;
 
                     // Never surface admin “retail range” jargon on customer cards
                     let tagline = (plan.description || '').trim();
