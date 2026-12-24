@@ -192,7 +192,7 @@
                   </button>
                 </div>
               </div>
-              <p class="form-help" style="margin: 0;">Scans the Full Article and auto-creates hyperlinks for glossary terms, SEO terms, and AI tools from your database. First occurrence of each term gets linked.</p>
+              <p class="form-help" style="margin: 0;">Scans the Full Article and inserts internal links to matching glossary terms, SEO terms, AI tools, other articles, and site pages such as content creation, the affiliate program, and automations. First occurrence of each phrase gets linked.</p>
               <div id="hyperlinkStatus" style="display: none; margin-top: 8px;"></div>
             </div>
 
@@ -792,7 +792,7 @@
           <!-- Auto-Hyperlink Section -->
           <div class="form-section">
             <h3 class="form-section-title"><i class="fas fa-link"></i> Intelligent Hyperlinking</h3>
-            <p class="form-help" style="margin-bottom: 12px;">Automatically scan article content and create hyperlinks for glossary terms, SEO terms, and AI tools from your database.</p>
+            <p class="form-help" style="margin-bottom: 12px;">Automatically scan the Full Article and insert internal links to glossary terms, SEO terms, AI tools, other articles, and site pages.</p>
 
             <div class="publish-hyperlink-controls">
               <div class="hyperlink-button-row">
@@ -3937,7 +3937,9 @@ var textArticleBeforeLinks = null;
 
 function fetchLinkTerms(callback) {
   if (linkTermsCache) return callback(linkTermsCache);
-  fetch('/content/articles/api/link-terms')
+  var slugField = document.getElementById('slug');
+  var excludeSlug = slugField && slugField.value ? encodeURIComponent(slugField.value) : '';
+  fetch('/content/articles/api/link-terms' + (excludeSlug ? ('?exclude_slug=' + excludeSlug) : ''))
     .then(function(r) { return r.json(); })
     .then(function(data) {
       linkTermsCache = data;
@@ -3945,7 +3947,7 @@ function fetchLinkTerms(callback) {
     })
     .catch(function(err) {
       console.error('Failed to fetch link terms:', err);
-      callback({ glossary: [], seo_terms: [], ai_tools: [] });
+      callback({ glossary: [], seo_terms: [], ai_tools: [], articles: [], pages: [] });
     });
 }
 
@@ -3954,7 +3956,7 @@ function escapeRegex(str) {
 }
 
 function hyperlinkContent(htmlContent, terms) {
-  var details = { glossary: 0, seo: 0, 'ai-tool': 0 };
+  var details = { glossary: 0, seo: 0, 'ai-tool': 0, article: 0, page: 0 };
   if (!terms || !htmlContent) return { html: htmlContent, count: 0, details: details };
 
   // Longest term first so "technical SEO" beats "SEO"; unlinkable entries
@@ -3962,7 +3964,9 @@ function hyperlinkContent(htmlContent, terms) {
   var allTerms = [].concat(
     terms.glossary || [],
     terms.seo_terms || [],
-    terms.ai_tools || []
+    terms.ai_tools || [],
+    terms.articles || [],
+    terms.pages || []
   ).filter(function(t) { return t.term && t.term.length >= 3 && t.link; })
    .sort(function(a, b) { return b.term.length - a.term.length; });
 
@@ -4052,8 +4056,8 @@ function autoHyperlinkField(fieldId, statusId) {
     var result = hyperlinkContent(content, terms);
     field.value = result.html;
 
-    var totalTerms = (terms.glossary || []).length + (terms.seo_terms || []).length + (terms.ai_tools || []).length;
-    statusEl.innerHTML = '<div style="padding: 10px; background: #d4edda; border: 1px solid #28a745; border-radius: var(--radius, 6px); font-size: 13px; color: #155724;"><i class="fas fa-check-circle"></i> Linked <strong>' + result.count + '</strong> terms (Glossary: ' + result.details.glossary + ', SEO: ' + result.details.seo + ', AI Tools: ' + result.details['ai-tool'] + ') from ' + totalTerms + ' available terms.</div>';
+    var totalTerms = (terms.glossary || []).length + (terms.seo_terms || []).length + (terms.ai_tools || []).length + (terms.articles || []).length + (terms.pages || []).length;
+    statusEl.innerHTML = '<div style="padding: 10px; background: #d4edda; border: 1px solid #28a745; border-radius: var(--radius, 6px); font-size: 13px; color: #155724;"><i class="fas fa-check-circle"></i> Linked <strong>' + result.count + '</strong> phrases (Glossary: ' + result.details.glossary + ', SEO: ' + result.details.seo + ', AI Tools: ' + result.details['ai-tool'] + ', Articles: ' + result.details.article + ', Pages: ' + result.details.page + ') from ' + totalTerms + ' available targets.</div>';
 
     formDirty = true;
     document.getElementById('unsavedBadge').style.display = 'inline-flex';
@@ -4077,7 +4081,7 @@ function autoHyperlinkAll() {
     textField.value = textResult.html;
 
     var totalLinked = textResult.count;
-    var totalTerms = (terms.glossary || []).length + (terms.seo_terms || []).length + (terms.ai_tools || []).length;
+    var totalTerms = (terms.glossary || []).length + (terms.seo_terms || []).length + (terms.ai_tools || []).length + (terms.articles || []).length + (terms.pages || []).length;
 
     // Show stats
     var statsEl = document.getElementById('pubHyperlinkStats');
@@ -4087,6 +4091,8 @@ function autoHyperlinkAll() {
       '<div class="hyperlink-stat-item"><i class="fas fa-book"></i> Glossary: <span class="stat-count">' + textResult.details.glossary + '</span></div>' +
       '<div class="hyperlink-stat-item"><i class="fas fa-search"></i> SEO Terms: <span class="stat-count">' + textResult.details.seo + '</span></div>' +
       '<div class="hyperlink-stat-item"><i class="fas fa-robot"></i> AI Tools: <span class="stat-count">' + textResult.details['ai-tool'] + '</span></div>' +
+      '<div class="hyperlink-stat-item"><i class="fas fa-newspaper"></i> Articles: <span class="stat-count">' + textResult.details.article + '</span></div>' +
+      '<div class="hyperlink-stat-item"><i class="fas fa-file"></i> Pages: <span class="stat-count">' + textResult.details.page + '</span></div>' +
       '<div class="hyperlink-stat-item"><i class="fas fa-database"></i> Available: <span class="stat-count">' + totalTerms + '</span></div>';
 
     // Show undo button

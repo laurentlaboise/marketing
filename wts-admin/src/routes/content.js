@@ -40,6 +40,7 @@ const { articleBodyForAi, truncateArticleBodyForAi } = require('../lib/article-a
 const { publishBlockedReason } = require('../lib/article-adsense-gate');
 const { syncArticleKeywordLinks } = require('../lib/article-keyword-sync');
 const { rewriteSiteUrl } = require('../lib/canonical-site-url');
+const interlinkLib = require('../lib/interlink');
 
 // The teaser is derived data; an article is savable as long as there is a
 // real body (Full Article) or Content Labels to regenerate the teaser from.
@@ -300,14 +301,73 @@ router.post('/articles/ai-analyze-draft', async (req, res) => {
 
 // ==================== ARTICLE CREATOR API ====================
 
-// Fetch all linkable terms (glossary + SEO terms + AI tools) for auto-hyperlinking
+// Fetch all linkable terms for auto-hyperlinking: glossary, SEO terms,
+// AI tools, other published articles, and real site pages (services,
+// affiliate, automations, glossary index). The form button inserts the
+// first mention of each phrase as an internal link in the Full Article.
 router.get('/articles/api/link-terms', async (req, res) => {
   try {
-    const [glossary, seoTerms, aiTools] = await Promise.all([
+    const excludeSlug = String(req.query.exclude_slug || '').trim();
+    const [glossary, seoTerms, aiTools, articles, sitePages] = await Promise.all([
       db.query('SELECT id, term, definition, slug, category FROM glossary ORDER BY LENGTH(term) DESC'),
       db.query('SELECT id, term, short_definition, definition, category, slug, article_link, glossary_link FROM seo_terms ORDER BY LENGTH(term) DESC'),
-      db.query("SELECT id, name, slug, description, category, website_url FROM ai_tools WHERE status = 'active' ORDER BY LENGTH(name) DESC")
+      db.query("SELECT id, name, slug, description, category, website_url FROM ai_tools WHERE status = 'active' ORDER BY LENGTH(name) DESC"),
+      db.query("SELECT id, title, excerpt, slug FROM articles WHERE status = 'published' AND slug IS NOT NULL AND slug <> ''"),
+      db.query(
+        `SELECT id, path, title FROM site_pages
+         WHERE COALESCE(title, '') <> ''
+           AND path <> '/'
+           AND COALESCE(status, 'active') = 'active'
+           AND segments::text <> '{}'
+           AND path NOT LIKE '/checkout/%'
+           AND path NOT LIKE '/company/legal%'`
+      ).catch(() => ({ rows: [] }))
     ]);
+
+    const pageAliases = [
+      { term: 'affiliate program', link: '/en/company/affiliate-sales/', definition: 'Words That Sells affiliate program' },
+      { term: 'affiliate sales', link: '/en/company/affiliate-sales/', definition: 'Words That Sells affiliate program' },
+      { term: 'content creation', link: '/en/digital-marketing-services/content-creation/', definition: 'SEO content creation services' },
+      { term: 'web development', link: '/en/digital-marketing-services/web-development/', definition: 'Web development services' },
+      { term: 'social media management', link: '/en/digital-marketing-services/social-media-management/', definition: 'Social media management services' },
+      { term: 'digital agencies', link: '/en/company/digital-agencies/', definition: 'White-label digital agency program' },
+      { term: 'AI tools', link: '/en/resources/ai-tools/', definition: 'AI tools and automations directory' },
+      { term: 'automations', link: '/en/resources/ai-tools/', definition: 'AI tools and automations directory' },
+      { term: 'glossary', link: '/en/resources/glossary/', definition: 'SEO glossary' },
+      { term: 'AI terms', link: '/en/resources/glossary/', definition: 'SEO glossary' }
+    ];
+
+    // site_pages stores English paths without the /en prefix
+    // (/company/affiliate-sales/). Public article links need /en/...
+    const publicPageLink = (sitePath) => {
+      const p = String(sitePath || '');
+      if (!p) return '';
+      if (p.startsWith('/en/')) return p;
+      return '/en' + (p.startsWith('/') ? p : '/' + p);
+    };
+    const decodeTitle = (title) => String(title || '')
+      .replace(/&amp;/g, '&')
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;/g, "'");
+
+    const seenPageLinks = new Set(pageAliases.map((p) => p.term.toLowerCase()));
+    const sitePageTerms = sitePages.rows
+      .map((p) => {
+        const term = interlinkLib.titlePhrase(decodeTitle(p.title));
+        return {
+          id: p.id,
+          term,
+          definition: '',
+          link: publicPageLink(p.path),
+          type: 'page'
+        };
+      })
+      .filter((p) => {
+        if (!p.term || p.term.length < 8 || !p.link) return false;
+        if (/^moved permanently/i.test(p.term)) return false;
+        if (seenPageLinks.has(p.term.toLowerCase())) return false;
+        return !/\/(login|checkout|cart|account|404|privacy|terms|cookie)/i.test(p.link);
+      });
 
     res.json({
       glossary: glossary.rows.map(g => ({
@@ -345,7 +405,19 @@ router.get('/articles/api/link-terms', async (req, res) => {
           caseSensitive: true,
           properNoun: true
         }));
-      })()
+      })(),
+      articles: articles.rows
+        .filter((a) => a.slug !== excludeSlug)
+        .map((a) => ({
+          id: a.id,
+          term: interlinkLib.titlePhrase(a.title),
+          definition: (a.excerpt || '').substring(0, 200),
+          slug: a.slug,
+          link: '/en/articles/' + a.slug + '.html',
+          type: 'article'
+        }))
+        .filter((a) => a.term && a.term.length >= 8),
+      pages: pageAliases.map((p) => ({ ...p, type: 'page' })).concat(sitePageTerms)
     });
   } catch (error) {
     console.error('Link terms fetch error:', error);
@@ -362,7 +434,6 @@ router.get('/articles/api/link-terms', async (req, res) => {
 // headings or existing links, idempotent on re-runs. This is internal
 // linking (site authority + crawl paths + the topic clusters AI search
 // engines read); links FROM other domains can't be manufactured here.
-const interlinkLib = require('../lib/interlink');
 const ARTICLE_UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 // The whole library in one pass: articles, glossary definitions, SEO-term
