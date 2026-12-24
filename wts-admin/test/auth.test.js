@@ -155,24 +155,21 @@ test('export of a non-allow-listed table returns 400', async () => {
 // ---------------------------------------------------------------------------
 
 test('social sign-in: hidden and guarded when unconfigured, live links when configured', async () => {
-  // This file's server booted WITHOUT OAuth credentials: the login page
-  // offers no social buttons (no dead decoration) and the routes bounce
-  // back with a friendly message instead of crashing on an unregistered
-  // passport strategy.
+  // Admin is staff-only. Social buttons stay off, and the old admin
+  // Google/Facebook URLs bounce back to email login even if credentials
+  // exist for the client portal.
   const session = new Session(server.base);
   const page = await session.fetch('/auth/login');
   const html = await page.text();
   assert.ok(!html.includes('social-btn'), 'no social buttons render without credentials');
   const bounce = await session.fetch('/auth/google');
   assert.equal(bounce.status, 302);
-  assert.match(bounce.headers.get('location'), /error=google_not_configured/);
+  assert.match(bounce.headers.get('location'), /error=social_disabled/);
   const fbBounce = await session.fetch('/auth/facebook');
-  assert.match(fbBounce.headers.get('location'), /error=facebook_not_configured/);
-  const withError = await session.fetch('/auth/login?error=google_not_configured');
-  assert.match(await withError.text(), /not configured on this server/);
+  assert.match(fbBounce.headers.get('location'), /error=social_disabled/);
+  const withError = await session.fetch('/auth/login?error=social_disabled');
+  assert.match(await withError.text(), /email and password only/);
 
-  // Admin stays staff-only even when Google/Facebook credentials exist.
-  // Those credentials power the client portal, not the admin login page.
   const oauthServer = await startServer(3209, {
     GOOGLE_CLIENT_ID: 'test-google-id',
     GOOGLE_CLIENT_SECRET: 'test-google-secret',
@@ -185,6 +182,14 @@ test('social sign-in: hidden and guarded when unconfigured, live links when conf
     const html2 = await page2.text();
     assert.ok(!html2.includes('href="/auth/google"'), 'admin login does not offer Google');
     assert.ok(!html2.includes('href="/auth/facebook"'), 'admin login does not offer Facebook');
+    const g = await s2.fetch('/auth/google');
+    assert.equal(g.status, 302);
+    assert.match(g.headers.get('location'), /error=social_disabled/);
+    assert.doesNotMatch(g.headers.get('location'), /accounts\.google\.com/);
+    const f = await s2.fetch('/auth/facebook');
+    assert.equal(f.status, 302);
+    assert.match(f.headers.get('location'), /error=social_disabled/);
+    assert.doesNotMatch(f.headers.get('location'), /facebook\.com/);
   } finally {
     await oauthServer.stop();
   }

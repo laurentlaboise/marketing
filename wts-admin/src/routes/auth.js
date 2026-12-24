@@ -34,13 +34,9 @@ const LOGIN_ERROR_MESSAGES = {
   google_not_configured: 'Google sign-in is not configured on this server. Use email login.',
   facebook_not_configured: 'Facebook sign-in is not configured on this server. Use email login.',
   signup_disabled: 'Account registration is disabled. Contact an administrator for access.',
-  oauth_not_allowed: 'This account is not authorized to access the admin dashboard.'
+  oauth_not_allowed: 'This account is not authorized to access the admin dashboard.',
+  social_disabled: 'Admin sign-in uses email and password only.'
 };
-
-/** True when passport has a registered strategy (env credentials present). */
-function hasOAuthStrategy(name) {
-  return Boolean(passport._strategies && passport._strategies[name]);
-}
 
 function oauthFlags() {
   // Admin is staff-only. Social sign-in belongs on the client portal.
@@ -369,71 +365,13 @@ router.post('/reset-password/:token', [
   }
 });
 
-// Google OAuth — guard when strategy is not registered (missing env secrets).
-// Unregistered strategies throw and used to render a 500 error-page that
-// shared the same flex-row distortion as the legal footer.
-router.get('/google', (req, res, next) => {
-  if (!hasOAuthStrategy('google')) {
-    return res.redirect('/auth/login?error=google_not_configured');
-  }
-  return passport.authenticate('google', { scope: ['profile', 'email'] })(req, res, next);
-});
-
-router.get('/google/callback', (req, res, next) => {
-  if (!hasOAuthStrategy('google')) {
-    return res.redirect('/auth/login?error=google_not_configured');
-  }
-  passport.authenticate('google', (err, user, info) => {
-    if (err) {
-      console.error('Google OAuth error:', err.message || err);
-      return res.redirect('/auth/login?error=google_auth_failed');
-    }
-    if (!user) {
-      const code = info?.message?.includes('not authorized') ? 'oauth_not_allowed' : 'google_auth_failed';
-      return res.redirect(`/auth/login?error=${code}`);
-    }
-    req.logIn(user, (loginErr) => {
-      if (loginErr) {
-        console.error('Google login session error:', loginErr.message || loginErr);
-        return res.redirect('/auth/login?error=google_auth_failed');
-      }
-      req.session.successMessage = 'Welcome!';
-      res.redirect('/dashboard');
-    });
-  })(req, res, next);
-});
-
-// Facebook OAuth
-router.get('/facebook', (req, res, next) => {
-  if (!hasOAuthStrategy('facebook')) {
-    return res.redirect('/auth/login?error=facebook_not_configured');
-  }
-  return passport.authenticate('facebook', { scope: ['email', 'public_profile'] })(req, res, next);
-});
-
-router.get('/facebook/callback', (req, res, next) => {
-  if (!hasOAuthStrategy('facebook')) {
-    return res.redirect('/auth/login?error=facebook_not_configured');
-  }
-  passport.authenticate('facebook', (err, user, info) => {
-    if (err) {
-      console.error('Facebook OAuth error:', err.message || err);
-      return res.redirect('/auth/login?error=facebook_auth_failed');
-    }
-    if (!user) {
-      const code = info?.message?.includes('not authorized') ? 'oauth_not_allowed' : 'facebook_auth_failed';
-      return res.redirect(`/auth/login?error=${code}`);
-    }
-    req.logIn(user, (loginErr) => {
-      if (loginErr) {
-        console.error('Facebook login session error:', loginErr.message || loginErr);
-        return res.redirect('/auth/login?error=facebook_auth_failed');
-      }
-      req.session.successMessage = 'Welcome!';
-      res.redirect('/dashboard');
-    });
-  })(req, res, next);
-});
+// Admin is staff-only: email + password. Social sign-in lives on the
+// client portal (/portal/auth/google and /portal/auth/facebook).
+const rejectAdminSocial = (req, res) => res.redirect('/auth/login?error=social_disabled');
+router.get('/google', rejectAdminSocial);
+router.get('/google/callback', rejectAdminSocial);
+router.get('/facebook', rejectAdminSocial);
+router.get('/facebook/callback', rejectAdminSocial);
 
 // Logout
 router.get('/logout', (req, res) => {
