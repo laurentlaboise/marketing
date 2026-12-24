@@ -14,6 +14,7 @@ const {
   findProductByQrToken,
   stashQrProduct,
   normalizeQrToken,
+  addProductToCart,
 } = require('../lib/portal-qr-cart');
 
 const router = express.Router();
@@ -32,7 +33,7 @@ const PORTAL_BASE = (req) => {
   if (req && typeof req.get === 'function' && req.get('host')) {
     return `${req.protocol}://${req.get('host')}`.replace(/\/$/, '');
   }
-  return (process.env.PORTAL_URL || process.env.APP_ADMIN_URL || 'https://admin.wordsthatsells.com').replace(/\/$/, '');
+  return (process.env.PORTAL_URL || process.env.APP_ADMIN_URL || 'https://marketing-production-c961.up.railway.app').replace(/\/$/, '');
 };
 const TOKEN_TTL_MS = 15 * 60 * 1000;
 
@@ -123,8 +124,31 @@ const requireCustomer = (req, res, next) => {
   return res.redirect('/portal/login');
 };
 
+const PLAN_SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+function stashPendingPlan(req) {
+  const raw = String((req.query && (req.query.plan || req.query.add)) || '').trim().toLowerCase()
+    .replace(/\s+/g, '-');
+  if (PLAN_SLUG_RE.test(raw) && raw.length <= 80) req.session.pendingPlan = raw;
+}
+
+async function consumePendingPlan(req) {
+  const slug = req.session && req.session.pendingPlan;
+  if (!slug || !req.session.customerId) return null;
+  delete req.session.pendingPlan;
+  const product = (await db.query(
+    "SELECT id, slug FROM products WHERE status = 'active' AND (slug = $1 OR LOWER(name) = LOWER($2)) LIMIT 1",
+    [slug, slug.replace(/-/g, ' ')]
+  )).rows[0];
+  if (!product) return null;
+  await addProductToCart(db, req.session.customerId, product.id);
+  return product;
+}
+
 async function redirectAfterLogin(req, res) {
   const dest = await consumeQrAndRedirect(req, db);
+  const added = await consumePendingPlan(req);
+  if (added) return res.redirect('/portal/cart?added=1');
   return res.redirect(dest);
 }
 
@@ -170,6 +194,11 @@ const loginLimiter = rateLimit({
 const socialFlags = () => ({
   googleEnabled: portalOAuthEnabled('google'),
   facebookEnabled: portalOAuthEnabled('facebook'),
+});
+
+router.use((req, res, next) => {
+  stashPendingPlan(req);
+  next();
 });
 
 router.get('/login', async (req, res) => {
@@ -461,6 +490,117 @@ function inferScopeHints(productNames, t) {
   }
   return hints;
 }
+
+router.get('/services', requireCustomer, async (req, res) => {
+  try {
+    const products = (await db.query(
+      `SELECT id, name, slug, description, price, currency, service_page, purchase_mode,
+              pricing_type, product_type, monthly_price, yearly_price, price_unit, is_featured
+         FROM products
+        WHERE status = 'active'
+        ORDER BY is_featured DESC, service_page ASC, name ASC`
+    )).rows;
+    const saved = (await db.query(
+      'SELECT product_id FROM saved_services WHERE customer_id = $1',
+      [req.session.customerId]
+    )).rows;
+    const inCart = new Set(saved.map((r) => String(r.product_id)));
+    res.render('portal/services', {
+      title: req.t('services.title'),
+      products,
+      inCart,
+      added: req.query.added === '1',
+    });
+  } catch (e) {
+    console.error('Portal services error:', e);
+    res.status(500).render('portal/error', {
+      title: req.t('errors.serverErrorTitle'),
+      message: req.t('services.loadError'),
+      code: 500,
+    });
+  }
+});
+
+router.post('/services/:productId/add', requireCustomer, async (req, res) => {
+  try {
+    if (!UUID_RE.test(req.params.productId)) return res.redirect('/portal/services');
+    const product = (await db.query(
+      "SELECT id FROM products WHERE id = $1 AND status = 'active'",
+      [req.params.productId]
+    )).rows[0];
+    if (!product) return res.redirect('/portal/services');
+    await addProductToCart(db, req.session.customerId, product.id);
+    res.redirect('/portal/cart?added=1');
+  } catch (e) {
+    console.error('Portal services add error:', e);
+    res.redirect('/portal/services');
+  }
+});
+
+router.get('/brief', requireCustomer, async (req, res) => {
+  try {
+    const customer = (await db.query(
+      'SELECT name, email, company FROM customers WHERE id = $1',
+      [req.session.customerId]
+    )).rows[0];
+    const orders = (await db.query(
+      `SELECT o.id, o.created_at, p.name AS product_name
+         FROM orders o LEFT JOIN products p ON p.id = o.product_id
+        WHERE o.customer_id = $1
+        ORDER BY o.created_at DESC
+        LIMIT 12`,
+      [req.session.customerId]
+    )).rows;
+    res.render('portal/brief', {
+      title: req.t('brief.title'),
+      customer: customer || {},
+      orders,
+      sent: req.query.sent === '1',
+      error: null,
+    });
+  } catch (e) {
+    console.error('Portal brief error:', e);
+    res.redirect('/portal/workspace');
+  }
+});
+
+router.post('/brief', requireCustomer, async (req, res) => {
+  try {
+    const customer = (await db.query(
+      'SELECT name, email, company FROM customers WHERE id = $1',
+      [req.session.customerId]
+    )).rows[0];
+    const message = String(req.body.message || '').trim().slice(0, 4000);
+    if (!customer || message.length < 8) {
+      return res.status(400).render('portal/brief', {
+        title: req.t('brief.title'),
+        customer: customer || {},
+        orders: [],
+        sent: false,
+        error: req.t('brief.needMessage'),
+      });
+    }
+    await db.query(
+      `INSERT INTO form_submissions (form_type, name, email, company, message, metadata)
+       VALUES ('portal_brief', $1, $2, $3, $4, $5)`,
+      [
+        customer.name || customer.email,
+        customer.email,
+        customer.company || null,
+        message,
+        JSON.stringify({
+          customer_id: req.session.customerId,
+          order_ref: String(req.body.order_ref || '').slice(0, 80),
+          source: 'portal_brief',
+        }),
+      ]
+    );
+    res.redirect('/portal/brief?sent=1');
+  } catch (e) {
+    console.error('Portal brief submit error:', e);
+    res.redirect('/portal/brief');
+  }
+});
 
 router.get('/workspace', requireCustomer, async (req, res) => {
   try {
