@@ -26,10 +26,10 @@ Allow: /
 
 # Prefer the sitemap index (clean Google fetch). Children are also listed
 # so crawlers that ignore indexes still find every surface.
-Sitemap: https://wordsthatsells.website/sitemap-index.xml
-Sitemap: https://wordsthatsells.website/sitemap-google.xml
-Sitemap: https://wordsthatsells.website/sitemap.xml
-Sitemap: https://wordsthatsells.website/sitemap-images.xml
+Sitemap: https://wordsthatsells.com/sitemap-index.xml
+Sitemap: https://wordsthatsells.com/sitemap-google.xml
+Sitemap: https://wordsthatsells.com/sitemap.xml
+Sitemap: https://wordsthatsells.com/sitemap-images.xml
 
 # LLM guidance
 Allow: /llms.txt
