@@ -632,8 +632,8 @@
           </button>
         </form>
 
-        <% var showGoogle = typeof googleEnabled === 'undefined' || googleEnabled; %>
-        <% var showFacebook = typeof facebookEnabled === 'undefined' || facebookEnabled; %>
+        <% var showGoogle = googleEnabled === true; %>
+        <% var showFacebook = facebookEnabled === true; %>
         <% if (showGoogle || showFacebook) { %>
         <div class="al-divider"><span>or continue with</span></div>
         <div class="al-social">

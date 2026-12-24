@@ -43,9 +43,10 @@ function hasOAuthStrategy(name) {
 }
 
 function oauthFlags() {
+  // Admin is staff-only. Social sign-in belongs on the client portal.
   return {
-    googleEnabled: hasOAuthStrategy('google'),
-    facebookEnabled: hasOAuthStrategy('facebook')
+    googleEnabled: false,
+    facebookEnabled: false
   };
 }
 

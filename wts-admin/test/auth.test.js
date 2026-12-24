@@ -171,8 +171,8 @@ test('social sign-in: hidden and guarded when unconfigured, live links when conf
   const withError = await session.fetch('/auth/login?error=google_not_configured');
   assert.match(await withError.text(), /not configured on this server/);
 
-  // A server WITH credentials renders the buttons as real links that hand
-  // off to the provider's consent screen.
+  // Admin stays staff-only even when Google/Facebook credentials exist.
+  // Those credentials power the client portal, not the admin login page.
   const oauthServer = await startServer(3209, {
     GOOGLE_CLIENT_ID: 'test-google-id',
     GOOGLE_CLIENT_SECRET: 'test-google-secret',
@@ -183,14 +183,8 @@ test('social sign-in: hidden and guarded when unconfigured, live links when conf
     const s2 = new Session(oauthServer.base);
     const page2 = await s2.fetch('/auth/login');
     const html2 = await page2.text();
-    assert.ok(html2.includes('href="/auth/google"'), 'Google button is a real link');
-    assert.ok(html2.includes('href="/auth/facebook"'), 'Facebook button is a real link');
-    const g = await s2.fetch('/auth/google');
-    assert.equal(g.status, 302);
-    assert.match(g.headers.get('location'), /accounts\.google\.com/, 'Google hand-off starts');
-    const f = await s2.fetch('/auth/facebook');
-    assert.equal(f.status, 302);
-    assert.match(f.headers.get('location'), /facebook\.com/, 'Facebook hand-off starts');
+    assert.ok(!html2.includes('href="/auth/google"'), 'admin login does not offer Google');
+    assert.ok(!html2.includes('href="/auth/facebook"'), 'admin login does not offer Facebook');
   } finally {
     await oauthServer.stop();
   }
