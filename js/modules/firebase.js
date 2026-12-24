@@ -1,7 +1,7 @@
 // js/modules/firebase.js
 // Form submissions — sends to WTS Admin backend API
 
-const API_BASE = 'https://admin.wordsthatsells.website/api/public';
+const API_BASE = 'https://marketing-production-c961.up.railway.app/api/public';
 
 /**
  * Detect form_type from the modal title text.
