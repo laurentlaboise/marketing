@@ -5,7 +5,7 @@
   "scripts": {
     "bundle:css": "node scripts/bundle-css.js",
     "normalize:css": "node scripts/bundle-css.js && node scripts/normalize-site-css.js",
-    "build": "node scripts/bundle-css.js && node scripts/normalize-site-css.js && npm run inject:ads && node scripts/inject-footers.js && node scripts/inject-faqs.js && npm run inject:pixel && npm run inject:ga && webpack --mode=production",
+    "build": "node scripts/bundle-css.js && node scripts/normalize-site-css.js && npm run inject:ads && node scripts/inject-footers.js && node scripts/inject-faqs.js && npm run inject:pixel && npm run inject:ga && webpack --mode=production && npm run inject:google-tags",
     "build:webpack": "webpack --mode=production",
     "inject-footers": "node scripts/inject-footers.js",
     "bake:articles": "node generate-seo-articles.js --all && npm run inject:ads",
@@ -17,6 +17,8 @@
     "inject:ga": "node scripts/inject-ga.js",
     "inject:ga:dry": "node scripts/inject-ga.js --dry-run",
     "test:ga": "node --test scripts/inject-ga.test.js",
+    "inject:google-tags": "node scripts/inject-google-tags.js",
+    "test:google-tags": "node --test scripts/inject-google-tags.test.js",
     "generate:ai-tools": "node scripts/generate-ai-tool-pages.js && node scripts/inject-footers.js --source",
     "localize": "node scripts/generate-localized-pages.js",
     "sitemap": "node scripts/generate-sitemap.js",
