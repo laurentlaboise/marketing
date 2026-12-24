@@ -2,22 +2,25 @@ const express = require('express');
 const { ensureAuthenticated } = require('../middleware/auth');
 const db = require('../../database/db');
 const rateLimit = require('express-rate-limit');
+const { loadGoogleDashboardStats } = require('../lib/google-reporting');
 
 const router = express.Router();
 
-// Rate limiting for dashboard routes to prevent abuse/DoS
 const dashboardLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 100, // limit each IP to 100 requests per window
+  windowMs: 15 * 60 * 1000,
+  max: 100,
 });
 
-// Apply rate limiting and authentication to all dashboard routes
 router.use(dashboardLimiter);
 router.use(ensureAuthenticated);
 
-// Main dashboard
+const emptyStats = {
+  articles: 0, aiTools: 0, products: 0, glossary: 0, faqs: 0, seoTerms: 0, images: 0,
+  microsites: 0, drafts: 0, activeSites: 0, unreadNotifications: 0, customers: 0,
+  newSubmissions: 0, pendingOrders: 0, paidOrders: 0, leads: 0
+};
+
 router.get('/', async (req, res) => {
-  // Workers' home is their workspace/hub, not the admin dashboard.
   if (req.user && req.user.role === 'translator') {
     return res.redirect('/translations/workspace');
   }
@@ -25,22 +28,22 @@ router.get('/', async (req, res) => {
     return res.redirect('/workforce/my');
   }
 
-  // Non-admin users get a restricted dashboard without content stats,
-  // activity logs (which include other users' emails) or site data.
   if (!req.user || !['admin', 'superadmin'].includes(req.user.role)) {
     return res.render('dashboard/index', {
       title: 'Dashboard - WTS Admin',
-      stats: { articles: 0, aiTools: 0, products: 0, glossary: 0, seoTerms: 0, images: 0, microsites: 0, drafts: 0, activeSites: 0, unreadNotifications: 0, customers: 0 },
+      stats: emptyStats,
       recentActivity: [],
       recentArticles: [],
+      recentSubmissions: [],
+      recentOrders: [],
       activeMicrosites: [],
+      google: { status: { ga4: { configured: false }, searchConsole: { configured: false }, adsense: { configured: false } } },
       currentPage: 'dashboard',
       error: 'Your account does not have admin access. Contact an administrator to request access.'
     });
   }
 
   try {
-    // Get statistics
     const stats = await Promise.all([
       db.query('SELECT COUNT(*) FROM articles'),
       db.query('SELECT COUNT(*) FROM ai_tools'),
@@ -52,10 +55,14 @@ router.get('/', async (req, res) => {
       db.query("SELECT COUNT(*) FROM articles WHERE status = 'draft'").catch(() => ({ rows: [{ count: 0 }] })),
       db.query("SELECT COUNT(*) FROM microsites WHERE status = 'active'").catch(() => ({ rows: [{ count: 0 }] })),
       db.query("SELECT COUNT(*) FROM notifications WHERE user_id = $1 AND read = false", [req.user.id]).catch(() => ({ rows: [{ count: 0 }] })),
-      db.query('SELECT COUNT(*) FROM customers').catch(() => ({ rows: [{ count: 0 }] }))
+      db.query('SELECT COUNT(*) FROM customers').catch(() => ({ rows: [{ count: 0 }] })),
+      db.query("SELECT COUNT(*) FROM form_submissions WHERE status = 'new'").catch(() => ({ rows: [{ count: 0 }] })),
+      db.query("SELECT COUNT(*) FROM orders WHERE status IN ('pending', 'processing', 'awaiting_payment')").catch(() => ({ rows: [{ count: 0 }] })),
+      db.query("SELECT COUNT(*) FROM orders WHERE status IN ('paid', 'completed', 'succeeded')").catch(() => ({ rows: [{ count: 0 }] })),
+      db.query('SELECT COUNT(*) FROM faqs').catch(() => ({ rows: [{ count: 0 }] })),
+      db.query("SELECT COUNT(*) FROM leads WHERE status = 'new'").catch(() => ({ rows: [{ count: 0 }] }))
     ]);
 
-    // Get recent activity
     const recentActivity = await db.query(`
       SELECT al.*, u.first_name, u.last_name, u.email
       FROM activity_logs al
@@ -64,7 +71,6 @@ router.get('/', async (req, res) => {
       LIMIT 10
     `);
 
-    // Get recent articles
     const recentArticles = await db.query(`
       SELECT id, title, status, created_at
       FROM articles
@@ -72,13 +78,28 @@ router.get('/', async (req, res) => {
       LIMIT 5
     `);
 
-    // Get active microsites
+    const recentSubmissions = await db.query(`
+      SELECT id, form_type, name, email, status, created_at
+      FROM form_submissions
+      ORDER BY created_at DESC
+      LIMIT 6
+    `).catch(() => ({ rows: [] }));
+
+    const recentOrders = await db.query(`
+      SELECT id, customer_name, customer_email, amount, currency, status, created_at
+      FROM orders
+      ORDER BY created_at DESC
+      LIMIT 6
+    `).catch(() => ({ rows: [] }));
+
     const activeMicrosites = await db.query(`
       SELECT id, name, primary_domain, status, deploy_platform, last_deployed_at
       FROM microsites
       ORDER BY updated_at DESC
       LIMIT 4
     `).catch(() => ({ rows: [] }));
+
+    const google = await loadGoogleDashboardStats();
 
     res.render('dashboard/index', {
       title: 'Dashboard - WTS Admin',
@@ -93,28 +114,38 @@ router.get('/', async (req, res) => {
         drafts: parseInt(stats[7].rows[0].count),
         activeSites: parseInt(stats[8].rows[0].count),
         unreadNotifications: parseInt(stats[9].rows[0].count),
-        customers: parseInt(stats[10].rows[0].count)
+        customers: parseInt(stats[10].rows[0].count),
+        newSubmissions: parseInt(stats[11].rows[0].count),
+        pendingOrders: parseInt(stats[12].rows[0].count),
+        paidOrders: parseInt(stats[13].rows[0].count),
+        faqs: parseInt(stats[14].rows[0].count),
+        leads: parseInt(stats[15].rows[0].count)
       },
       recentActivity: recentActivity.rows,
       recentArticles: recentArticles.rows,
+      recentSubmissions: recentSubmissions.rows,
+      recentOrders: recentOrders.rows,
       activeMicrosites: activeMicrosites.rows,
+      google,
       currentPage: 'dashboard'
     });
   } catch (error) {
     console.error('Dashboard error:', error);
     res.render('dashboard/index', {
       title: 'Dashboard - WTS Admin',
-      stats: { articles: 0, aiTools: 0, products: 0, glossary: 0, seoTerms: 0, images: 0, microsites: 0, drafts: 0, activeSites: 0, unreadNotifications: 0, customers: 0 },
+      stats: emptyStats,
       recentActivity: [],
       recentArticles: [],
+      recentSubmissions: [],
+      recentOrders: [],
       activeMicrosites: [],
+      google: { status: { ga4: { configured: false }, searchConsole: { configured: false }, adsense: { configured: false } } },
       currentPage: 'dashboard',
       error: 'Failed to load dashboard data'
     });
   }
 });
 
-// Profile page
 router.get('/profile', (req, res) => {
   res.render('dashboard/profile', {
     title: 'Profile - WTS Admin',
@@ -122,7 +153,6 @@ router.get('/profile', (req, res) => {
   });
 });
 
-// Update profile
 router.post('/profile', async (req, res) => {
   const { firstName, lastName, email } = req.body;
 
@@ -140,7 +170,6 @@ router.post('/profile', async (req, res) => {
   }
 });
 
-// Settings page
 router.get('/settings', (req, res) => {
   res.render('dashboard/settings', {
     title: 'Settings - WTS Admin',

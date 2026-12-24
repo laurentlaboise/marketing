@@ -2,6 +2,9 @@ const express = require('express');
 const db = require('../../database/db');
 const rateLimit = require('express-rate-limit');
 const { isOriginAllowed } = require('../utils/origins');
+const { notifyFormSubmission } = require('../utils/mailer');
+const { rewriteSiteUrl, rewriteMenuTree } = require('../lib/canonical-site-url');
+const { importSubmissionAsLead } = require('../lib/lead-import');
 const { normalizeTiers, normalizePriceOptions } = require('../utils/pricing');
 // Teasers saved before the CTA button was dropped still carry it in the
 // content column; strip it at read time so no consumer renders the button.
@@ -131,7 +134,7 @@ router.get('/articles', async (req, res) => {
       full_article_content: article.text_article || article.content,
       teaser_content: article.content,
       text_article: article.text_article || '',
-      published_url: article.published_url || '',
+      published_url: rewriteSiteUrl(article.published_url || ''),
       article_images: article.article_images || [],
       citations: article.citations || [],
       audio_files: article.audio_files || {},
@@ -158,7 +161,7 @@ router.get('/articles', async (req, res) => {
         twitter_image: article.twitter_image || article.og_image || article.featured_image || '',
         twitter_site: article.twitter_site || '',
         twitter_creator: article.twitter_creator || '',
-        canonical_url: article.canonical_url || article.published_url || '',
+        canonical_url: rewriteSiteUrl(article.canonical_url || article.published_url || ''),
         robots_meta: article.robots_meta || 'index, follow',
         schema_markup: article.schema_markup || null
       }
@@ -207,7 +210,7 @@ router.get('/articles/:slug', async (req, res) => {
       tags: article.tags || [],
       is_published: true,
       featured: article.featured || false,
-      published_url: article.published_url || '',
+      published_url: rewriteSiteUrl(article.published_url || ''),
       // Full body as named: text_article is the canonical article body since
       // the admin split; content holds the short listing teaser card.
       full_article_content: article.text_article || article.content,
@@ -237,7 +240,7 @@ router.get('/articles/:slug', async (req, res) => {
         twitter_image: article.twitter_image || article.og_image || article.featured_image || '',
         twitter_site: article.twitter_site || '',
         twitter_creator: article.twitter_creator || '',
-        canonical_url: article.canonical_url || article.published_url || '',
+        canonical_url: rewriteSiteUrl(article.canonical_url || article.published_url || ''),
         robots_meta: article.robots_meta || 'index, follow',
         schema_markup: article.schema_markup || null
       }
@@ -1131,7 +1134,7 @@ router.get('/menu', async (req, res) => {
       };
     });
 
-    respond(res, buildMenuTree(result.rows));
+    respond(res, rewriteMenuTree(buildMenuTree(result.rows)));
   } catch (error) {
     console.error('Public API - Menu error:', error);
     respond(res, { error: 'Failed to load menu' }, 500);
@@ -1191,20 +1194,20 @@ router.get('/footer', async (req, res) => {
     settingsRows.rows.forEach(r => { s[r.key] = r.value || ''; });
 
     respond(res, {
-      columns: buildMenuTree(columns.rows),
-      legal: buildMenuTree(legal.rows),
+      columns: rewriteMenuTree(buildMenuTree(columns.rows)),
+      legal: rewriteMenuTree(buildMenuTree(legal.rows)),
       social: {
-        instagram: s.footer_social_instagram || '',
-        linkedin: s.footer_social_linkedin || '',
-        facebook: s.footer_social_facebook || '',
-        twitter: s.footer_social_twitter || '',
-        youtube: s.footer_social_youtube || ''
+        instagram: rewriteSiteUrl(s.footer_social_instagram || ''),
+        linkedin: rewriteSiteUrl(s.footer_social_linkedin || ''),
+        facebook: rewriteSiteUrl(s.footer_social_facebook || ''),
+        twitter: rewriteSiteUrl(s.footer_social_twitter || ''),
+        youtube: rewriteSiteUrl(s.footer_social_youtube || '')
       },
       contact: {
         address: s.footer_contact_address || '',
-        maps_url: s.footer_contact_maps_url || '',
+        maps_url: rewriteSiteUrl(s.footer_contact_maps_url || ''),
         whatsapp: s.footer_contact_whatsapp || '',
-        email: s.footer_contact_email || ''
+        email: rewriteSiteUrl(s.footer_contact_email || '')
       },
       copyright: s.footer_copyright || ''
     });
@@ -1656,11 +1659,17 @@ router.post('/submissions', formLimiter, async (req, res) => {
 
     // Insert submission
     const metadataJson = metadata && typeof metadata === 'object' ? JSON.stringify(metadata) : '{}';
-    await db.query(
+    const inserted = await db.query(
       `INSERT INTO form_submissions (form_type, name, email, company, phone, message, metadata)
-       VALUES ($1, $2, $3, $4, $5, $6, $7)`,
+       VALUES ($1, $2, $3, $4, $5, $6, $7)
+       RETURNING id, name, email, company, phone, message`,
       [form_type, name.trim(), email.trim(), company || null, phone || null, message || null, metadataJson]
     );
+    try {
+      await importSubmissionAsLead(db, inserted.rows[0]);
+    } catch (leadError) {
+      console.error('Lead import after form submission failed:', leadError);
+    }
 
     // Create a notification for all admin users
     const typeLabels = {
@@ -1684,6 +1693,20 @@ router.post('/submissions', formLimiter, async (req, res) => {
          VALUES ($1, 'info', $2, $3, '/webdev/submissions')`,
         [admin.id, notifTitle, notifMessage]
       );
+    }
+
+    try {
+      await notifyFormSubmission({
+        form_type,
+        name: name.trim(),
+        email: email.trim(),
+        company: company || '',
+        phone: phone || '',
+        message: message || '',
+        metadata: metadata && typeof metadata === 'object' ? metadata : undefined
+      });
+    } catch (emailError) {
+      console.error('Form notification email failed:', emailError);
     }
 
     respond(res, { success: true, message: 'Submission received. We will be in touch.' });
@@ -1897,6 +1920,26 @@ router.get('/faqs/placements', async (req, res) => {
   } catch (error) {
     console.error('Public API - FAQ placements error:', error);
     respond(res, { error: 'Failed to load FAQ placements' }, 500);
+  }
+});
+
+// Public affiliate catalog for other tools and the website.
+router.get('/affiliates', async (req, res) => {
+  try {
+    const result = await db.query(
+      `SELECT id, name, description, commission_rate, cookie_duration, payout_threshold,
+              affiliate_url, category, status
+       FROM affiliate_solutions
+       WHERE status = 'active'
+       ORDER BY name ASC`
+    );
+    respond(res, result.rows.map((row) => ({
+      ...row,
+      affiliate_url: rewriteSiteUrl(row.affiliate_url || ''),
+    })));
+  } catch (error) {
+    console.error('Public API - Affiliates error:', error);
+    respond(res, { error: 'Failed to load affiliates' }, 500);
   }
 });
 

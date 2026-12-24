@@ -118,22 +118,23 @@
       <div class="card-body">
         <% if (images.length > 0) { %>
 
-          <!-- Bulk Action Bar (hidden until selection) -->
-          <div id="bulkActionBar" class="bulk-action-bar" style="display: none;">
+          <!-- Bulk Action Bar stays visible so Optimize and SEO are easy to find -->
+          <div id="bulkActionBar" class="bulk-action-bar" style="display: flex;">
             <div class="bulk-action-info">
               <label class="image-select-checkbox" style="margin-right: 8px;">
                 <input type="checkbox" id="selectAllCheckbox" title="Select all">
               </label>
               <span id="bulkSelectedCount">0</span> selected
+              <span style="margin-left: 8px; color: var(--gray-500); font-size: 12px;">Select images, then Optimize size or fill SEO text.</span>
             </div>
             <div class="bulk-action-buttons">
-              <button type="button" class="btn btn-sm btn-primary" onclick="openMoveToFolderModal()">
+              <button type="button" class="btn btn-sm btn-primary" id="bulkMoveBtn" onclick="openMoveToFolderModal()" disabled>
                 <i class="fas fa-folder"></i> Move to Folder
               </button>
-              <button type="button" class="btn btn-sm btn-secondary" onclick="openBulkOptimizeModal()" style="background: var(--success); color: white; border-color: var(--success);">
+              <button type="button" class="btn btn-sm btn-secondary" id="bulkOptimizeBtn" onclick="openBulkOptimizeModal()" style="background: var(--success); color: white; border-color: var(--success);" disabled>
                 <i class="fas fa-compress-arrows-alt"></i> Optimize
               </button>
-              <button type="button" class="btn btn-sm btn-primary" onclick="submitBulkAnalyze()">
+              <button type="button" class="btn btn-sm btn-primary" id="bulkAnalyzeBtn" onclick="submitBulkAnalyze()" disabled>
                 <i class="fas fa-robot"></i> AI: Fill Missing SEO
               </button>
               <button type="button" class="btn btn-sm btn-secondary" onclick="clearSelection()">
@@ -550,7 +551,11 @@ function updateBulkBar() {
   const bar = document.getElementById('bulkActionBar');
   const count = document.getElementById('bulkSelectedCount');
   count.textContent = ids.length;
-  bar.style.display = ids.length > 0 ? 'flex' : 'none';
+  bar.style.display = 'flex';
+  ['bulkMoveBtn', 'bulkOptimizeBtn', 'bulkAnalyzeBtn'].forEach(function(id) {
+    var btn = document.getElementById(id);
+    if (btn) btn.disabled = ids.length === 0;
+  });
 
   // Sync "select all" checkboxes
   const all = document.querySelectorAll('.image-checkbox');

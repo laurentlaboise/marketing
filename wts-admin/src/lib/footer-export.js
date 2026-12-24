@@ -11,6 +11,7 @@
  *                      settings keys 'footer:<slug>:<field>'.
  */
 const db = require('../../database/db');
+const { rewriteSiteUrl } = require('./canonical-site-url');
 
 const SOCIAL_FIELDS = [
   { field: 'social_instagram', icon: 'fab fa-instagram', label: 'Instagram' },
@@ -41,7 +42,7 @@ async function getSettings(prefix) {
 }
 
 function buildSocial(s) {
-  return SOCIAL_FIELDS.filter(f => s[f.field]).map(f => ({ icon: f.icon, href: s[f.field], label: f.label }));
+  return SOCIAL_FIELDS.filter(f => s[f.field]).map(f => ({ icon: f.icon, href: rewriteSiteUrl(s[f.field]), label: f.label }));
 }
 
 function buildContact(s) {
@@ -50,21 +51,24 @@ function buildContact(s) {
     items.push({ icon: 'fas fa-map-marker-alt', text: s.contact_address });
   }
   if (s.contact_maps_url) {
-    items.push({ icon: 'fab fa-google', href: s.contact_maps_url, external: true, text: 'Find us on Google' });
+    items.push({ icon: 'fab fa-google', href: rewriteSiteUrl(s.contact_maps_url), external: true, text: 'Find us on Google' });
   }
   if (s.contact_whatsapp) {
-    const digits = s.contact_whatsapp.replace(/[^0-9]/g, '');
+    let digits = s.contact_whatsapp.replace(/[^0-9]/g, '');
+    if (digits === '02055528034' || digits === '2055528034') digits = '8562055528034';
     let href = 'https://wa.me/' + digits;
     if (s.contact_whatsapp_text) href += '?text=' + encodeURIComponent(s.contact_whatsapp_text);
-    items.push({ icon: 'fab fa-whatsapp', href, external: true, text: s.contact_whatsapp });
+    const waText = (digits === '8562055528034') ? '+856 20 5552 8034' : s.contact_whatsapp;
+    items.push({ icon: 'fab fa-whatsapp', href, external: true, text: waText });
   }
   if (s.contact_email) {
-    let href = 'mailto:' + s.contact_email;
+    const contactEmail = rewriteSiteUrl(s.contact_email);
+    let href = 'mailto:' + contactEmail;
     const params = [];
     if (s.contact_email_subject) params.push('subject=' + encodeURIComponent(s.contact_email_subject));
     if (s.contact_email_body) params.push('body=' + encodeURIComponent(s.contact_email_body));
     if (params.length) href += '?' + params.join('&');
-    items.push({ icon: 'fas fa-envelope', href, external: true, text: s.contact_email });
+    items.push({ icon: 'fas fa-envelope', href, external: true, text: contactEmail });
   }
   return items;
 }
@@ -86,7 +90,7 @@ async function buildColumns(location) {
   return tops.map(col => ({
     heading: col.label,
     links: col._children.map(c => {
-      const link = { text: c.label, href: c.url || '#' };
+      const link = { text: c.label, href: rewriteSiteUrl(c.url) || '#' };
       if (c.open_in_new_tab) link.external = true;
       return link;
     }),
@@ -101,7 +105,7 @@ async function buildLegal(location) {
     [location]
   );
   return r.rows.map(row => {
-    const item = { text: row.label, href: row.url || '#' };
+    const item = { text: row.label, href: rewriteSiteUrl(row.url) || '#' };
     if (row.open_in_new_tab) item.external = true;
     return item;
   });
