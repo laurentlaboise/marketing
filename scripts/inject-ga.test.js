@@ -83,6 +83,8 @@ test('official snippet is the live gtag.js property, not GTM', () => {
   const snip = officialSnippet(MEASUREMENT_ID);
   assert.match(snip, /googletagmanager\.com\/gtag\/js\?id=G-LMRKC1VBBB/);
   assert.match(snip, /gtag\('config', 'G-LMRKC1VBBB'\)/);
+  assert.match(snip, /analytics_storage: 'denied'/);
+  assert.match(snip, /\/js\/google-consent\.js/);
   assert.doesNotMatch(snip, /GTM-/);
   assert.doesNotMatch(snip, /AW-/);
   assert.doesNotMatch(snip, /enable_page_level_ads/);

@@ -37,6 +37,16 @@ jobs:
           test -s dist/ads.txt
           grep -q 'google.com, pub-8300153677207733, DIRECT, f08c47fec0942fa0' dist/ads.txt
 
+      - name: Google measurement tags must ship in Pages artifact
+        run: |
+          test -s dist/js/google-consent.js
+          test -s dist/google644cff5f9ef40d8c.html
+          grep -q 'G-LMRKC1VBBB' dist/en/index.html
+          grep -q 'wts-consent:start' dist/en/index.html
+          grep -q '/js/google-consent.js' dist/en/index.html
+          grep -q 'analytics_storage' dist/en/index.html
+          grep -q 'G-LMRKC1VBBB' dist/en/articles/ai-in-southeast-asia-market-opportunities-and-business-transformation-in-2026.html
+
 
       - name: Upload Artifact for Deployment
         uses: actions/upload-pages-artifact@v5
