@@ -23,7 +23,7 @@ jobs:
       - name: Probe /health (3 attempts, 30s apart)
         id: probe
         run: |
-          URL="https://admin.wordsthatsells.website/health"
+          URL="https://admin.wordsthatsells.com/health"
           for attempt in 1 2 3; do
             # one request: body and status must come from the same response
             code="$(curl -sS -o /tmp/probe_body -w '%{http_code}' --max-time 20 "$URL" || echo 000)"
@@ -65,7 +65,7 @@ jobs:
             if (process.env.PROBE_STATUS === 'down') {
               const body = [
                 'The scheduled health probe failed 3 consecutive attempts against',
-                '`https://admin.wordsthatsells.website/health`.',
+                '`https://admin.wordsthatsells.com/health`.',
                 '',
                 '```',
                 process.env.PROBE_DETAIL || 'no response detail',
