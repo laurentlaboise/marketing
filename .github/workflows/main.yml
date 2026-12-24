@@ -47,11 +47,38 @@ jobs:
           grep -q 'analytics_storage' dist/en/index.html
           grep -q 'G-LMRKC1VBBB' dist/en/articles/ai-in-southeast-asia-market-opportunities-and-business-transformation-in-2026.html
 
+      - name: Prepare the public site GitHub Pages serves
+        run: |
+          rm -rf _site
+          mkdir _site
+          rsync -a \
+            --exclude .git \
+            --exclude node_modules \
+            --exclude wts-admin \
+            --exclude dist \
+            --exclude _site \
+            ./ _site/
+          node scripts/inject-google-tags.js --base _site
+
+      - name: Live Pages files must include Google tags and domain files
+        run: |
+          test "$(cat _site/CNAME)" = "wordsthatsells.com"
+          test -s _site/ads.txt
+          grep -q 'google.com, pub-8300153677207733, DIRECT, f08c47fec0942fa0' _site/ads.txt
+          test -s _site/js/google-consent.js
+          test -s _site/google644cff5f9ef40d8c.html
+          grep -q 'wts-consent:start' _site/en/index.html
+          grep -q '/js/google-consent.js' _site/en/index.html
+          grep -q 'G-LMRKC1VBBB' _site/en/index.html
+          grep -q 'analytics_storage' _site/en/index.html
+          grep -q 'G-LMRKC1VBBB' _site/en/articles/ai-in-southeast-asia-market-opportunities-and-business-transformation-in-2026.html
+          test -d _site/shop
+          test -s _site/workboard.html
 
       - name: Upload Artifact for Deployment
         uses: actions/upload-pages-artifact@v5
         with:
-          path: './dist'
+          path: './_site'
 
       - name: Deploy to GitHub Pages
         id: deployment
