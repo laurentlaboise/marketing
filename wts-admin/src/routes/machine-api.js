@@ -1981,6 +1981,213 @@ router.put('/v1/articles/:idOrSlug', async (req, res) => {
   }
 });
 
+// ── Form submissions (admin inbox) ──────────────────────────────────
+
+const SUBMISSION_STATUSES = ['new', 'reviewed', 'contacted', 'closed'];
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+router.get('/v1', (req, res) => {
+  return ok(res, {
+    service: 'wts-admin-machine-api',
+    version: 'v1',
+    routes: [
+      'GET /v1/health',
+      'GET /v1/pricing',
+      'POST /v1/seed/pricing',
+      'POST /v1/seed/ai-tools',
+      'PUT /v1/pricing/packages/:slug',
+      'PUT /v1/pricing/features/:key',
+      'GET /v1/products',
+      'POST /v1/products/sync-stripe',
+      'POST /v1/products/bulk-update-copy',
+      'POST /v1/products/price-options',
+      'POST /v1/products/bootstrap-logo-options',
+      'GET /v1/affiliate-solutions',
+      'PUT /v1/affiliate-solutions/:name',
+      'GET /v1/footer-settings',
+      'PATCH /v1/footer-settings',
+      'GET /v1/menus',
+      'PATCH /v1/menus/:id',
+      'GET /v1/glossary',
+      'POST /v1/glossary/bulk-upsert',
+      'POST /v1/form-templates/upsert',
+      'GET /v1/form-submissions',
+      'GET /v1/form-submissions/:id',
+      'PATCH /v1/form-submissions/:id',
+      'GET /v1/notifications',
+      'PATCH /v1/notifications/:id',
+      'POST /v1/images/seo-upsert',
+      'POST /v1/images/seo-bulk',
+      'POST /v1/images/archive',
+      'GET /v1/whatsapp/status',
+      'GET /v1/whatsapp/inbox',
+      'POST /v1/whatsapp/send',
+      'GET /v1/articles/:idOrSlug',
+      'POST /v1/articles',
+      'PUT /v1/articles/:idOrSlug',
+    ],
+    automation: {
+      base: '/api/v1',
+      auth: 'Same ADMIN_API_TOKEN as Bearer or x-api-key',
+      covers: [
+        'glossary', 'seo-terms', 'ai-tools', 'guides', 'faqs', 'faq-categories',
+        'leads', 'notifications', 'form-submissions', 'articles', 'images',
+        'products', 'orders', 'customers', 'users',
+      ],
+    },
+  });
+});
+
+router.get('/v1/form-submissions', async (req, res) => {
+  try {
+    const conds = [];
+    const vals = [];
+    let i = 1;
+    if (req.query.status) {
+      conds.push(`status = $${i++}`);
+      vals.push(String(req.query.status));
+    }
+    if (req.query.form_type) {
+      conds.push(`form_type = $${i++}`);
+      vals.push(String(req.query.form_type));
+    }
+    if (req.query.q) {
+      conds.push(`(name ILIKE $${i} OR email ILIKE $${i} OR company ILIKE $${i})`);
+      vals.push(`%${String(req.query.q)}%`);
+      i += 1;
+    }
+    const limit = Math.min(parseInt(req.query.limit, 10) || 50, 200);
+    const offset = Math.max(parseInt(req.query.offset, 10) || 0, 0);
+    const where = conds.length ? `WHERE ${conds.join(' AND ')}` : '';
+    vals.push(limit, offset);
+    const result = await db.query(
+      `SELECT id, form_type, name, email, company, phone, message, status, metadata, created_at, updated_at
+         FROM form_submissions
+         ${where}
+         ORDER BY created_at DESC
+         LIMIT $${i++} OFFSET $${i}`,
+      vals
+    );
+    return ok(res, { count: result.rows.length, submissions: result.rows });
+  } catch (e) {
+    return fail(res, 'Failed to list form submissions: ' + e.message, 500);
+  }
+});
+
+router.get('/v1/form-submissions/:id', async (req, res) => {
+  try {
+    if (!UUID_RE.test(req.params.id)) return fail(res, 'Submission not found', 404);
+    const result = await db.query(
+      `SELECT id, form_type, name, email, company, phone, message, status, metadata, created_at, updated_at
+         FROM form_submissions WHERE id = $1`,
+      [req.params.id]
+    );
+    if (!result.rows.length) return fail(res, 'Submission not found', 404);
+    return ok(res, { submission: result.rows[0] });
+  } catch (e) {
+    return fail(res, 'Failed to load form submission: ' + e.message, 500);
+  }
+});
+
+router.patch('/v1/form-submissions/:id', async (req, res) => {
+  try {
+    if (!UUID_RE.test(req.params.id)) return fail(res, 'Submission not found', 404);
+    const body = req.body || {};
+    const existing = await db.query('SELECT * FROM form_submissions WHERE id = $1', [req.params.id]);
+    if (!existing.rows.length) return fail(res, 'Submission not found', 404);
+
+    const cur = existing.rows[0];
+    let status = cur.status;
+    if (body.status != null) {
+      status = String(body.status);
+      if (!SUBMISSION_STATUSES.includes(status)) {
+        return fail(res, `status must be one of: ${SUBMISSION_STATUSES.join(', ')}`);
+      }
+    }
+
+    let metadata = cur.metadata;
+    if (body.metadata != null) {
+      if (typeof body.metadata !== 'object' || Array.isArray(body.metadata)) {
+        return fail(res, 'metadata must be a JSON object');
+      }
+      metadata = body.metadata;
+    }
+
+    const metadataParam = metadata == null
+      ? '{}'
+      : (typeof metadata === 'string' ? metadata : JSON.stringify(metadata));
+    const result = await db.query(
+      `UPDATE form_submissions
+          SET status = $1,
+              metadata = $2::jsonb,
+              updated_at = CURRENT_TIMESTAMP
+        WHERE id = $3
+        RETURNING id, form_type, name, email, company, phone, message, status, metadata, created_at, updated_at`,
+      [status, metadataParam, req.params.id]
+    );
+    await audit(req, 'form-submissions/patch', req.params.id);
+    return ok(res, { submission: result.rows[0] });
+  } catch (e) {
+    return fail(res, 'Failed to update form submission: ' + e.message, 500);
+  }
+});
+
+// ── Notifications (dashboard bell) ──────────────────────────────────
+
+router.get('/v1/notifications', async (req, res) => {
+  try {
+    const conds = [];
+    const vals = [];
+    let i = 1;
+    if (req.query.read === 'true' || req.query.read === 'false') {
+      conds.push(`read = $${i++}`);
+      vals.push(req.query.read === 'true');
+    }
+    if (req.query.user_id) {
+      if (!UUID_RE.test(String(req.query.user_id))) return fail(res, 'user_id must be a UUID');
+      conds.push(`user_id = $${i++}`);
+      vals.push(String(req.query.user_id));
+    }
+    if (req.query.type) {
+      conds.push(`type = $${i++}`);
+      vals.push(String(req.query.type));
+    }
+    const limit = Math.min(parseInt(req.query.limit, 10) || 50, 200);
+    const offset = Math.max(parseInt(req.query.offset, 10) || 0, 0);
+    const where = conds.length ? `WHERE ${conds.join(' AND ')}` : '';
+    vals.push(limit, offset);
+    const result = await db.query(
+      `SELECT id, user_id, type, title, message, link, read, created_at
+         FROM notifications
+         ${where}
+         ORDER BY created_at DESC
+         LIMIT $${i++} OFFSET $${i}`,
+      vals
+    );
+    return ok(res, { count: result.rows.length, notifications: result.rows });
+  } catch (e) {
+    return fail(res, 'Failed to list notifications: ' + e.message, 500);
+  }
+});
+
+router.patch('/v1/notifications/:id', async (req, res) => {
+  try {
+    if (!UUID_RE.test(req.params.id)) return fail(res, 'Notification not found', 404);
+    if (req.body == null || req.body.read == null) return fail(res, 'read is required');
+    const read = req.body.read === true || req.body.read === 'true';
+    const result = await db.query(
+      `UPDATE notifications SET read = $1 WHERE id = $2
+       RETURNING id, user_id, type, title, message, link, read, created_at`,
+      [read, req.params.id]
+    );
+    if (!result.rows.length) return fail(res, 'Notification not found', 404);
+    await audit(req, 'notifications/patch', req.params.id);
+    return ok(res, { notification: result.rows[0] });
+  } catch (e) {
+    return fail(res, 'Failed to update notification: ' + e.message, 500);
+  }
+});
+
 // ── 404 for unknown v1 routes ───────────────────────────────────────
 
 router.use('/v1', (req, res) => {

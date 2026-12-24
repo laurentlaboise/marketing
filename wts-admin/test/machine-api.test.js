@@ -1,6 +1,7 @@
 const { test, before, after } = require('node:test');
 const assert = require('node:assert/strict');
-const { startServer } = require('./helpers');
+const { Pool } = require('pg');
+const { startServer, TEST_DB_URL } = require('./helpers');
 
 const PORT = 3205;
 const TOKEN = 'test-machine-token-32chars-minimum!!';
@@ -120,4 +121,91 @@ test('unknown route returns 404 JSON', async () => {
   assert.equal(res.status, 404);
   const body = await res.json();
   assert.equal(body.success, false);
+});
+
+test('GET / lists form-submission and notification routes', async () => {
+  const res = await fetch(`${base()}`, { headers: authHeaders() });
+  assert.equal(res.status, 200);
+  const body = await res.json();
+  assert.equal(body.success, true);
+  assert.ok(body.routes.includes('GET /v1/form-submissions'));
+  assert.ok(body.routes.includes('PATCH /v1/notifications/:id'));
+});
+
+test('form submissions can be listed and status-patched', async () => {
+  const pool = new Pool({ connectionString: TEST_DB_URL });
+  const marker = `machine-api-${Date.now()}@example.test`;
+  let id;
+  try {
+    const inserted = await pool.query(
+      `INSERT INTO form_submissions (form_type, name, email, message, status)
+       VALUES ('contact', 'Machine API Test', $1, 'hello', 'new')
+       RETURNING id`,
+      [marker]
+    );
+    id = inserted.rows[0].id;
+
+    const list = await fetch(`${base()}/form-submissions?q=${encodeURIComponent(marker)}`, {
+      headers: authHeaders(),
+    });
+    assert.equal(list.status, 200);
+    const listBody = await list.json();
+    assert.equal(listBody.success, true);
+    assert.ok(listBody.submissions.some((row) => row.id === id));
+
+    const patched = await fetch(`${base()}/form-submissions/${id}`, {
+      method: 'PATCH',
+      headers: authHeaders(),
+      body: JSON.stringify({ status: 'reviewed' }),
+    });
+    assert.equal(patched.status, 200);
+    const patchedBody = await patched.json();
+    assert.equal(patchedBody.submission.status, 'reviewed');
+
+    const restored = await fetch(`${base()}/form-submissions/${id}`, {
+      method: 'PATCH',
+      headers: authHeaders(),
+      body: JSON.stringify({ status: 'new' }),
+    });
+    assert.equal(restored.status, 200);
+    const restoredBody = await restored.json();
+    assert.equal(restoredBody.submission.status, 'new');
+  } finally {
+    if (id) await pool.query('DELETE FROM form_submissions WHERE id = $1', [id]);
+    await pool.end();
+  }
+});
+
+test('notifications can be listed and marked read', async () => {
+  const pool = new Pool({ connectionString: TEST_DB_URL });
+  const title = `machine-api-note-${Date.now()}`;
+  let id;
+  try {
+    const inserted = await pool.query(
+      `INSERT INTO notifications (type, title, message, read)
+       VALUES ('info', $1, 'machine api test', false)
+       RETURNING id`,
+      [title]
+    );
+    id = inserted.rows[0].id;
+
+    const list = await fetch(`${base()}/notifications?read=false&limit=100`, {
+      headers: authHeaders(),
+    });
+    assert.equal(list.status, 200);
+    const listBody = await list.json();
+    assert.ok(listBody.notifications.some((row) => row.id === id));
+
+    const patched = await fetch(`${base()}/notifications/${id}`, {
+      method: 'PATCH',
+      headers: authHeaders(),
+      body: JSON.stringify({ read: true }),
+    });
+    assert.equal(patched.status, 200);
+    const patchedBody = await patched.json();
+    assert.equal(patchedBody.notification.read, true);
+  } finally {
+    if (id) await pool.query('DELETE FROM notifications WHERE id = $1', [id]);
+    await pool.end();
+  }
 });
