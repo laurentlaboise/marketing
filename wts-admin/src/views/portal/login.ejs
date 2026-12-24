@@ -419,7 +419,7 @@
   <div class="login-shell">
     <!-- Product story panel -->
     <aside class="login-showcase" aria-label="<%= t('login.showcaseTitle') %>">
-      <a class="login-showcase__logo" href="https://wordsthatsells.com">
+      <a class="login-showcase__logo" href="https://wordsthatsells.com/<%= (typeof locale !== 'undefined' && locale === 'th') ? 'th' : 'en' %>/digital-marketing-services/">
         <img
           src="/images/logo-wordsthatsells-website.svg"
           alt="WordsThatSells.com"
@@ -522,7 +522,7 @@
     <!-- Sign-in card -->
     <div class="login-form-panel">
       <div class="card">
-        <a class="card__brand" href="https://wordsthatsells.com">
+        <a class="card__brand" href="https://wordsthatsells.com/<%= (typeof locale !== 'undefined' && locale === 'th') ? 'th' : 'en' %>/digital-marketing-services/">
           <img
             src="/images/logo-wordsthatsells-website.svg"
             alt="WordsThatSells.com"
