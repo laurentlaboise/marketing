@@ -18,15 +18,39 @@
         <p class="page-subtitle">Welcome back, <%= user ? user.first_name : 'User' %>!</p>
       </div>
       <div class="page-actions">
+        <a href="/webdev/submissions" class="btn btn-secondary">
+          <i class="fas fa-inbox"></i> Inbox
+        </a>
         <a href="/content/articles/new" class="btn btn-primary">
           <i class="fas fa-plus"></i> New Article
         </a>
       </div>
     </div>
 
-    <!-- Attention Needed Row -->
-    <% if (stats.drafts > 0 || stats.unreadNotifications > 0) { %>
+    <% const googleStatus = (typeof google !== 'undefined' && google && google.status) ? google.status : { ga4: {}, searchConsole: {}, adsense: {} }; %>
+
+    <% if (stats.drafts > 0 || stats.unreadNotifications > 0 || stats.newSubmissions > 0 || stats.pendingOrders > 0) { %>
     <div class="attention-row">
+      <% if (stats.newSubmissions > 0) { %>
+      <a href="/webdev/submissions" class="attention-card">
+        <div class="attention-icon" style="background: var(--danger);">
+          <i class="fas fa-inbox"></i>
+        </div>
+        <div>
+          <strong><%= stats.newSubmissions %></strong> new submission<%= stats.newSubmissions !== 1 ? 's' : '' %>
+        </div>
+      </a>
+      <% } %>
+      <% if (stats.pendingOrders > 0) { %>
+      <a href="/business/orders" class="attention-card">
+        <div class="attention-icon" style="background: var(--warning);">
+          <i class="fas fa-receipt"></i>
+        </div>
+        <div>
+          <strong><%= stats.pendingOrders %></strong> pending order<%= stats.pendingOrders !== 1 ? 's' : '' %>
+        </div>
+      </a>
+      <% } %>
       <% if (stats.drafts > 0) { %>
       <a href="/content/articles?status=draft" class="attention-card">
         <div class="attention-icon" style="background: var(--warning);">
@@ -50,8 +74,44 @@
     </div>
     <% } %>
 
-    <!-- Main Stats Grid -->
     <div class="stats-grid">
+      <a href="/webdev/submissions" style="text-decoration:none;color:inherit;">
+      <div class="stat-card">
+        <div class="stat-icon orange">
+          <i class="fas fa-inbox"></i>
+        </div>
+        <div class="stat-content">
+          <h3><%= stats.newSubmissions %></h3>
+          <p>New submissions</p>
+        </div>
+      </div>
+      </a>
+
+      <a href="/business/orders" style="text-decoration:none;color:inherit;">
+      <div class="stat-card">
+        <div class="stat-icon blue">
+          <i class="fas fa-receipt"></i>
+        </div>
+        <div class="stat-content">
+          <h3><%= stats.paidOrders %></h3>
+          <p>Paid orders</p>
+        </div>
+      </div>
+      </a>
+
+      <a href="/workforce/leads" style="text-decoration:none;color:inherit;">
+      <div class="stat-card">
+        <div class="stat-icon green">
+          <i class="fas fa-address-book"></i>
+        </div>
+        <div class="stat-content">
+          <h3><%= stats.leads %></h3>
+          <p>New leads</p>
+        </div>
+      </div>
+      </a>
+
+      <a href="/content/articles" style="text-decoration:none;color:inherit;">
       <div class="stat-card">
         <div class="stat-icon purple">
           <i class="fas fa-newspaper"></i>
@@ -61,27 +121,33 @@
           <p>Articles</p>
         </div>
       </div>
+      </a>
 
+      <a href="/content/glossary" style="text-decoration:none;color:inherit;">
       <div class="stat-card">
-        <div class="stat-icon green">
-          <i class="fas fa-robot"></i>
+        <div class="stat-icon orange">
+          <i class="fas fa-book"></i>
         </div>
         <div class="stat-content">
-          <h3><%= stats.aiTools %></h3>
-          <p>AI Tools</p>
+          <h3><%= stats.glossary %></h3>
+          <p>Glossary</p>
         </div>
       </div>
+      </a>
 
+      <a href="/content/faqs" style="text-decoration:none;color:inherit;">
       <div class="stat-card">
-        <div class="stat-icon purple">
-          <i class="fas fa-globe"></i>
+        <div class="stat-icon blue">
+          <i class="fas fa-question-circle"></i>
         </div>
         <div class="stat-content">
-          <h3><%= stats.microsites %></h3>
-          <p>Microsites</p>
+          <h3><%= stats.faqs %></h3>
+          <p>FAQs</p>
         </div>
       </div>
+      </a>
 
+      <a href="/images" style="text-decoration:none;color:inherit;">
       <div class="stat-card">
         <div class="stat-icon green">
           <i class="fas fa-images"></i>
@@ -91,16 +157,7 @@
           <p>Images</p>
         </div>
       </div>
-
-      <div class="stat-card">
-        <div class="stat-icon blue">
-          <i class="fas fa-box"></i>
-        </div>
-        <div class="stat-content">
-          <h3><%= stats.products %></h3>
-          <p>Products</p>
-        </div>
-      </div>
+      </a>
 
       <a href="/business/customers" style="text-decoration:none;color:inherit;">
       <div class="stat-card">
@@ -113,21 +170,140 @@
         </div>
       </div>
       </a>
+    </div>
 
+    <% const googleRange = (typeof google !== 'undefined' && google && google.range) ? google.range : { label: 'Last 28 days', display: '' }; %>
+    <% const ga4Stats = (typeof google !== 'undefined' && google && google.ga4) ? google.ga4 : { connected: false }; %>
+    <% const gscStats = (typeof google !== 'undefined' && google && google.searchConsole) ? google.searchConsole : { connected: false }; %>
+    <% const adsenseStats = (typeof google !== 'undefined' && google && google.adsense) ? google.adsense : { connected: false }; %>
+    <div class="stats-grid" style="margin-top: 16px;">
       <div class="stat-card">
-        <div class="stat-icon orange">
+        <div class="stat-icon purple">
+          <i class="fas fa-chart-line"></i>
+        </div>
+        <div class="stat-content">
+          <h3><%= ga4Stats.connected ? ga4Stats.users : (googleStatus.ga4 && googleStatus.ga4.configured ? 'Connected' : 'Not connected') %></h3>
+          <p>GA4 <%= googleStatus.ga4 && googleStatus.ga4.measurementId ? googleStatus.ga4.measurementId : 'G-LMRKC1VBBB' %><% if (ga4Stats.connected) { %> · <%= ga4Stats.sessions %> sessions · <%= ga4Stats.pageViews %> views<% } %></p>
+          <p style="margin-top:4px;font-size:12px;color:var(--text-muted);"><%= googleRange.label %><% if (googleRange.display) { %> · <%= googleRange.display %><% } %></p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon blue">
           <i class="fas fa-search"></i>
         </div>
         <div class="stat-content">
-          <h3><%= stats.seoTerms %></h3>
-          <p>SEO Terms</p>
+          <h3><%= gscStats.connected ? gscStats.clicks : (googleStatus.searchConsole && googleStatus.searchConsole.configured ? 'Connected' : 'Not connected') %></h3>
+          <p>Search Console<% if (gscStats.connected) { %> · <%= gscStats.impressions %> impressions<% } %></p>
+          <p style="margin-top:4px;font-size:12px;color:var(--text-muted);"><%= googleRange.label %><% if (googleRange.display) { %> · <%= googleRange.display %><% } %></p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon green">
+          <i class="fas fa-ad"></i>
+        </div>
+        <div class="stat-content">
+          <h3><%= adsenseStats.connected ? adsenseStats.earnings : (googleStatus.adsense && googleStatus.adsense.configured ? 'Connected' : 'Not connected') %></h3>
+          <p>AdSense pub-8300153677207733<% if (adsenseStats.connected) { %> · <%= adsenseStats.pageViews %> views · <%= adsenseStats.clicks %> clicks<% } %></p>
+          <p style="margin-top:4px;font-size:12px;color:var(--text-muted);"><%= googleRange.label %><% if (googleRange.display) { %> · <%= googleRange.display %><% } %></p>
         </div>
       </div>
     </div>
 
-    <!-- Three Column Grid: Articles, Microsites, Quick Actions -->
     <div class="dashboard-cards-grid">
-      <!-- Recent Articles -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Recent submissions</h2>
+          <a href="/webdev/submissions" class="btn btn-sm btn-secondary">Open inbox</a>
+        </div>
+        <div class="card-body" style="padding: 0;">
+          <% if (recentSubmissions && recentSubmissions.length > 0) { %>
+          <table class="table">
+            <tbody>
+              <% recentSubmissions.forEach(item => { %>
+              <tr>
+                <td>
+                  <strong><%= item.name || item.email %></strong>
+                  <br>
+                  <small style="color: var(--gray-500);"><%= item.form_type %> · <%= new Date(item.created_at).toLocaleDateString() %></small>
+                </td>
+                <td style="text-align: right;">
+                  <span class="status-badge <%= item.status %>"><%= item.status %></span>
+                </td>
+              </tr>
+              <% }); %>
+            </tbody>
+          </table>
+          <% } else { %>
+          <div class="empty-state-inline">
+            <i class="fas fa-inbox"></i>
+            <p>No submissions yet</p>
+          </div>
+          <% } %>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Recent orders</h2>
+          <a href="/business/orders" class="btn btn-sm btn-secondary">View all</a>
+        </div>
+        <div class="card-body" style="padding: 0;">
+          <% if (recentOrders && recentOrders.length > 0) { %>
+          <table class="table">
+            <tbody>
+              <% recentOrders.forEach(order => { %>
+              <tr>
+                <td>
+                  <strong><%= order.customer_name || order.customer_email %></strong>
+                  <br>
+                  <small style="color: var(--gray-500);"><%= order.amount %> <%= order.currency || 'USD' %> · <%= new Date(order.created_at).toLocaleDateString() %></small>
+                </td>
+                <td style="text-align: right;">
+                  <span class="status-badge <%= order.status %>"><%= order.status %></span>
+                </td>
+              </tr>
+              <% }); %>
+            </tbody>
+          </table>
+          <% } else { %>
+          <div class="empty-state-inline">
+            <i class="fas fa-receipt"></i>
+            <p>No orders yet</p>
+          </div>
+          <% } %>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Quick Actions</h2>
+        </div>
+        <div class="card-body">
+          <div class="quick-actions-grid">
+            <a href="/webdev/submissions" class="btn btn-secondary btn-sm">
+              <i class="fas fa-inbox"></i> Submissions
+            </a>
+            <a href="/content/articles/new" class="btn btn-secondary btn-sm">
+              <i class="fas fa-newspaper"></i> New Article
+            </a>
+            <a href="/images" class="btn btn-secondary btn-sm">
+              <i class="fas fa-images"></i> Image Library
+            </a>
+            <a href="/business/orders" class="btn btn-secondary btn-sm">
+              <i class="fas fa-receipt"></i> Orders
+            </a>
+            <a href="/content/glossary" class="btn btn-secondary btn-sm">
+              <i class="fas fa-book"></i> Glossary
+            </a>
+            <a href="/webdev/menus" class="btn btn-secondary btn-sm">
+              <i class="fas fa-bars"></i> Menus
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dashboard-cards-grid" style="margin-top: 24px;">
       <div class="card">
         <div class="card-header">
           <h2 class="card-title">Recent Articles</h2>
@@ -160,7 +336,6 @@
         </div>
       </div>
 
-      <!-- Microsites Overview -->
       <div class="card">
         <div class="card-header">
           <h2 class="card-title">Microsites</h2>
@@ -194,37 +369,18 @@
         </div>
       </div>
 
-      <!-- Quick Actions -->
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title">Quick Actions</h2>
+          <h2 class="card-title">Google reporting</h2>
         </div>
         <div class="card-body">
-          <div class="quick-actions-grid">
-            <a href="/content/articles/new" class="btn btn-secondary btn-sm">
-              <i class="fas fa-newspaper"></i> New Article
-            </a>
-            <a href="/webdev/microsites/new" class="btn btn-secondary btn-sm">
-              <i class="fas fa-globe"></i> New Microsite
-            </a>
-            <a href="/images/upload" class="btn btn-secondary btn-sm">
-              <i class="fas fa-images"></i> Upload Image
-            </a>
-            <a href="/business/products/new" class="btn btn-secondary btn-sm">
-              <i class="fas fa-box"></i> Add Product
-            </a>
-            <a href="/content/ai-tools/new" class="btn btn-secondary btn-sm">
-              <i class="fas fa-robot"></i> Add AI Tool
-            </a>
-            <a href="/business/affiliates/new" class="btn btn-secondary btn-sm">
-              <i class="fas fa-handshake"></i> Add Affiliate
-            </a>
-          </div>
+          <p style="color: var(--gray-500); margin: 0 0 12px;">Live GA4, Search Console, and AdSense figures appear here after Railway already has a reporting service account. No new Google credentials are created from this dashboard.</p>
+          <p style="margin: 0;"><strong>GA4 tag on the public site:</strong> G-LMRKC1VBBB</p>
+          <p style="margin: 8px 0 0;"><strong>AdSense publisher:</strong> pub-8300153677207733</p>
         </div>
       </div>
     </div>
 
-    <!-- Recent Activity -->
     <% if (recentActivity.length > 0) { %>
     <div class="card" style="margin-top: 24px;">
       <div class="card-header">

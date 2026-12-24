@@ -6,7 +6,9 @@ const DEFAULT_ORIGINS = [
   'http://127.0.0.1:5500',
   'https://wordsthatsells.com',
   'https://www.wordsthatsells.com',
-  'https://marketing-production-c961.up.railway.app'
+  'https://marketing-production-c961.up.railway.app',
+  'https://admin.wordsthatsells.com',
+  'https://my.wordsthatsells.com'
 ];
 
 const getAllowedOrigins = () => {
