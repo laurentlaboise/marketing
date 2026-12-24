@@ -3170,15 +3170,16 @@ src="https://www.facebook.com/tr?id=870830501505334&ev=PageView&noscript=1"
             const submitBtn = form.querySelector('.form-submit-btn');
             if (!form) return;
 
-            // Collect values
-            const data = {
-                form_type: type,
-                name: form.querySelector('[name="name"]').value.trim(),
-                email: form.querySelector('[name="email"]').value.trim(),
-                company: form.querySelector('[name="company"]').value.trim(),
-                phone: form.querySelector('[name="phone"]').value.trim(),
-                message: form.querySelector('[name="message"]').value.trim()
-            };
+            // Collect values, including extra application fields as metadata
+            const data = { form_type: type, metadata: {} };
+            const knownFields = { name: true, email: true, company: true, phone: true, message: true };
+            new FormData(form).forEach((value, key) => {
+                const val = String(value || '').trim();
+                if (!val) return;
+                if (knownFields[key]) data[key] = val;
+                else data.metadata[key] = val;
+            });
+            if (!Object.keys(data.metadata).length) delete data.metadata;
 
             // Basic validation
             if (!data.name || !data.email) {
