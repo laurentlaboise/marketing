@@ -13,8 +13,8 @@
 (function () {
   'use strict';
 
-  var API_BASE = 'https://admin.wordsthatsells.website/api/public';
-  var PORTAL_URL = 'https://admin.wordsthatsells.website/portal';
+  var API_BASE = 'https://marketing-production-c961.up.railway.app/api/public';
+  var PORTAL_URL = 'https://marketing-production-c961.up.railway.app/portal';
   var SAVED_SERVICES_KEY = 'wts_saved_services';
 
   // Portal session state: signed-in customers get the full buy/save CTAs;
@@ -234,9 +234,9 @@
       '<i class="fab fa-whatsapp" style="font-size:1.15em;"></i> ' + tr('whatsappCta') + '</a>';
   }
 
-  /** Public site: prices only after portal sign-in. Guests see teaser cards. */
+  /** Public site: show catalog prices so a visitor can decide before signing in. */
   function canShowPrices() {
-    return !!customerState.signedIn;
+    return true;
   }
 
   function checkCustomerSession() {
