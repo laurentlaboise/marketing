@@ -21,7 +21,12 @@ const {
 
 const router = express.Router();
 
-const PORTAL_BASE = () => (process.env.PORTAL_URL || process.env.APP_ADMIN_URL || 'https://admin.wordsthatsells.website').replace(/\/$/, '');
+const PORTAL_BASE = (req) => {
+  if (req && typeof req.get === 'function' && req.get('host')) {
+    return (req.protocol + '://' + req.get('host')).replace(/\/$/, '');
+  }
+  return (process.env.PORTAL_URL || process.env.APP_ADMIN_URL || 'https://marketing-production-c961.up.railway.app').replace(/\/$/, '');
+};
 const WHATSAPP_NUMBER = '8562055528034'; // D6 — same constant as the marketing site
 
 const cartEnabled = () => process.env.FEATURE_CART !== '0';
@@ -361,7 +366,7 @@ router.post('/checkout', async (req, res) => {
 
     const currency = cart.currency.toLowerCase();
     const cartId = crypto.randomUUID();
-    const base = PORTAL_BASE();
+    const base = PORTAL_BASE(req);
 
     const hasSubs = cart.resolved.some((l) => l.kind === 'subscription');
     const lineItems = cart.resolved.map((l) => {
