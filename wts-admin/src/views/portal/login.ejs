@@ -419,7 +419,7 @@
   <div class="login-shell">
     <!-- Product story panel -->
     <aside class="login-showcase" aria-label="<%= t('login.showcaseTitle') %>">
-      <a class="login-showcase__logo" href="https://wordsthatsells.website">
+      <a class="login-showcase__logo" href="https://wordsthatsells.com">
         <img
           src="/images/logo-wordsthatsells-website.svg"
           alt="WordsThatSells.website"
@@ -522,7 +522,7 @@
     <!-- Sign-in card -->
     <div class="login-form-panel">
       <div class="card">
-        <a class="card__brand" href="https://wordsthatsells.website">
+        <a class="card__brand" href="https://wordsthatsells.com">
           <img
             src="/images/logo-wordsthatsells-website.svg"
             alt="WordsThatSells.website"
@@ -558,7 +558,7 @@
                      autocomplete="email" autofocus
                      inputmode="email"
                      <%= email ? 'value="' + email + '"' : '' %>>
-              <button type="button" class="btn-continue" id="btn-continue"><%= t('login.continueEmail') %></button>
+              <button type="submit" class="btn-continue" id="btn-continue"><%= t('login.continueEmail') %></button>
             </div>
 
             <div class="step-password" id="step-password" hidden>
@@ -607,7 +607,7 @@
     </div>
   </div>
 
-  <script>
+  <script nonce="<%= cspNonce %>">
     (function () {
       // Feature carousel
       var cards = Array.prototype.slice.call(document.querySelectorAll('.feat-card'));

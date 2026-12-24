@@ -242,7 +242,12 @@ router.post('/forgot-password', [
 
     // Send reset email
     try {
-      await sendPasswordResetEmail(user.email, resetToken, user.first_name);
+      await sendPasswordResetEmail(
+        user.email,
+        resetToken,
+        user.first_name,
+        `${req.protocol}://${req.get('host')}`
+      );
     } catch (emailError) {
       console.error('Failed to send reset email:', emailError);
     }

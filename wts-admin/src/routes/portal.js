@@ -25,7 +25,15 @@ const router = express.Router();
 // nothing else — no passport user is ever set here, and admin guards
 // (ensureAuthenticated/ensureAdmin) never accept a customer session.
 
-const PORTAL_BASE = () => (process.env.PORTAL_URL || process.env.APP_ADMIN_URL || 'https://admin.wordsthatsells.website').replace(/\/$/, '');
+const PORTAL_BASE = (req) => {
+  // Prefer the host the visitor is already on, so a magic link opened from
+  // the Railway URL or a later .com subdomain lands on that same host.
+  // Public-site signup posts to this app, so req.host is still the portal.
+  if (req && typeof req.get === 'function' && req.get('host')) {
+    return `${req.protocol}://${req.get('host')}`.replace(/\/$/, '');
+  }
+  return (process.env.PORTAL_URL || process.env.APP_ADMIN_URL || 'https://admin.wordsthatsells.com').replace(/\/$/, '');
+};
 const TOKEN_TTL_MS = 15 * 60 * 1000;
 
 const hashToken = (t) => crypto.createHash('sha256').update(t).digest('hex');
@@ -98,13 +106,13 @@ async function establishCustomerSession(req, customer, opts = {}) {
 
 // Mint a single-use magic-link token and email it. The one token path for
 // self-serve login, admin invites and public portal signups alike.
-async function issueLoginLink(customer, locale = 'en', addToken = null) {
+async function issueLoginLink(customer, locale = 'en', addToken = null, req = null) {
   const token = crypto.randomBytes(32).toString('hex');
   await db.query(
     'INSERT INTO customer_login_tokens (customer_id, token_hash, expires_at) VALUES ($1, $2, $3)',
     [customer.id, hashToken(token), new Date(Date.now() + TOKEN_TTL_MS)]
   );
-  let url = `${PORTAL_BASE()}/portal/auth?token=${token}`;
+  let url = `${PORTAL_BASE(req)}/portal/auth?token=${token}`;
   const add = normalizeQrToken(addToken);
   if (add) url += `&add=${encodeURIComponent(add)}`;
   return sendMagicLink(customer.email, url, locale);
@@ -215,7 +223,7 @@ router.post('/login', loginLimiter, async (req, res) => {
   }
   try {
     const customer = await upsertCustomer(email, null);
-    await issueLoginLink(customer, req.locale, req.session.qrAddToken);
+    await issueLoginLink(customer, req.locale, req.session.qrAddToken, req);
   } catch (e) {
     console.error('Portal login error:', e);
     // Fall through to the neutral response.
