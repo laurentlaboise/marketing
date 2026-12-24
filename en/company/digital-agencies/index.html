@@ -402,7 +402,7 @@
                 </div>
                 <p class="agency-portal-note">
                     Partner rates and SLAs live in the
-                    <a href="https://admin.wordsthatsells.website/portal/login?from=agencies&amp;src=packages" style="color:#d62b83;font-weight:700;">client portal</a>
+                    <a href="https://marketing-production-c961.up.railway.app/portal/login?from=agencies&amp;src=packages" style="color:#d62b83;font-weight:700;">client portal</a>
                     after you qualify—not on this page. Suggested retail bands match our public SME ladder (<span id="agency-retail-band">roughly $329–$1,099/mo by plan</span>).
                     Show clients structure here:
                     <a href="/en/digital-marketing-services/prices/" style="color:#d62b83;font-weight:700;">pricing page →</a>
@@ -515,7 +515,7 @@
                     <div style="display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center;">
                         <a class="agency-btn agency-btn--primary" href="#quote-modal-overlay" id="agency-apply-btn"
                            onclick="if(window.WTSQuote&amp;&amp;window.WTSQuote.open){window.WTSQuote.open('white-label');}else{var o=document.getElementById('quote-modal-overlay');if(o){o.classList.add('active');o.style.display='flex';document.body.classList.add('no-scroll');}}return false;">Start application</a>
-                        <a class="agency-btn agency-btn--ghost" href="https://admin.wordsthatsells.website/portal/login?from=agencies&amp;src=apply"
+                        <a class="agency-btn agency-btn--ghost" href="https://marketing-production-c961.up.railway.app/portal/login?from=agencies&amp;src=apply"
                            onclick="if(typeof gtag==='function'){gtag('event','portal_redirect',{event_category:'Agencies',event_label:'apply_band'});}return true;">Open client portal</a>
                     </div>
                 </div>
@@ -631,7 +631,7 @@
       // Retail band mirrors the live public SME ladder (static text is a fallback)
       (function () {
         var PRIMARY = ['digital-footprint', 'growth-engine', 'automation-pro'];
-        fetch('https://admin.wordsthatsells.website/api/public/pricing')
+        fetch('https://marketing-production-c961.up.railway.app/api/public/pricing')
           .then(function (r) { return r.ok ? r.json() : null; })
           .then(function (d) {
             if (!d || !Array.isArray(d.subscriptions)) return;
