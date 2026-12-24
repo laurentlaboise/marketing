@@ -23,6 +23,12 @@ test('AI analysis falls back to the teaser only when the body is empty', () => {
   assert.equal(body, 'Legacy teaser body');
 });
 
+test('AI analysis strips scripts, styles, and tags from the article body', () => {
+  const { stripArticleHtml } = require('../src/lib/article-ai-body');
+  const body = stripArticleHtml('<style>p{color:red}</style><script>alert(1)</script><h2>Title</h2><p>Hello&nbsp;&amp; welcome</p>');
+  assert.equal(body, 'Title Hello & welcome');
+});
+
 test('AI analysis keeps a long article past the old 8000-character teaser cap', () => {
   const longBody = 'word '.repeat(3000).trim();
   const truncated = truncateArticleBodyForAi(longBody);

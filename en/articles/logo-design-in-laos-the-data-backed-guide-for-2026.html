@@ -1287,8 +1287,13 @@ src="https://www.facebook.com/tr?id=870830501505334&ev=PageView&noscript=1"
                 gtag('event', 'internal_link_click', { link_url: el.getAttribute('href') || '', link_type: el.getAttribute('data-type') || '' });
             } else if ((el = e.target.closest('a[href]'))) {
                 var href = el.getAttribute('href') || '';
-                if (/^https?:\/\//i.test(href) && href.indexOf('wordsthatsells.com') === -1 && href.indexOf('wordsthatsells.com') === -1) {
-                    gtag('event', 'outbound_click', { link_url: href });
+                if (/^https?:\/\//i.test(href)) {
+                    try {
+                        var outboundHost = new URL(href).hostname;
+                        if (outboundHost !== 'wordsthatsells.com' && outboundHost !== 'www.wordsthatsells.com') {
+                            gtag('event', 'outbound_click', { link_url: href });
+                        }
+                    } catch (err) {}
                 }
             }
         }, true);

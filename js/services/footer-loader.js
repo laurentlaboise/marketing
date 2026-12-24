@@ -204,7 +204,14 @@
     if (href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0 || href.indexOf('#') === 0) return href;
     if (/[?#]/.test(href)) return href;
     if (/\.[a-zA-Z0-9]{1,8}$/.test(href)) return href; // file extension
-    if (/^https?:\/\//i.test(href) && href.indexOf('wordsthatsells.com') === -1) return href;
+    if (/^https?:\/\//i.test(href)) {
+      try {
+        var host = new URL(href).hostname;
+        if (host !== 'wordsthatsells.com' && host !== 'www.wordsthatsells.com') return href;
+      } catch (e) {
+        return href;
+      }
+    }
     if (href.charAt(href.length - 1) !== '/') return href + '/';
     return href;
   }
