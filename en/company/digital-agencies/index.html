@@ -631,7 +631,7 @@
       // Retail band mirrors the live public SME ladder (static text is a fallback)
       (function () {
         var PRIMARY = ['digital-footprint', 'growth-engine', 'automation-pro'];
-        fetch('https://marketing-production-c961.up.railway.app/api/public/pricing')
+        fetch('https://admin.wordsthatsells.com/api/public/pricing')
           .then(function (r) { return r.ok ? r.json() : null; })
           .then(function (d) {
             if (!d || !Array.isArray(d.subscriptions)) return;
@@ -653,5 +653,6 @@
       })();
     </script>
 
+    <script src="/js/services/footer-loader.js"></script>
 </body>
 </html>
