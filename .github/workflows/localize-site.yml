@@ -59,7 +59,7 @@ jobs:
 
       - name: Check admin URL is configured
         env:
-          ADMIN_URL: ${{ vars.WTS_ADMIN_URL || secrets.WTS_ADMIN_URL || 'https://admin.wordsthatsells.website' }}
+          ADMIN_URL: ${{ vars.WTS_ADMIN_URL || secrets.WTS_ADMIN_URL || 'https://admin.wordsthatsells.com' }}
         run: |
           if [ -z "$ADMIN_URL" ]; then
             echo "::error::Set the repository variable WTS_ADMIN_URL to the wts-admin base URL (Settings → Secrets and variables → Actions → Variables)."
@@ -69,7 +69,7 @@ jobs:
 
       - name: Generate localized pages
         env:
-          ADMIN_URL: ${{ vars.WTS_ADMIN_URL || secrets.WTS_ADMIN_URL || 'https://admin.wordsthatsells.website' }}
+          ADMIN_URL: ${{ vars.WTS_ADMIN_URL || secrets.WTS_ADMIN_URL || 'https://admin.wordsthatsells.com' }}
         run: |
           node scripts/generate-localized-pages.js \
             --api "$ADMIN_URL" \
