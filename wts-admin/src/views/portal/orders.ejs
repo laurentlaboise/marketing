@@ -465,7 +465,7 @@
           <div class="dash-card-body pad">
             <div class="service-chips">
               <% savedList.forEach(function (s) { %>
-              <a href="https://wordsthatsells.website/en/digital-marketing-services/<%= s.service_page %>/#wts-product-<%= s.slug %>">
+              <a href="https://wordsthatsells.com/en/digital-marketing-services/<%= s.service_page %>/#wts-product-<%= s.slug %>">
                 <span style="color:var(--wts-magenta);display:inline-flex;" aria-hidden="true"><%- include('partials/icon', { name: 'star' }) %></span> <%= s.name %><%= s.billing_period ? ' · ' + s.billing_period : '' %>
               </a>
               <% }); %>
@@ -484,7 +484,7 @@
             <div class="empty-state">
               <div class="empty-ico" aria-hidden="true"><%- include('partials/icon', { name: 'cart' }) %></div>
               <p class="lead-empty"><%= t('dashboard.noOrders') %></p>
-              <p><%- t('dashboard.noOrdersBody', { email: '<strong>' + esc(customer.email) + '</strong>', browseLink: '<a href="https://wordsthatsells.website">' + esc(t('dashboard.browseServices')) + '</a>' }) %></p>
+              <p><%- t('dashboard.noOrdersBody', { email: '<strong>' + esc(customer.email) + '</strong>', browseLink: '<a href="/portal/services">' + esc(t('dashboard.browseServices')) + '</a>' }) %></p>
             </div>
           <% } %>
 
