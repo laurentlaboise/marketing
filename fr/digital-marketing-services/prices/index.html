@@ -1956,7 +1956,7 @@ src="https://www.facebook.com/tr?id=870830501505334&ev=PageView&noscript=1"
                             <p><strong>Project video</strong></p>
                             <p>No video is attached to this project. Open the client portal for pricing and plans.</p>
                             <p style="margin-top:0.75rem;">
-                                <a class="btn btn-accent" href="https://marketing-production-c961.up.railway.app/portal/login?from=prices&amp;src=project_video" style="display:inline-block;">Ouvrir le portail client</a>
+                                <a class="btn btn-accent" href="https://my.wordsthatsells.com/portal/login?from=prices&amp;src=project_video" style="display:inline-block;">Ouvrir le portail client</a>
                             </p>
                         </div>
                     </div>
@@ -2069,7 +2069,7 @@ src="https://www.facebook.com/tr?id=870830501505334&ev=PageView&noscript=1"
                         <button type="button" class="btn btn-accent lao-cta-pulse" onclick="openFormModal('free-support')">Postuler au programme communautaire</button>
                     </div>
                     <p class="lao-program-note" style="margin-top:1rem;">
-                        Après avoir postulé et si vous êtes invité, ouvrez le <a href="https://marketing-production-c961.up.railway.app/portal/" target="_blank" rel="noopener noreferrer" style="color:#fff;font-weight:800;text-decoration:underline;">portail client</a> pour voir les tarifs du programme correspondant à votre périmètre approuvé. <span class="lao-price-pill-inline">Découvrez les tarifs → après la candidature</span>
+                        Après avoir postulé et si vous êtes invité, ouvrez le <a href="https://my.wordsthatsells.com/portal/" target="_blank" rel="noopener noreferrer" style="color:#fff;font-weight:800;text-decoration:underline;">portail client</a> pour voir les tarifs du programme correspondant à votre périmètre approuvé. <span class="lao-price-pill-inline">Découvrez les tarifs → après la candidature</span>
                     </p>
                 </div>
             </section>
@@ -2094,11 +2094,11 @@ src="https://www.facebook.com/tr?id=870830501505334&ev=PageView&noscript=1"
                 <p class="section-lead">Projets ponctuels et options avec les tarifs actuels. Ajoutez-les dans le portail client, puis payez ou demandez un devis.</p>
                 <div id="services-accordion">
                     <p id="services-accordion-empty" style="text-align:center;color:#1e3a4f;max-width:32rem;margin:0 auto;line-height:1.6;">
-                        Parcourez les forfaits uniques ci-dessus, ou <a class="btn btn-outline" style="margin-top:0.75rem;display:inline-block;" href="https://marketing-production-c961.up.railway.app/portal/login?from=prices&amp;src=alacarte_empty">ouvrir le portail client</a>
+                        Parcourez les forfaits uniques ci-dessus, ou <a class="btn btn-outline" style="margin-top:0.75rem;display:inline-block;" href="https://my.wordsthatsells.com/portal/login?from=prices&amp;src=alacarte_empty">ouvrir le portail client</a>
                     </p>
                 </div>
                  <div style="text-align: center; margin-top: 2.5rem; display:flex; flex-wrap:wrap; gap:0.75rem; justify-content:center;">
-                    <a class="btn btn-accent" href="https://marketing-production-c961.up.railway.app/portal/login?from=prices&amp;src=alacarte" id="btn-open-portal">Ouvrir le portail client</a>
+                    <a class="btn btn-accent" href="https://my.wordsthatsells.com/portal/login?from=prices&amp;src=alacarte" id="btn-open-portal">Ouvrir le portail client</a>
                     <button type="button" class="btn btn-outline" id="btn-white-label">Postuler pour un partenariat en marque blanche</button>
                 </div>
             </section>
@@ -2489,7 +2489,7 @@ src="https://www.facebook.com/tr?id=870830501505334&ev=PageView&noscript=1"
             if (!section || !grid) return;
             const featured = (products || []).filter(isFeaturedProject);
             if (!featured.length) return;
-            const portalBase = 'https://marketing-production-c961.up.railway.app/portal/login?from=prices&src=project&plan=';
+            const portalBase = 'https://my.wordsthatsells.com/portal/login?from=prices&src=project&plan=';
             grid.innerHTML = featured.map(p => {
                 const name = escapeHtml(p.name || 'Project');
                 const video = escapeHtml((p.slide_in && p.slide_in.video) || '');
@@ -2967,7 +2967,7 @@ src="https://www.facebook.com/tr?id=870830501505334&ev=PageView&noscript=1"
 
         
         // Client portal is the conversion destination (account + retargeting).
-        const PORTAL_LOGIN = 'https://marketing-production-c961.up.railway.app/portal/login';
+        const PORTAL_LOGIN = 'https://my.wordsthatsells.com/portal/login';
         function goToPortal(source, plan) {
             try {
                 const url = new URL(PORTAL_LOGIN);

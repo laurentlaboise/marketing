@@ -81,11 +81,15 @@ async function establishCustomerSession(req, customer, opts = {}) {
   // picked before signing in — capture it first, then restore/persist it.
   const preLoginLocale = req.session.locale;
   const pendingQr = captureQrStash(req.session);
+  const pendingPlan = req.session.pendingPlan;
+  const portalReturnTo = req.session.portalReturnTo;
   await new Promise((resolve, reject) => req.session.regenerate((err) => err ? reject(err) : resolve()));
   req.session.customerId = customer.id;
   req.session.customerEmail = customer.email;
   req.session.locale = customer.preferred_language || preLoginLocale || undefined;
   restoreQrStash(req.session, pendingQr);
+  if (pendingPlan) req.session.pendingPlan = pendingPlan;
+  if (portalReturnTo) req.session.portalReturnTo = portalReturnTo;
   req.session.cookie.maxAge = persist ? CUSTOMER_SESSION_MS : null;
   await db.query('UPDATE customers SET last_login_at = CURRENT_TIMESTAMP WHERE id = $1', [customer.id]);
   if (!customer.preferred_language && preLoginLocale) {
@@ -145,10 +149,37 @@ async function consumePendingPlan(req) {
   return product;
 }
 
+function stashPortalReturn(req) {
+  const raw = String((req.query && req.query.return) || '').trim();
+  if (!raw || raw.length > 800) return;
+  let parsed;
+  try { parsed = new URL(raw); } catch (_) { return; }
+  if (parsed.protocol !== 'https:') return;
+  const host = parsed.hostname.toLowerCase();
+  if (host !== 'wordsthatsells.com' && host !== 'www.wordsthatsells.com') return;
+  req.session.portalReturnTo = parsed.origin + parsed.pathname + parsed.search;
+}
+
+function consumePortalReturn(req) {
+  const back = req.session && req.session.portalReturnTo;
+  if (typeof back !== 'string') return null;
+  delete req.session.portalReturnTo;
+  try {
+    const parsed = new URL(back);
+    const host = parsed.hostname.toLowerCase();
+    if (parsed.protocol === 'https:' && (host === 'wordsthatsells.com' || host === 'www.wordsthatsells.com')) {
+      return parsed.origin + parsed.pathname + parsed.search;
+    }
+  } catch (_) {}
+  return null;
+}
+
 async function redirectAfterLogin(req, res) {
   const dest = await consumeQrAndRedirect(req, db);
   const added = await consumePendingPlan(req);
   if (added) return res.redirect('/portal/cart?added=1');
+  const back = consumePortalReturn(req);
+  if (back) return res.redirect(back);
   return res.redirect(dest);
 }
 
@@ -198,6 +229,7 @@ const socialFlags = () => ({
 
 router.use((req, res, next) => {
   stashPendingPlan(req);
+  stashPortalReturn(req);
   next();
 });
 
