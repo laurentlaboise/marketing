@@ -484,14 +484,14 @@ export async function registerWebMCPToolsFromForms() {
             'AI business tools & automation',
           ],
           urls: {
-            home: 'https://wordsthatsells.website/en/',
-            services: 'https://wordsthatsells.website/en/digital-marketing-services/',
-            pricing: 'https://wordsthatsells.website/en/digital-marketing-services/prices/',
-            contact: 'https://wordsthatsells.website/en/company/contact-us/',
-            about: 'https://wordsthatsells.website/en/company/about-us/',
+            home: 'https://wordsthatsells.com/en/',
+            services: 'https://wordsthatsells.com/en/digital-marketing-services/',
+            pricing: 'https://wordsthatsells.com/en/digital-marketing-services/prices/',
+            contact: 'https://wordsthatsells.com/en/company/contact-us/',
+            about: 'https://wordsthatsells.com/en/company/about-us/',
           },
           contact: {
-            email: 'info@wordsthatsells.website',
+            email: 'info@wordsthatsells.com',
             whatsapp: 'https://wa.me/8562055528034',
           },
         }),
@@ -518,11 +518,11 @@ export async function registerWebMCPToolsFromForms() {
       },
       execute: async (args) => {
         const urls = {
-          contact: 'https://wordsthatsells.website/en/company/contact-us/',
-          newsletter: 'https://wordsthatsells.website/en/',
-          consultation: 'https://wordsthatsells.website/en/digital-marketing-services/prices/',
+          contact: 'https://wordsthatsells.com/en/company/contact-us/',
+          newsletter: 'https://wordsthatsells.com/en/',
+          consultation: 'https://wordsthatsells.com/en/digital-marketing-services/prices/',
         };
-        const target = urls[kind] || 'https://wordsthatsells.website/en/company/contact-us/';
+        const target = urls[kind] || 'https://wordsthatsells.com/en/company/contact-us/';
         // Prefer in-page form if it appears later
         const live = document.querySelector(`form[toolname="${meta.toolname}"]`);
         if (live) {

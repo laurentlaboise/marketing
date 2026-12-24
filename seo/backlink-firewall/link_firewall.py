@@ -32,8 +32,8 @@ Usage
 Input CSV format (flexible — extra columns are ignored)
 -------------------------------------------------------
     domain,dr,traffic,first_seen,anchor,target_url
-    example.com,35,1200,2024-03-01,"great article",https://wordsthatsells.website/
-    rankzly.shop,1,0,2026-07-20,"buy backlinks",https://wordsthatsells.website/
+    example.com,35,1200,2024-03-01,"great article",https://wordsthatsells.com/
+    rankzly.shop,1,0,2026-07-20,"buy backlinks",https://wordsthatsells.com/
 
 Only the "domain" column is required. A column named "url",
 "referring page", "referring domain" or "source" also works.

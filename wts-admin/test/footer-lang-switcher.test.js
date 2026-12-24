@@ -91,18 +91,18 @@ test('footer /en/ links are localized to the page language when the mirror exist
     'th/company/legal/privacy-policy.html',
   ]);
   const footer =
-    '<a href="https://wordsthatsells.website/en/digital-marketing-services/">Services</a>' +
-    '<a href="https://wordsthatsells.website/en/company/legal/privacy-policy.html">Privacy</a>';
+    '<a href="https://wordsthatsells.com/en/digital-marketing-services/">Services</a>' +
+    '<a href="https://wordsthatsells.com/en/company/legal/privacy-policy.html">Privacy</a>';
   const out = localizeFooterLinks(footer, 'th', base);
 
-  assert.match(out, /href="https:\/\/wordsthatsells\.website\/th\/digital-marketing-services\/"/);
-  assert.match(out, /href="https:\/\/wordsthatsells\.website\/th\/company\/legal\/privacy-policy\.html"/);
+  assert.match(out, /href="https:\/\/wordsthatsells\.com\/th\/digital-marketing-services\/"/);
+  assert.match(out, /href="https:\/\/wordsthatsells\.com\/th\/company\/legal\/privacy-policy\.html"/);
   assert.doesNotMatch(out, /\/en\//, 'no /en/ link should survive when a Thai mirror exists');
 });
 
 test('footer link with no localized mirror keeps the working English URL', () => {
   const base = fixtureTree(['th/index.html']); // no Thai resources page
-  const footer = '<a href="https://wordsthatsells.website/en/resources/ai-tools/">Automation</a>';
+  const footer = '<a href="https://wordsthatsells.com/en/resources/ai-tools/">Automation</a>';
   const out = localizeFooterLinks(footer, 'th', base);
 
   // Honest fallback: a real English page beats a crawlable /th/ 404.
@@ -115,7 +115,7 @@ test('a redirect-stub mirror is not localized (would boomerang to English)', () 
   fs.mkdirSync(path.dirname(stub), { recursive: true });
   fs.writeFileSync(stub,
     '<!DOCTYPE html><html><head><meta http-equiv="refresh" content="0;url=/en/"></head></html>');
-  const footer = '<a href="https://wordsthatsells.website/en/company/about-us/">About</a>';
+  const footer = '<a href="https://wordsthatsells.com/en/company/about-us/">About</a>';
 
   assert.equal(localizeFooterLinks(footer, 'th', base), footer);
 });
@@ -130,15 +130,15 @@ test('external links and non-/en paths are never rewritten', () => {
   const base = fixtureTree(['th/index.html']);
   const footer =
     '<a href="https://www.instagram.com/wordsthatsells.website.laos/">IG</a>' +
-    '<a href="mailto:info@wordsthatsells.website">Mail</a>' +
+    '<a href="mailto:info@wordsthatsells.com">Mail</a>' +
     '<a href="/enterprise/plans/">Enterprise</a>' + // /en is not a locale segment here
-    '<img src="https://wordsthatsells.website/images/logo.svg">';
+    '<img src="https://wordsthatsells.com/images/logo.svg">';
   assert.equal(localizeFooterLinks(footer, 'th', base), footer);
 });
 
 test('English pages are left completely untouched', () => {
   const base = fixtureTree(['th/index.html']);
-  const footer = '<a href="https://wordsthatsells.website/en/digital-marketing-services/">Services</a>';
+  const footer = '<a href="https://wordsthatsells.com/en/digital-marketing-services/">Services</a>';
   assert.equal(localizeFooterLinks(footer, 'en', base), footer);
   assert.equal(localizeFooterLinks(footer, null, base), footer);
 });

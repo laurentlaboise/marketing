@@ -65,7 +65,7 @@ If `ADMIN_API_TOKEN` is missing or shorter than 16 characters, all routes return
 ## Base URL
 
 ```
-https://admin.wordsthatsells.website/api/machine/v1
+https://admin.wordsthatsells.com/api/machine/v1
 ```
 
 ## Endpoints
@@ -114,7 +114,7 @@ rules keep them from stepping on each other:
 ### Fetch an article
 
 ```bash
-curl -sS https://admin.wordsthatsells.website/api/machine/v1/articles/logo-design-in-laos-the-data-backed-guide-for-2026 \
+curl -sS https://admin.wordsthatsells.com/api/machine/v1/articles/logo-design-in-laos-the-data-backed-guide-for-2026 \
   -H "Authorization: Bearer $ADMIN_API_TOKEN"
 ```
 
@@ -123,7 +123,7 @@ curl -sS https://admin.wordsthatsells.website/api/machine/v1/articles/logo-desig
 ```bash
 # 1. read the row, note .article.updated_at
 # 2. include it as base_updated_at
-curl -sS -X PUT https://admin.wordsthatsells.website/api/machine/v1/articles/logo-design-in-laos-the-data-backed-guide-for-2026 \
+curl -sS -X PUT https://admin.wordsthatsells.com/api/machine/v1/articles/logo-design-in-laos-the-data-backed-guide-for-2026 \
   -H "Authorization: Bearer $ADMIN_API_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -156,7 +156,7 @@ payload with PUT afterwards. The helper chains both:
 ### Rename a slug
 
 ```bash
-curl -sS -X PUT https://admin.wordsthatsells.website/api/machine/v1/articles/<current-slug-or-uuid> \
+curl -sS -X PUT https://admin.wordsthatsells.com/api/machine/v1/articles/<current-slug-or-uuid> \
   -H "Authorization: Bearer $ADMIN_API_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"slug": "new-seo-slug"}'
@@ -167,19 +167,19 @@ curl -sS -X PUT https://admin.wordsthatsells.website/api/machine/v1/articles/<cu
 
 ### Health
 ```bash
-curl -sS https://admin.wordsthatsells.website/api/machine/v1/health \
+curl -sS https://admin.wordsthatsells.com/api/machine/v1/health \
   -H "Authorization: Bearer $ADMIN_API_TOKEN"
 ```
 
 ### Seed SEA pricing (same as Admin UI button)
 ```bash
-curl -sS -X POST https://admin.wordsthatsells.website/api/machine/v1/seed/pricing \
+curl -sS -X POST https://admin.wordsthatsells.com/api/machine/v1/seed/pricing \
   -H "Authorization: Bearer $ADMIN_API_TOKEN"
 ```
 
 ### Upsert a package
 ```bash
-curl -sS -X PUT https://admin.wordsthatsells.website/api/machine/v1/pricing/packages/growth-engine \
+curl -sS -X PUT https://admin.wordsthatsells.com/api/machine/v1/pricing/packages/growth-engine \
   -H "Authorization: Bearer $ADMIN_API_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -194,7 +194,7 @@ curl -sS -X PUT https://admin.wordsthatsells.website/api/machine/v1/pricing/pack
 
 ### Update a footer social URL
 ```bash
-curl -sS -X PATCH https://admin.wordsthatsells.website/api/machine/v1/footer-settings \
+curl -sS -X PATCH https://admin.wordsthatsells.com/api/machine/v1/footer-settings \
   -H "Authorization: Bearer $ADMIN_API_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"footer_social_youtube":"https://www.youtube.com/@wordsthatsells928"}'

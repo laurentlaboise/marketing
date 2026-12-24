@@ -360,7 +360,7 @@
             <div class="form-group">
               <label class="form-label"><i class="fab fa-google"></i> Google Search Preview</label>
               <div class="serp-preview" id="serpPreview">
-                <div class="serp-url" id="serpUrl">wordsthatsells.website > articles > ...</div>
+                <div class="serp-url" id="serpUrl">wordsthatsells.com > articles > ...</div>
                 <div class="serp-title" id="serpTitle">Article Title</div>
                 <div class="serp-description" id="serpDescription">Article description will appear here...</div>
               </div>
@@ -539,7 +539,7 @@
                       <span>1200 x 630px</span>
                     </div>
                     <div class="fb-preview-content">
-                      <div class="fb-preview-domain" id="fbPreviewDomain">wordsthatsells.website</div>
+                      <div class="fb-preview-domain" id="fbPreviewDomain">wordsthatsells.com</div>
                       <div class="fb-preview-title" id="fbPreviewTitle">Your Article Title</div>
                       <div class="fb-preview-desc" id="fbPreviewDesc">Your article description will appear here...</div>
                     </div>
@@ -559,7 +559,7 @@
                     <div class="tw-preview-content">
                       <div class="tw-preview-title" id="twPreviewTitle">Your Article Title</div>
                       <div class="tw-preview-desc" id="twPreviewDesc">Your article description will appear here...</div>
-                      <div class="tw-preview-domain" id="twPreviewDomain"><i class="fas fa-link"></i> wordsthatsells.website</div>
+                      <div class="tw-preview-domain" id="twPreviewDomain"><i class="fas fa-link"></i> wordsthatsells.com</div>
                     </div>
                   </div>
                 </div>
@@ -576,7 +576,7 @@
                     </div>
                     <div class="li-preview-content">
                       <div class="li-preview-title" id="liPreviewTitle">Your Article Title</div>
-                      <div class="li-preview-domain" id="liPreviewDomain">wordsthatsells.website</div>
+                      <div class="li-preview-domain" id="liPreviewDomain">wordsthatsells.com</div>
                     </div>
                   </div>
                 </div>
@@ -594,7 +594,7 @@
                       </div>
                       <div class="wa-preview-title" id="waPreviewTitle">Your Article Title</div>
                       <div class="wa-preview-desc" id="waPreviewDesc">Your article description...</div>
-                      <div class="wa-preview-domain" id="waPreviewDomain">wordsthatsells.website</div>
+                      <div class="wa-preview-domain" id="waPreviewDomain">wordsthatsells.com</div>
                     </div>
                   </div>
                 </div>
@@ -2227,7 +2227,7 @@ function updateCharCount(input, counterId, optimal) {
 function updateSerpPreview() {
   var title = document.getElementById('seo_title').value || document.getElementById('title').value || 'Article Title';
   var desc = document.getElementById('seo_description').value || document.getElementById('excerpt').value || 'Article description will appear here...';
-  var url = document.getElementById('published_url').value || document.getElementById('canonical_url').value || 'wordsthatsells.website/articles/...';
+  var url = document.getElementById('published_url').value || document.getElementById('canonical_url').value || 'wordsthatsells.com/articles/...';
 
   var serpTitle = document.getElementById('serpTitle');
   var serpDesc = document.getElementById('serpDescription');
@@ -2240,7 +2240,7 @@ function updateSerpPreview() {
       var parsed = new URL(url);
       serpUrl.textContent = parsed.hostname + ' > ' + parsed.pathname.split('/').filter(Boolean).join(' > ');
     } catch(e) {
-      serpUrl.textContent = 'wordsthatsells.website > articles > ...';
+      serpUrl.textContent = 'wordsthatsells.com > articles > ...';
     }
   }
 }
@@ -2316,7 +2316,7 @@ function updateSocialPreviews() {
   }
   var twitterSite = document.getElementById('twitter_site').value;
   if (twDomain && twitterSite) {
-    twDomain.innerHTML = '<i class="fas fa-link"></i> wordsthatsells.website';
+    twDomain.innerHTML = '<i class="fas fa-link"></i> wordsthatsells.com';
   }
 
   // LinkedIn preview (uses OG tags)
@@ -2676,7 +2676,7 @@ function generateSchemaMarkup() {
   var publishedUrl = document.getElementById('published_url').value || document.getElementById('canonical_url').value || '';
   var timeToRead = document.getElementById('time_to_read').value || '';
   var slug = getCurrentArticleSlug();
-  var articleUrl = publishedUrl || ('https://wordsthatsells.website/en/articles/' + slug + '.html');
+  var articleUrl = publishedUrl || ('https://wordsthatsells.com/en/articles/' + slug + '.html');
   var imageObjects = getArticleImageObjects();
   var wordCount = getWordCount();
   var citations = getCitations();
@@ -2722,7 +2722,7 @@ function generateSchemaMarkup() {
     articleObj.author = {
       "@type": "Organization",
       "name": "Words That Sells",
-      "url": "https://wordsthatsells.website",
+      "url": "https://wordsthatsells.com",
       "sameAs": SOCIAL_LINKS
     };
   }
@@ -2732,7 +2732,7 @@ function generateSchemaMarkup() {
     "name": "Words That Sells",
     "logo": {
       "@type": "ImageObject",
-      "url": "https://wordsthatsells.website/assets/images/logo.png"
+      "url": "https://wordsthatsells.com/assets/images/logo.png"
     },
     "sameAs": SOCIAL_LINKS
   };
@@ -2778,8 +2778,8 @@ function generateSchemaMarkup() {
   var breadcrumb = {
     "@type": "BreadcrumbList",
     "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://wordsthatsells.website" },
-      { "@type": "ListItem", "position": 2, "name": "Articles", "item": "https://wordsthatsells.website/en/articles/" },
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://wordsthatsells.com" },
+      { "@type": "ListItem", "position": 2, "name": "Articles", "item": "https://wordsthatsells.com/en/articles/" },
       { "@type": "ListItem", "position": 3, "name": title }
     ]
   };
@@ -2827,7 +2827,7 @@ function generateOgMetaPreview() {
   var resolvedCanonical = canonical || publishedUrl;
 
   var slug = getCurrentArticleSlug();
-  var articleUrl = resolvedCanonical || ('https://wordsthatsells.website/en/articles/' + slug + '/');
+  var articleUrl = resolvedCanonical || ('https://wordsthatsells.com/en/articles/' + slug + '/');
 
   var lines = [];
   lines.push('<!-- SEO Meta Tags -->');
@@ -2836,7 +2836,7 @@ function generateOgMetaPreview() {
   lines.push('<link rel="canonical" href="' + articleUrl + '">');
   lines.push('');
   lines.push('<!-- Open Graph / Facebook / LinkedIn / WhatsApp -->');
-  lines.push('<meta property="og:site_name" content="WordsThatSells.Website">');
+  lines.push('<meta property="og:site_name" content="WordsThatSells.com">');
   lines.push('<meta property="og:type" content="' + ogType + '">');
   lines.push('<meta property="og:title" content="' + resolvedOgTitle + '">');
   lines.push('<meta property="og:description" content="' + resolvedOgDesc + '">');
@@ -2848,7 +2848,7 @@ function generateOgMetaPreview() {
   lines.push('<meta property="og:url" content="' + articleUrl + '">');
   if (publishedAt) lines.push('<meta property="article:published_time" content="' + new Date(publishedAt).toISOString() + '">');
   if (updatedAt) lines.push('<meta property="article:modified_time" content="' + new Date(updatedAt).toISOString() + '">');
-  lines.push('<meta property="article:author" content="WordsThatSells.Website">');
+  lines.push('<meta property="article:author" content="WordsThatSells.com">');
   if (category) lines.push('<meta property="article:section" content="' + category + '">');
   if (tags) {
     tags.split(',').map(function(t) { return t.trim(); }).filter(function(t) { return t; }).forEach(function(tag) {
@@ -3764,7 +3764,7 @@ document.addEventListener('DOMContentLoaded', function() {
   bind('autoCanonicalBtn', function() {
     var slug = getCurrentArticleSlug();
     if (slug) {
-      document.getElementById('canonical_url').value = 'https://wordsthatsells.website/en/articles/' + slug + '.html';
+      document.getElementById('canonical_url').value = 'https://wordsthatsells.com/en/articles/' + slug + '.html';
       checkCanonicalMismatch();
     }
   });
@@ -4178,7 +4178,7 @@ function generateArticlePreview() {
   }
 
   var previewHTML = '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">'
-    + '<title>' + title + ' | WordsThatSells.Website</title>'
+    + '<title>' + title + ' | WordsThatSells.com</title>'
     + '<script src="https://kit.fontawesome.com/a521ce00f6.js" crossorigin="anonymous"><\/script>'
     + '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
     + '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">'
@@ -4332,7 +4332,7 @@ function generateFullArticleHTML() {
   var seoTitle = document.getElementById('seo_title').value || title;
   var seoDesc = document.getElementById('seo_description').value || document.getElementById('excerpt').value || title;
   var featuredImage = document.getElementById('featured_image').value || '';
-  var canonicalUrl = document.getElementById('canonical_url').value || ('https://wordsthatsells.website/en/articles/' + slug + '.html');
+  var canonicalUrl = document.getElementById('canonical_url').value || ('https://wordsthatsells.com/en/articles/' + slug + '.html');
   var robotsMeta = document.getElementById('robots_meta').value || 'index, follow';
   var ogTitle = document.getElementById('og_title').value || seoTitle;
   var ogDesc = document.getElementById('og_description').value || seoDesc;
@@ -4387,14 +4387,14 @@ function generateFullArticleHTML() {
         "headline": title,
         "description": seoDesc,
         "datePublished": publishedISO,
-        "author": { "@type": "Organization", "name": "Words That Sells", "url": "https://wordsthatsells.website" },
-        "publisher": { "@type": "Organization", "name": "Words That Sells", "logo": { "@type": "ImageObject", "url": "https://wordsthatsells.website/assets/images/logo.png" } },
+        "author": { "@type": "Organization", "name": "Words That Sells", "url": "https://wordsthatsells.com" },
+        "publisher": { "@type": "Organization", "name": "Words That Sells", "logo": { "@type": "ImageObject", "url": "https://wordsthatsells.com/assets/images/logo.png" } },
         "mainEntityOfPage": { "@type": "WebPage", "@id": articleUrl }
       }, {
         "@type": "BreadcrumbList",
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://wordsthatsells.website" },
-          { "@type": "ListItem", "position": 2, "name": "Articles", "item": "https://wordsthatsells.website/en/articles/" },
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://wordsthatsells.com" },
+          { "@type": "ListItem", "position": 2, "name": "Articles", "item": "https://wordsthatsells.com/en/articles/" },
           { "@type": "ListItem", "position": 3, "name": title }
         ]
       }]
@@ -4414,7 +4414,7 @@ function generateFullArticleHTML() {
   var html = '<!DOCTYPE html>\n<html lang="en">\n<head>\n'
     + '    <meta charset="UTF-8">\n'
     + '    <meta name="viewport" content="width=device-width, initial-scale=1.0">\n'
-    + '    <title>' + escapeHTMLForAttr(title) + ' | WordsThatSells.Website</title>\n\n'
+    + '    <title>' + escapeHTMLForAttr(title) + ' | WordsThatSells.com</title>\n\n'
     + '    <!-- Favicon -->\n'
     + '    <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">\n'
     + '    <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">\n'
@@ -4425,7 +4425,7 @@ function generateFullArticleHTML() {
     + '    <meta name="robots" content="' + robotsMeta + '">\n'
     + '    <link rel="canonical" href="' + articleUrl + '">\n\n'
     + '    <!-- Open Graph / Facebook / LinkedIn / WhatsApp -->\n'
-    + '    <meta property="og:site_name" content="WordsThatSells.Website">\n'
+    + '    <meta property="og:site_name" content="WordsThatSells.com">\n'
     + '    <meta property="og:type" content="' + ogType + '">\n'
     + '    <meta property="og:title" content="' + escapeHTMLForAttr(ogTitle) + '">\n'
     + '    <meta property="og:description" content="' + escapeHTMLForAttr(ogDesc) + '">\n'
@@ -4433,7 +4433,7 @@ function generateFullArticleHTML() {
     + '    <meta property="og:url" content="' + articleUrl + '">\n'
     + '    <meta property="article:published_time" content="' + publishedISO + '">\n'
     + (updatedISO ? '    <meta property="article:modified_time" content="' + updatedISO + '">\n' : '')
-    + '    <meta property="article:author" content="WordsThatSells.Website">\n'
+    + '    <meta property="article:author" content="WordsThatSells.com">\n'
     + tags.map(function(t) { return '    <meta property="article:tag" content="' + escapeHTMLForAttr(t) + '">'; }).join('\n') + '\n\n'
     + '    <!-- Twitter / X Card -->\n'
     + '    <meta name="twitter:card" content="' + twCard + '">\n'
@@ -4666,7 +4666,7 @@ function publishToGitHub() {
         progressFill.style.width = '100%';
         progressText.textContent = 'Published successfully!';
 
-        var publishedUrl = data.published_url || ('https://wordsthatsells.website/' + filePath);
+        var publishedUrl = data.published_url || ('https://wordsthatsells.com/' + filePath);
         var githubUrl = data.github_url || '#';
 
         // Also update published_url field

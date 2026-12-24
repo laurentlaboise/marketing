@@ -1,6 +1,6 @@
 # Admin Image Function — Co-Agent Review & Improvement Plan
 
-**Date:** 2026-07-20 · **Scope:** `wts-admin` dashboard, focused on `/images/` (https://admin.wordsthatsells.website/images/)
+**Date:** 2026-07-20 · **Scope:** `wts-admin` dashboard, focused on `/images/` (https://admin.wordsthatsells.com/images/)
 **Method:** Dedicated multi-perspective co-agent panel — 5 reviewer roles (admin **user**, **encoder**, **designer**, AI-feature specialist, whole-dashboard analyst), every technical finding adversarially verified by 3 independent lenses (correctness / reproduction / severity), then cross-checked by a completeness critic. 57 agents total; 45 findings confirmed, 0 refuted, 8 additional gaps found by the critic.
 
 ---

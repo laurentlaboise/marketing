@@ -87,9 +87,9 @@
         },
         {
           "icon": "fas fa-envelope",
-          "href": "mailto:info@wordsthatsells.website",
+          "href": "mailto:info@wordsthatsells.com",
           "external": true,
-          "text": "info@wordsthatsells.website"
+          "text": "info@wordsthatsells.com"
         }
       ],
       "columns": [
@@ -98,23 +98,23 @@
           "links": [
             {
               "text": "Digital Marketing",
-              "href": "https://wordsthatsells.website/en/digital-marketing-services/"
+              "href": "https://wordsthatsells.com/en/digital-marketing-services/"
             },
             {
               "text": "Web Development",
-              "href": "https://wordsthatsells.website/en/digital-marketing-services/web-development/"
+              "href": "https://wordsthatsells.com/en/digital-marketing-services/web-development/"
             },
             {
               "text": "Content Creation",
-              "href": "https://wordsthatsells.website/en/digital-marketing-services/content-creation/"
+              "href": "https://wordsthatsells.com/en/digital-marketing-services/content-creation/"
             },
             {
               "text": "Social Media",
-              "href": "https://wordsthatsells.website/en/digital-marketing-services/social-media-management/"
+              "href": "https://wordsthatsells.com/en/digital-marketing-services/social-media-management/"
             },
             {
               "text": "Business Tools",
-              "href": "https://wordsthatsells.website/en/digital-marketing-services/business-tools/"
+              "href": "https://wordsthatsells.com/en/digital-marketing-services/business-tools/"
             }
           ]
         },
@@ -123,19 +123,19 @@
           "links": [
             {
               "text": "Pricing",
-              "href": "https://wordsthatsells.website/en/digital-marketing-services/prices/"
+              "href": "https://wordsthatsells.com/en/digital-marketing-services/prices/"
             },
             {
               "text": "Affiliate Program",
-              "href": "https://wordsthatsells.website/en/company/affiliate-sales/"
+              "href": "https://wordsthatsells.com/en/company/affiliate-sales/"
             },
             {
               "text": "Agencies",
-              "href": "https://wordsthatsells.website/en/company/digital-agencies/"
+              "href": "https://wordsthatsells.com/en/company/digital-agencies/"
             },
             {
               "text": "Automation",
-              "href": "https://wordsthatsells.website/en/resources/ai-tools/"
+              "href": "https://wordsthatsells.com/en/resources/ai-tools/"
             }
           ]
         },
@@ -144,15 +144,15 @@
           "links": [
             {
               "text": "Articles",
-              "href": "https://wordsthatsells.website/en/resources/articles/"
+              "href": "https://wordsthatsells.com/en/resources/articles/"
             },
             {
               "text": "Glossary",
-              "href": "https://wordsthatsells.website/en/resources/glossary/"
+              "href": "https://wordsthatsells.com/en/resources/glossary/"
             },
             {
               "text": "AI Tools",
-              "href": "https://wordsthatsells.website/en/resources/ai-tools/"
+              "href": "https://wordsthatsells.com/en/resources/ai-tools/"
             }
           ]
         },
@@ -161,19 +161,19 @@
           "links": [
             {
               "text": "Privacy Policy",
-              "href": "https://wordsthatsells.website/en/company/legal/privacy-policy.html"
+              "href": "https://wordsthatsells.com/en/company/legal/privacy-policy.html"
             },
             {
               "text": "Terms & Conditions",
-              "href": "https://wordsthatsells.website/en/company/legal/terms-and-conditions.html"
+              "href": "https://wordsthatsells.com/en/company/legal/terms-and-conditions.html"
             },
             {
               "text": "Cookie Policy",
-              "href": "https://wordsthatsells.website/en/company/legal/cookie-policy.html"
+              "href": "https://wordsthatsells.com/en/company/legal/cookie-policy.html"
             },
             {
               "text": "All legal documents",
-              "href": "https://wordsthatsells.website/en/company/legal/"
+              "href": "https://wordsthatsells.com/en/company/legal/"
             }
           ]
         }
@@ -181,15 +181,15 @@
       "legal": [
         {
           "text": "Privacy",
-          "href": "https://wordsthatsells.website/en/company/legal/privacy-policy.html"
+          "href": "https://wordsthatsells.com/en/company/legal/privacy-policy.html"
         },
         {
           "text": "Terms",
-          "href": "https://wordsthatsells.website/en/company/legal/terms-and-conditions.html"
+          "href": "https://wordsthatsells.com/en/company/legal/terms-and-conditions.html"
         },
         {
           "text": "Cookies",
-          "href": "https://wordsthatsells.website/en/company/legal/cookie-policy.html"
+          "href": "https://wordsthatsells.com/en/company/legal/cookie-policy.html"
         }
       ],
       "copyright": "\u00a9 2026 Laboise eworker Laos enterprise. All rights reserved. Tax ID: 275618471000 | Reg ID: 08/04 \u2013 000001253"

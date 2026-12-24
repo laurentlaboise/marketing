@@ -133,7 +133,7 @@ def contact_panel(term: str, page_url: str) -> str:
           message:fd.get('message')||'',
           metadata:{{source:'glossary-article',term:{term_js},page:{page_js},service:fd.get('service')||'',goal:'Higher search rankings'}}
         }};
-        fetch('https://admin.wordsthatsells.website/api/public/submissions',{{
+        fetch('https://admin.wordsthatsells.com/api/public/submissions',{{
           method:'POST',
           headers:{{'Content-Type':'application/json','Accept':'application/json'}},
           body:JSON.stringify(payload)
@@ -162,7 +162,7 @@ def patch_file(path: Path) -> bool:
     t = path.read_text(encoding="utf-8")
     original = t  # for change detection
     term = file_to_term.get(path.name, path.stem.replace("-", " ").title())
-    page_url = f"https://wordsthatsells.website/en/resources/glossary/{path.name}"
+    page_url = f"https://wordsthatsells.com/en/resources/glossary/{path.name}"
 
     # 1) Uniform branded share colors
     t2, n = SHARE_CSS_OLD.subn(SHARE_CSS_NEW, t, count=1)
@@ -196,7 +196,7 @@ def patch_file(path: Path) -> bool:
 
     # 4) CTA talk to team -> button
     t = re.sub(
-        r'<a href="https://wordsthatsells\.website/en/contact/?"[^>]*>Talk to our team</a>',
+        r'<a href="https://wordsthatsells\.(?:com|website)/en/contact/?"[^>]*>Talk to our team</a>',
         '<button type="button" class="cta-team-btn" id="open-team-form">Talk to our team</button>',
         t,
         count=1,

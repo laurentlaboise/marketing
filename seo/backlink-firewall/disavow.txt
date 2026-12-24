@@ -1,5 +1,5 @@
 # ============================================================
-# Google Disavow File — wordsthatsells.website
+# Google Disavow File — wordsthatsells.com
 # Generated: 2026-08-01
 # Reason: Removal of manipulative / spam backlinks from
 #         SEO-service seller domains (fake testimonials and

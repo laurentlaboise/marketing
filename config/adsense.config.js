@@ -1,5 +1,5 @@
 /**
- * Central AdSense configuration for wordsthatsells.website.
+ * Central AdSense configuration for wordsthatsells.com.
  *
  * Single source of truth consumed by scripts/inject-adsense.js.
  * The owner only ever edits two things here:

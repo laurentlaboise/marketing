@@ -1,4 +1,4 @@
-# Responsive Admin Design Plan — admin.wordsthatsells.website
+# Responsive Admin Design Plan — admin.wordsthatsells.com
 
 ## Current State Assessment
 

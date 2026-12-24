@@ -69,7 +69,7 @@ function validRendering(r) {
 }
 
 const PORTAL_BASE = () =>
-  (process.env.PORTAL_URL || process.env.APP_ADMIN_URL || 'https://admin.wordsthatsells.website')
+  (process.env.PORTAL_URL || process.env.APP_ADMIN_URL || 'https://admin.wordsthatsells.com')
     .replace(/\/$/, '');
 
 const jsonError = (res, code, error) => res.status(code).json({ error });

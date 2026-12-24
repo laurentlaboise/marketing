@@ -9,9 +9,9 @@ Ship real **Thai / Lao / French** mirrors of high-value English pages using the 
 
 | Piece | Location |
 |--------|----------|
-| Admin Translations workspace | https://admin.wordsthatsells.website/translations |
+| Admin Translations workspace | https://admin.wordsthatsells.com/translations |
 | Public API (published only) | `GET /api/public/translations/:lang/page` (also `article`, `glossary`, …) |
-| Static generator | `npm run localize -- --api https://admin.wordsthatsells.website` |
+| Static generator | `npm run localize -- --api https://admin.wordsthatsells.com` |
 | Generator code | `scripts/generate-localized-pages.js` + `scripts/lib/html-l10n.js` |
 | Chrome strings | `src/locales/site/{th,la,fr}.json` |
 | Hreflang audit | `npm run audit:hreflang` |
@@ -62,7 +62,7 @@ Tasks:
    large Thai/Lao content without human review unless using the platform’s AI
    batch with status=draft only.
 3. After any published translations appear, run:
-     node scripts/generate-localized-pages.js --api https://admin.wordsthatsells.website --langs th --dry-run
+     node scripts/generate-localized-pages.js --api https://admin.wordsthatsells.com --langs th --dry-run
    then real write for langs that have payload; run --update-en-hreflang;
      npm run sitemap; npm run audit:hreflang
 4. Restore language switcher links ONLY for languages that have real files.

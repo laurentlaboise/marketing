@@ -14,7 +14,7 @@ const GOOGLE = path.join(ROOT, 'sitemap-google.xml');
 const FULL = path.join(ROOT, 'sitemap.xml');
 const INDEX = path.join(ROOT, 'sitemap-index.xml');
 const IMAGES = path.join(ROOT, 'sitemap-images.xml');
-const HOME = 'https://wordsthatsells.website/en/';
+const HOME = 'https://wordsthatsells.com/en/';
 
 function xml(file) {
   return fs.readFileSync(file, 'utf8');

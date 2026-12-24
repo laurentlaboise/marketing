@@ -16,12 +16,12 @@
 #   ./scripts/machine-api.sh raw GET /v1/health
 #
 # Optional:
-#   ADMIN_API_BASE=https://admin.wordsthatsells.website/api/machine
+#   ADMIN_API_BASE=https://admin.wordsthatsells.com/api/machine
 #   (default above; override for local: http://localhost:3000/api/machine)
 
 set -euo pipefail
 
-BASE="${ADMIN_API_BASE:-https://admin.wordsthatsells.website/api/machine}"
+BASE="${ADMIN_API_BASE:-https://admin.wordsthatsells.com/api/machine}"
 TOKEN="${ADMIN_API_TOKEN:-}"
 
 usage() {

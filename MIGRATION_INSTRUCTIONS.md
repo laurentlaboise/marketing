@@ -64,8 +64,8 @@ After migration, test the API:
    ```
 
 3. **Visit your resources page:**
-   - Articles: https://wordsthatsells.website/en/resources/articles/
-   - Guides: https://wordsthatsells.website/en/resources/guides/
+   - Articles: https://wordsthatsells.com/en/resources/articles/
+   - Guides: https://wordsthatsells.com/en/resources/guides/
 
 ## What Was Fixed
 

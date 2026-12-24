@@ -1,5 +1,5 @@
 /**
- * Central GA4 configuration for wordsthatsells.website.
+ * Central GA4 configuration for wordsthatsells.com.
  *
  * Single source of truth consumed by scripts/inject-ga.js.
  * Measurement ID is the live gtag.js property (not a GTM container).

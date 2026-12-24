@@ -2,7 +2,7 @@
  * Article SEO helpers shared by the sitemap gate, GitHub publish, and tests.
  * Public article URLs are always `/{lang}/articles/{slug}.html`.
  */
-const SITE_ORIGIN = 'https://wordsthatsells.website';
+const SITE_ORIGIN = 'https://wordsthatsells.com';
 
 function articlePublicPath(slug, lang = 'en') {
   const clean = String(slug || '')
@@ -44,7 +44,7 @@ function assertArticleHead(html, { slug, keywords = [] } = {}) {
   if (!/"@type"\s*:\s*"Article"/i.test(html)) {
     errors.push('missing schema.org Article JSON-LD (SOS)');
   }
-  if (url && /hreflang=["']x-default["'][^>]*href=["']https:\/\/wordsthatsells\.website\/en\/["']/i.test(head)) {
+  if (url && /hreflang=["']x-default["'][^>]*href=["']https:\/\/wordsthatsells\.(?:com|website)\/en\/["']/i.test(head)) {
     errors.push('x-default hreflang must not point at the homepage');
   }
   if (keywords.length) {

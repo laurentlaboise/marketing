@@ -50,18 +50,18 @@ This section shows which schema.org types are used across the site:
   "@type": "Article",
   "headline": "South Korea AI Law Compliance: What Marketers Need to Know in 2026",
   "description": "Navigate South Korea's AI Basic Act with our compliance guide. Learn key provisions, high-risk classifications, and practical strategies for marketing teams targeting Korean markets.",
-  "image": "https://wordsthatsells.website/images/South%20Korea%20AI%20Law%20Compliance%20What%20Marketers%20Need%20to%20Know%20in%202026.png",
+  "image": "https://wordsthatsells.com/images/South%20Korea%20AI%20Law%20Compliance%20What%20Marketers%20Need%20to%20Know%20in%202026.png",
   "datePublished": "2026-01-27",
   "author": {
     "@type": "Organization",
-    "name": "WordsThatSells.Website"
+    "name": "WordsThatSells.com"
   },
   "publisher": {
     "@type": "Organization",
-    "name": "WordsThatSells.Website",
+    "name": "WordsThatSells.com",
     "logo": {
       "@type": "ImageObject",
-      "url": "https://wordsthatsells.website/images/wts-logo.png"
+      "url": "https://wordsthatsells.com/images/wts-logo.png"
     }
   }
 }
@@ -133,13 +133,13 @@ This section shows which schema.org types are used across the site:
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://wordsthatsells.website"
+      "item": "https://wordsthatsells.com"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Articles",
-      "item": "https://wordsthatsells.website/en/articles/"
+      "item": "https://wordsthatsells.com/en/articles/"
     },
     {
       "@type": "ListItem",
@@ -163,26 +163,26 @@ This section shows which schema.org types are used across the site:
   "@type": "Article",
   "headline": "AI in Southeast Asia: Market Opportunities and Business Transformation in 2026",
   "description": "Discover how AI is transforming Southeast Asian markets with insights on opportunities, regulations, and business strategies for 2026.",
-  "image": "https://wordsthatsells.website/images/ai-southeast-asia.jpg",
+  "image": "https://wordsthatsells.com/images/ai-southeast-asia.jpg",
   "datePublished": "2026-01-26T00:00:00.000Z",
   "dateModified": "2026-01-27T00:00:00.000Z",
   "author": {
     "@type": "Organization",
-    "name": "WordsThatSells.Website",
-    "url": "https://wordsthatsells.website"
+    "name": "WordsThatSells.com",
+    "url": "https://wordsthatsells.com"
   },
   "publisher": {
     "@type": "Organization",
-    "name": "WordsThatSells.Website",
-    "url": "https://wordsthatsells.website",
+    "name": "WordsThatSells.com",
+    "url": "https://wordsthatsells.com",
     "logo": {
       "@type": "ImageObject",
-      "url": "https://wordsthatsells.website/logo.png"
+      "url": "https://wordsthatsells.com/logo.png"
     }
   },
   "mainEntityOfPage": {
     "@type": "WebPage",
-    "@id": "https://wordsthatsells.website/en/articles/ai-in-southeast-asia-market-opportunities-and-business-transformation-in-2026.html"
+    "@id": "https://wordsthatsells.com/en/articles/ai-in-southeast-asia-market-opportunities-and-business-transformation-in-2026.html"
   }
 }
 ```
@@ -196,19 +196,19 @@ This section shows which schema.org types are used across the site:
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://wordsthatsells.website"
+      "item": "https://wordsthatsells.com"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Articles",
-      "item": "https://wordsthatsells.website/en/resources/articles/"
+      "item": "https://wordsthatsells.com/en/resources/articles/"
     },
     {
       "@type": "ListItem",
       "position": 3,
       "name": "AI in Southeast Asia: Market Opportunities and Business Transformation in 2026",
-      "item": "https://wordsthatsells.website/en/articles/ai-in-southeast-asia-market-opportunities-and-business-transformation-in-2026.html"
+      "item": "https://wordsthatsells.com/en/articles/ai-in-southeast-asia-market-opportunities-and-business-transformation-in-2026.html"
     }
   ]
 }
@@ -228,8 +228,8 @@ This section shows which schema.org types are used across the site:
     {
       "@type": "Organization",
       "name": "AI Digital Marketing Agency Laos",
-      "url": "https://wordsthatsells.website",
-      "logo": "https://wordsthatsells.website/logo.png",
+      "url": "https://wordsthatsells.com",
+      "logo": "https://wordsthatsells.com/logo.png",
       "contactPoint": {
         "@type": "ContactPoint",
         "telephone": "+8562055528034",
@@ -260,7 +260,7 @@ This section shows which schema.org types are used across the site:
       },
       "priceRange": "$$$",
       "telephone": "+8562055528034",
-      "image": "https://wordsthatsells.website/images/ai-digital-marketing-laos.jpg"
+      "image": "https://wordsthatsells.com/images/ai-digital-marketing-laos.jpg"
     },
     {
       "@type": "BreadcrumbList",
@@ -269,13 +269,13 @@ This section shows which schema.org types are used across the site:
           "@type": "ListItem",
           "position": 1,
           "name": "Home",
-          "item": "https://wordsthatsells.website"
+          "item": "https://wordsthatsells.com"
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "Digital Marketing Services",
-          "item": "https://wordsthatsells.website/seo-digital-marketing"
+          "item": "https://wordsthatsells.com/seo-digital-marketing"
         }
       ]
     },
@@ -307,23 +307,23 @@ This section shows which schema.org types are used across the site:
       "sku": "AI-HUB-001",
       "brand": {
         "@type": "Brand",
-        "name": "WordsThatSells.Website"
+        "name": "WordsThatSells.com"
       },
       "offers": {
         "@type": "Offer",
         "priceCurrency": "USD",
         "price": "10000.00",
-        "url": "https://wordsthatsells.website/ai-marketing-hub",
+        "url": "https://wordsthatsells.com/ai-marketing-hub",
         "availability": "https://schema.org/InStock",
         "priceValidUntil": "2026-12-31"
       }
     },
     {
       "@type": "WebSite",
-      "url": "https://wordsthatsells.website",
+      "url": "https://wordsthatsells.com",
       "potentialAction": {
         "@type": "SearchAction",
-        "target": "https://wordsthatsells.website/search?q={search_term_string}",
+        "target": "https://wordsthatsells.com/search?q={search_term_string}",
         "query-input": "required name=search_term_string"
       }
     }
@@ -345,8 +345,8 @@ This section shows which schema.org types are used across the site:
     {
       "@type": "Organization",
       "name": "AI Digital Marketing Agency Laos",
-      "url": "https://wordsthatsells.website",
-      "logo": "https://wordsthatsells.website/logo.png",
+      "url": "https://wordsthatsells.com",
+      "logo": "https://wordsthatsells.com/logo.png",
       "contactPoint": {
         "@type": "ContactPoint",
         "telephone": "+8562055528034",
@@ -377,7 +377,7 @@ This section shows which schema.org types are used across the site:
       },
       "priceRange": "$$$",
       "telephone": "+8562055528034",
-      "image": "https://wordsthatsells.website/images/ai-digital-marketing-laos.jpg"
+      "image": "https://wordsthatsells.com/images/ai-digital-marketing-laos.jpg"
     },
     {
       "@type": "BreadcrumbList",
@@ -386,13 +386,13 @@ This section shows which schema.org types are used across the site:
           "@type": "ListItem",
           "position": 1,
           "name": "Home",
-          "item": "https://wordsthatsells.website"
+          "item": "https://wordsthatsells.com"
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "Digital Marketing Services",
-          "item": "https://wordsthatsells.website/seo-digital-marketing"
+          "item": "https://wordsthatsells.com/seo-digital-marketing"
         }
       ]
     },
@@ -424,23 +424,23 @@ This section shows which schema.org types are used across the site:
       "sku": "AI-HUB-001",
       "brand": {
         "@type": "Brand",
-        "name": "WordsThatSells.Website"
+        "name": "WordsThatSells.com"
       },
       "offers": {
         "@type": "Offer",
         "priceCurrency": "USD",
         "price": "10000.00",
-        "url": "https://wordsthatsells.website/ai-marketing-hub",
+        "url": "https://wordsthatsells.com/ai-marketing-hub",
         "availability": "https://schema.org/InStock",
         "priceValidUntil": "2026-12-31"
       }
     },
     {
       "@type": "WebSite",
-      "url": "https://wordsthatsells.website",
+      "url": "https://wordsthatsells.com",
       "potentialAction": {
         "@type": "SearchAction",
-        "target": "https://wordsthatsells.website/search?q={search_term_string}",
+        "target": "https://wordsthatsells.com/search?q={search_term_string}",
         "query-input": "required name=search_term_string"
       }
     }
@@ -462,8 +462,8 @@ This section shows which schema.org types are used across the site:
     {
       "@type": "Organization",
       "name": "AI Digital Marketing Agency Laos",
-      "url": "https://wordsthatsells.website",
-      "logo": "https://wordsthatsells.website/logo.png",
+      "url": "https://wordsthatsells.com",
+      "logo": "https://wordsthatsells.com/logo.png",
       "contactPoint": {
         "@type": "ContactPoint",
         "telephone": "+8562055528034",
@@ -494,7 +494,7 @@ This section shows which schema.org types are used across the site:
       },
       "priceRange": "$$$",
       "telephone": "+8562055528034",
-      "image": "https://wordsthatsells.website/images/ai-digital-marketing-laos.jpg"
+      "image": "https://wordsthatsells.com/images/ai-digital-marketing-laos.jpg"
     },
     {
       "@type": "BreadcrumbList",
@@ -503,13 +503,13 @@ This section shows which schema.org types are used across the site:
           "@type": "ListItem",
           "position": 1,
           "name": "Home",
-          "item": "https://wordsthatsells.website"
+          "item": "https://wordsthatsells.com"
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "Digital Marketing Services",
-          "item": "https://wordsthatsells.website/seo-digital-marketing"
+          "item": "https://wordsthatsells.com/seo-digital-marketing"
         }
       ]
     },
@@ -541,23 +541,23 @@ This section shows which schema.org types are used across the site:
       "sku": "AI-HUB-001",
       "brand": {
         "@type": "Brand",
-        "name": "WordsThatSells.Website"
+        "name": "WordsThatSells.com"
       },
       "offers": {
         "@type": "Offer",
         "priceCurrency": "USD",
         "price": "10000.00",
-        "url": "https://wordsthatsells.website/ai-marketing-hub",
+        "url": "https://wordsthatsells.com/ai-marketing-hub",
         "availability": "https://schema.org/InStock",
         "priceValidUntil": "2026-12-31"
       }
     },
     {
       "@type": "WebSite",
-      "url": "https://wordsthatsells.website",
+      "url": "https://wordsthatsells.com",
       "potentialAction": {
         "@type": "SearchAction",
-        "target": "https://wordsthatsells.website/search?q={search_term_string}",
+        "target": "https://wordsthatsells.com/search?q={search_term_string}",
         "query-input": "required name=search_term_string"
       }
     }
@@ -579,8 +579,8 @@ This section shows which schema.org types are used across the site:
     {
       "@type": "Organization",
       "name": "AI Digital Marketing Agency Laos",
-      "url": "https://wordsthatsells.website",
-      "logo": "https://wordsthatsells.website/logo.png",
+      "url": "https://wordsthatsells.com",
+      "logo": "https://wordsthatsells.com/logo.png",
       "contactPoint": {
         "@type": "ContactPoint",
         "telephone": "+8562055528034",
@@ -611,7 +611,7 @@ This section shows which schema.org types are used across the site:
       },
       "priceRange": "$$$",
       "telephone": "+8562055528034",
-      "image": "https://wordsthatsells.website/images/ai-digital-marketing-laos.jpg"
+      "image": "https://wordsthatsells.com/images/ai-digital-marketing-laos.jpg"
     },
     {
       "@type": "BreadcrumbList",
@@ -620,13 +620,13 @@ This section shows which schema.org types are used across the site:
           "@type": "ListItem",
           "position": 1,
           "name": "Home",
-          "item": "https://wordsthatsells.website"
+          "item": "https://wordsthatsells.com"
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "Digital Marketing Services",
-          "item": "https://wordsthatsells.website/seo-digital-marketing"
+          "item": "https://wordsthatsells.com/seo-digital-marketing"
         }
       ]
     },
@@ -658,23 +658,23 @@ This section shows which schema.org types are used across the site:
       "sku": "AI-HUB-001",
       "brand": {
         "@type": "Brand",
-        "name": "WordsThatSells.Website"
+        "name": "WordsThatSells.com"
       },
       "offers": {
         "@type": "Offer",
         "priceCurrency": "USD",
         "price": "10000.00",
-        "url": "https://wordsthatsells.website/ai-marketing-hub",
+        "url": "https://wordsthatsells.com/ai-marketing-hub",
         "availability": "https://schema.org/InStock",
         "priceValidUntil": "2026-12-31"
       }
     },
     {
       "@type": "WebSite",
-      "url": "https://wordsthatsells.website",
+      "url": "https://wordsthatsells.com",
       "potentialAction": {
         "@type": "SearchAction",
-        "target": "https://wordsthatsells.website/search?q={search_term_string}",
+        "target": "https://wordsthatsells.com/search?q={search_term_string}",
         "query-input": "required name=search_term_string"
       }
     }
@@ -696,8 +696,8 @@ This section shows which schema.org types are used across the site:
     {
       "@type": "Organization",
       "name": "AI Digital Marketing Agency Laos",
-      "url": "https://wordsthatsells.website",
-      "logo": "https://wordsthatsells.website/logo.png",
+      "url": "https://wordsthatsells.com",
+      "logo": "https://wordsthatsells.com/logo.png",
       "contactPoint": {
         "@type": "ContactPoint",
         "telephone": "+8562055528034",
@@ -728,7 +728,7 @@ This section shows which schema.org types are used across the site:
       },
       "priceRange": "$$$",
       "telephone": "+8562055528034",
-      "image": "https://wordsthatsells.website/images/ai-digital-marketing-laos.jpg"
+      "image": "https://wordsthatsells.com/images/ai-digital-marketing-laos.jpg"
     },
     {
       "@type": "BreadcrumbList",
@@ -737,13 +737,13 @@ This section shows which schema.org types are used across the site:
           "@type": "ListItem",
           "position": 1,
           "name": "Home",
-          "item": "https://wordsthatsells.website"
+          "item": "https://wordsthatsells.com"
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "Digital Marketing Services",
-          "item": "https://wordsthatsells.website/seo-digital-marketing"
+          "item": "https://wordsthatsells.com/seo-digital-marketing"
         }
       ]
     },
@@ -775,23 +775,23 @@ This section shows which schema.org types are used across the site:
       "sku": "AI-HUB-001",
       "brand": {
         "@type": "Brand",
-        "name": "WordsThatSells.Website"
+        "name": "WordsThatSells.com"
       },
       "offers": {
         "@type": "Offer",
         "priceCurrency": "USD",
         "price": "10000.00",
-        "url": "https://wordsthatsells.website/ai-marketing-hub",
+        "url": "https://wordsthatsells.com/ai-marketing-hub",
         "availability": "https://schema.org/InStock",
         "priceValidUntil": "2026-12-31"
       }
     },
     {
       "@type": "WebSite",
-      "url": "https://wordsthatsells.website",
+      "url": "https://wordsthatsells.com",
       "potentialAction": {
         "@type": "SearchAction",
-        "target": "https://wordsthatsells.website/search?q={search_term_string}",
+        "target": "https://wordsthatsells.com/search?q={search_term_string}",
         "query-input": "required name=search_term_string"
       }
     }
@@ -813,8 +813,8 @@ This section shows which schema.org types are used across the site:
     {
       "@type": "Organization",
       "name": "AI Digital Marketing Agency Laos",
-      "url": "https://wordsthatsells.website",
-      "logo": "https://wordsthatsells.website/logo.png",
+      "url": "https://wordsthatsells.com",
+      "logo": "https://wordsthatsells.com/logo.png",
       "contactPoint": {
         "@type": "ContactPoint",
         "telephone": "+8562055528034",
@@ -845,7 +845,7 @@ This section shows which schema.org types are used across the site:
       },
       "priceRange": "$$$",
       "telephone": "+8562055528034",
-      "image": "https://wordsthatsells.website/images/ai-digital-marketing-laos.jpg"
+      "image": "https://wordsthatsells.com/images/ai-digital-marketing-laos.jpg"
     },
     {
       "@type": "BreadcrumbList",
@@ -854,13 +854,13 @@ This section shows which schema.org types are used across the site:
           "@type": "ListItem",
           "position": 1,
           "name": "Home",
-          "item": "https://wordsthatsells.website"
+          "item": "https://wordsthatsells.com"
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "Digital Marketing Services",
-          "item": "https://wordsthatsells.website/seo-digital-marketing"
+          "item": "https://wordsthatsells.com/seo-digital-marketing"
         }
       ]
     },
@@ -892,23 +892,23 @@ This section shows which schema.org types are used across the site:
       "sku": "AI-HUB-001",
       "brand": {
         "@type": "Brand",
-        "name": "WordsThatSells.Website"
+        "name": "WordsThatSells.com"
       },
       "offers": {
         "@type": "Offer",
         "priceCurrency": "USD",
         "price": "10000.00",
-        "url": "https://wordsthatsells.website/ai-marketing-hub",
+        "url": "https://wordsthatsells.com/ai-marketing-hub",
         "availability": "https://schema.org/InStock",
         "priceValidUntil": "2026-12-31"
       }
     },
     {
       "@type": "WebSite",
-      "url": "https://wordsthatsells.website",
+      "url": "https://wordsthatsells.com",
       "potentialAction": {
         "@type": "SearchAction",
-        "target": "https://wordsthatsells.website/search?q={search_term_string}",
+        "target": "https://wordsthatsells.com/search?q={search_term_string}",
         "query-input": "required name=search_term_string"
       }
     }
@@ -930,8 +930,8 @@ This section shows which schema.org types are used across the site:
     {
       "@type": "Organization",
       "name": "AI Digital Marketing Agency Laos",
-      "url": "https://wordsthatsells.website",
-      "logo": "https://wordsthatsells.website/logo.png",
+      "url": "https://wordsthatsells.com",
+      "logo": "https://wordsthatsells.com/logo.png",
       "contactPoint": {
         "@type": "ContactPoint",
         "telephone": "+8562055528034",
@@ -962,7 +962,7 @@ This section shows which schema.org types are used across the site:
       },
       "priceRange": "$$$",
       "telephone": "+8562055528034",
-      "image": "https://wordsthatsells.website/images/ai-digital-marketing-laos.jpg"
+      "image": "https://wordsthatsells.com/images/ai-digital-marketing-laos.jpg"
     },
     {
       "@type": "BreadcrumbList",
@@ -971,13 +971,13 @@ This section shows which schema.org types are used across the site:
           "@type": "ListItem",
           "position": 1,
           "name": "Home",
-          "item": "https://wordsthatsells.website"
+          "item": "https://wordsthatsells.com"
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "Digital Marketing Services",
-          "item": "https://wordsthatsells.website/seo-digital-marketing"
+          "item": "https://wordsthatsells.com/seo-digital-marketing"
         }
       ]
     },
@@ -1009,23 +1009,23 @@ This section shows which schema.org types are used across the site:
       "sku": "AI-HUB-001",
       "brand": {
         "@type": "Brand",
-        "name": "WordsThatSells.Website"
+        "name": "WordsThatSells.com"
       },
       "offers": {
         "@type": "Offer",
         "priceCurrency": "USD",
         "price": "10000.00",
-        "url": "https://wordsthatsells.website/ai-marketing-hub",
+        "url": "https://wordsthatsells.com/ai-marketing-hub",
         "availability": "https://schema.org/InStock",
         "priceValidUntil": "2026-12-31"
       }
     },
     {
       "@type": "WebSite",
-      "url": "https://wordsthatsells.website",
+      "url": "https://wordsthatsells.com",
       "potentialAction": {
         "@type": "SearchAction",
-        "target": "https://wordsthatsells.website/search?q={search_term_string}",
+        "target": "https://wordsthatsells.com/search?q={search_term_string}",
         "query-input": "required name=search_term_string"
       }
     }
@@ -1047,8 +1047,8 @@ This section shows which schema.org types are used across the site:
     {
       "@type": "Organization",
       "name": "AI Digital Marketing Agency Laos",
-      "url": "https://wordsthatsells.website",
-      "logo": "https://wordsthatsells.website/logo.png",
+      "url": "https://wordsthatsells.com",
+      "logo": "https://wordsthatsells.com/logo.png",
       "contactPoint": {
         "@type": "ContactPoint",
         "telephone": "+8562055528034",
@@ -1079,7 +1079,7 @@ This section shows which schema.org types are used across the site:
       },
       "priceRange": "$$$",
       "telephone": "+8562055528034",
-      "image": "https://wordsthatsells.website/images/ai-digital-marketing-laos.jpg"
+      "image": "https://wordsthatsells.com/images/ai-digital-marketing-laos.jpg"
     },
     {
       "@type": "BreadcrumbList",
@@ -1088,13 +1088,13 @@ This section shows which schema.org types are used across the site:
           "@type": "ListItem",
           "position": 1,
           "name": "Home",
-          "item": "https://wordsthatsells.website"
+          "item": "https://wordsthatsells.com"
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "Digital Marketing Services",
-          "item": "https://wordsthatsells.website/seo-digital-marketing"
+          "item": "https://wordsthatsells.com/seo-digital-marketing"
         }
       ]
     },
@@ -1126,23 +1126,23 @@ This section shows which schema.org types are used across the site:
       "sku": "AI-HUB-001",
       "brand": {
         "@type": "Brand",
-        "name": "WordsThatSells.Website"
+        "name": "WordsThatSells.com"
       },
       "offers": {
         "@type": "Offer",
         "priceCurrency": "USD",
         "price": "10000.00",
-        "url": "https://wordsthatsells.website/ai-marketing-hub",
+        "url": "https://wordsthatsells.com/ai-marketing-hub",
         "availability": "https://schema.org/InStock",
         "priceValidUntil": "2026-12-31"
       }
     },
     {
       "@type": "WebSite",
-      "url": "https://wordsthatsells.website",
+      "url": "https://wordsthatsells.com",
       "potentialAction": {
         "@type": "SearchAction",
-        "target": "https://wordsthatsells.website/search?q={search_term_string}",
+        "target": "https://wordsthatsells.com/search?q={search_term_string}",
         "query-input": "required name=search_term_string"
       }
     }
@@ -1164,8 +1164,8 @@ This section shows which schema.org types are used across the site:
     {
       "@type": "Organization",
       "name": "AI Digital Marketing Agency Laos",
-      "url": "https://wordsthatsells.website",
-      "logo": "https://wordsthatsells.website/logo.png",
+      "url": "https://wordsthatsells.com",
+      "logo": "https://wordsthatsells.com/logo.png",
       "contactPoint": {
         "@type": "ContactPoint",
         "telephone": "+8562055528034",
@@ -1196,7 +1196,7 @@ This section shows which schema.org types are used across the site:
       },
       "priceRange": "$$$",
       "telephone": "+8562055528034",
-      "image": "https://wordsthatsells.website/images/ai-digital-marketing-laos.jpg"
+      "image": "https://wordsthatsells.com/images/ai-digital-marketing-laos.jpg"
     },
     {
       "@type": "BreadcrumbList",
@@ -1205,13 +1205,13 @@ This section shows which schema.org types are used across the site:
           "@type": "ListItem",
           "position": 1,
           "name": "Home",
-          "item": "https://wordsthatsells.website"
+          "item": "https://wordsthatsells.com"
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "Digital Marketing Services",
-          "item": "https://wordsthatsells.website/seo-digital-marketing"
+          "item": "https://wordsthatsells.com/seo-digital-marketing"
         }
       ]
     },
@@ -1243,23 +1243,23 @@ This section shows which schema.org types are used across the site:
       "sku": "AI-HUB-001",
       "brand": {
         "@type": "Brand",
-        "name": "WordsThatSells.Website"
+        "name": "WordsThatSells.com"
       },
       "offers": {
         "@type": "Offer",
         "priceCurrency": "USD",
         "price": "10000.00",
-        "url": "https://wordsthatsells.website/ai-marketing-hub",
+        "url": "https://wordsthatsells.com/ai-marketing-hub",
         "availability": "https://schema.org/InStock",
         "priceValidUntil": "2026-12-31"
       }
     },
     {
       "@type": "WebSite",
-      "url": "https://wordsthatsells.website",
+      "url": "https://wordsthatsells.com",
       "potentialAction": {
         "@type": "SearchAction",
-        "target": "https://wordsthatsells.website/search?q={search_term_string}",
+        "target": "https://wordsthatsells.com/search?q={search_term_string}",
         "query-input": "required name=search_term_string"
       }
     }
@@ -1281,8 +1281,8 @@ This section shows which schema.org types are used across the site:
     {
       "@type": "Organization",
       "name": "AI Digital Marketing Agency Laos",
-      "url": "https://wordsthatsells.website",
-      "logo": "https://wordsthatsells.website/logo.png",
+      "url": "https://wordsthatsells.com",
+      "logo": "https://wordsthatsells.com/logo.png",
       "contactPoint": {
         "@type": "ContactPoint",
         "telephone": "+8562055528034",
@@ -1313,7 +1313,7 @@ This section shows which schema.org types are used across the site:
       },
       "priceRange": "$$$",
       "telephone": "+8562055528034",
-      "image": "https://wordsthatsells.website/images/ai-digital-marketing-laos.jpg"
+      "image": "https://wordsthatsells.com/images/ai-digital-marketing-laos.jpg"
     },
     {
       "@type": "BreadcrumbList",
@@ -1322,13 +1322,13 @@ This section shows which schema.org types are used across the site:
           "@type": "ListItem",
           "position": 1,
           "name": "Home",
-          "item": "https://wordsthatsells.website"
+          "item": "https://wordsthatsells.com"
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "Digital Marketing Services",
-          "item": "https://wordsthatsells.website/seo-digital-marketing"
+          "item": "https://wordsthatsells.com/seo-digital-marketing"
         }
       ]
     },
@@ -1360,23 +1360,23 @@ This section shows which schema.org types are used across the site:
       "sku": "AI-HUB-001",
       "brand": {
         "@type": "Brand",
-        "name": "WordsThatSells.Website"
+        "name": "WordsThatSells.com"
       },
       "offers": {
         "@type": "Offer",
         "priceCurrency": "USD",
         "price": "10000.00",
-        "url": "https://wordsthatsells.website/ai-marketing-hub",
+        "url": "https://wordsthatsells.com/ai-marketing-hub",
         "availability": "https://schema.org/InStock",
         "priceValidUntil": "2026-12-31"
       }
     },
     {
       "@type": "WebSite",
-      "url": "https://wordsthatsells.website",
+      "url": "https://wordsthatsells.com",
       "potentialAction": {
         "@type": "SearchAction",
-        "target": "https://wordsthatsells.website/search?q={search_term_string}",
+        "target": "https://wordsthatsells.com/search?q={search_term_string}",
         "query-input": "required name=search_term_string"
       }
     }
@@ -1398,8 +1398,8 @@ This section shows which schema.org types are used across the site:
     {
       "@type": "Organization",
       "name": "AI Digital Marketing Agency Laos",
-      "url": "https://wordsthatsells.website",
-      "logo": "https://wordsthatsells.website/logo.png",
+      "url": "https://wordsthatsells.com",
+      "logo": "https://wordsthatsells.com/logo.png",
       "contactPoint": {
         "@type": "ContactPoint",
         "telephone": "+8562055528034",
@@ -1430,7 +1430,7 @@ This section shows which schema.org types are used across the site:
       },
       "priceRange": "$$$",
       "telephone": "+8562055528034",
-      "image": "https://wordsthatsells.website/images/ai-digital-marketing-laos.jpg"
+      "image": "https://wordsthatsells.com/images/ai-digital-marketing-laos.jpg"
     },
     {
       "@type": "BreadcrumbList",
@@ -1439,13 +1439,13 @@ This section shows which schema.org types are used across the site:
           "@type": "ListItem",
           "position": 1,
           "name": "Home",
-          "item": "https://wordsthatsells.website"
+          "item": "https://wordsthatsells.com"
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "Digital Marketing Services",
-          "item": "https://wordsthatsells.website/seo-digital-marketing"
+          "item": "https://wordsthatsells.com/seo-digital-marketing"
         }
       ]
     },
@@ -1474,27 +1474,27 @@ This section shows which schema.org types are used across the site:
       "@type": "Product",
       "name": "AI Marketing Hub - Annual Subscription",
       "description": "The best reason to revolutionize your marketing now with our AI Marketing Hub! This comprehensive platform leverages advanced artificial intelligence to automate routine tasks, analyze complex data, and personalize customer interactions, empowering your business to achieve unprecedented efficiency and targeted reach. Ideal for businesses that can afford $10,000 per year.",
-      "image": "https://wordsthatsells.website/images/SEO_AI_Digital_Marketing_Agency_Laos_Thailand_Asia_logo_full-colour_PNG_1080X1080.png",
+      "image": "https://wordsthatsells.com/images/SEO_AI_Digital_Marketing_Agency_Laos_Thailand_Asia_logo_full-colour_PNG_1080X1080.png",
       "sku": "AI-HUB-001",
       "brand": {
         "@type": "Brand",
-        "name": "WordsThatSells.Website"
+        "name": "WordsThatSells.com"
       },
       "offers": {
         "@type": "Offer",
         "priceCurrency": "USD",
         "price": "10000.00",
-        "url": "https://wordsthatsells.website/ai-marketing-hub",
+        "url": "https://wordsthatsells.com/ai-marketing-hub",
         "availability": "https://schema.org/InStock",
         "priceValidUntil": "2026-12-31"
       }
     },
     {
       "@type": "WebSite",
-      "url": "https://wordsthatsells.website",
+      "url": "https://wordsthatsells.com",
       "potentialAction": {
         "@type": "SearchAction",
-        "target": "https://wordsthatsells.website/search?q={search_term_string}",
+        "target": "https://wordsthatsells.com/search?q={search_term_string}",
         "query-input": "required name=search_term_string"
       }
     }

@@ -294,7 +294,7 @@ app.use('/q', require('./src/routes/portal-qr'));
 // its own role gate.
 app.use('/api/help-ai', require('./src/routes/help-ai'));
 
-// On the customer subdomain (my.wordsthatsells.website → same service),
+// On the customer subdomain (my.wordsthatsells.com → same service),
 // the portal is the site root.
 app.use((req, res, next) => {
   if (req.hostname && req.hostname.startsWith('my.') && req.path === '/') {

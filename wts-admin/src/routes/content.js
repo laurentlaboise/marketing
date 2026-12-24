@@ -212,7 +212,7 @@ router.post('/articles', [
     }
 
     // Auto-populate canonical URL from slug if empty
-    const resolvedCanonical = canonical_url || `https://wordsthatsells.website/en/articles/${slug}.html`;
+    const resolvedCanonical = canonical_url || `https://wordsthatsells.com/en/articles/${slug}.html`;
 
     // Keep listing teaser in sync with Content Labels (chapters/facts/sources)
     const regeneratedTeaser = buildArticleListingTeaserHtml({
@@ -442,7 +442,7 @@ router.post('/articles/publish-github', logActivity('article_publish_github'), a
       return res.status(502).json({ success: false, error: why });
     }
 
-    const publishedUrl = `https://wordsthatsells.website/${repoPath}`;
+    const publishedUrl = `https://wordsthatsells.com/${repoPath}`;
     let sitemap = null;
     try {
       sitemap = await githubContent.upsertArticleSitemap(publishedUrl);
@@ -607,7 +607,7 @@ router.post('/articles/:id', async (req, res) => {
     }
 
     // Auto-populate canonical URL from slug if empty
-    const resolvedCanonical = canonical_url || `https://wordsthatsells.website/en/articles/${slug}.html`;
+    const resolvedCanonical = canonical_url || `https://wordsthatsells.com/en/articles/${slug}.html`;
 
     // Keep listing teaser in sync with Content Labels on every Update Article
     const regeneratedTeaser = buildArticleListingTeaserHtml({
@@ -791,7 +791,7 @@ async function analyzeArticleWithAI(title, content, excerpt) {
     messages: [
       {
         role: 'user',
-        content: `You are an SEO and content marketing expert for WordsThatSells.website, a digital marketing agency. Analyze this article and generate optimized metadata, then record it with the ${ARTICLE_SEO_TOOL.name} tool.
+        content: `You are an SEO and content marketing expert for WordsThatSells.com, a digital marketing agency. Analyze this article and generate optimized metadata, then record it with the ${ARTICLE_SEO_TOOL.name} tool.
 
 Article Title: "${title}"
 ${excerpt ? `Excerpt: "${excerpt}"` : ''}

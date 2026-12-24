@@ -8,7 +8,7 @@
  * Required env vars (Railway → Variables):
  *   AUTOMATION_API_KEY   long random secret (generate: openssl rand -hex 32)
  *   UPLOAD_DIR           /data/uploads   (Railway Volume mount path)
- *   PUBLIC_BASE_URL      https://wordsthatsells.website
+ *   PUBLIC_BASE_URL      https://wordsthatsells.com
  */
 
 const express = require('express');
@@ -23,7 +23,7 @@ const { publishBlockedReason } = require('../lib/article-adsense-gate');
 const router = express.Router();
 
 const UPLOAD_DIR = process.env.UPLOAD_DIR || '/data/uploads';
-const PUBLIC_BASE_URL = process.env.PUBLIC_BASE_URL || 'https://wordsthatsells.website';
+const PUBLIC_BASE_URL = process.env.PUBLIC_BASE_URL || 'https://wordsthatsells.com';
 try {
   fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 } catch (e) {

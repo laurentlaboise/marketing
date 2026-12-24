@@ -1,5 +1,5 @@
 {
-  "name": "WordsThatSells.Website - AI Digital Marketing",
+  "name": "WordsThatSells.com - AI Digital Marketing",
   "short_name": "WordsThatSells",
   "description": "Your AI-powered partner for digital marketing excellence in Southeast Asia. Specializing in SEO, content, social media, and web development.",
   "lang": "en",
@@ -67,21 +67,21 @@
       "sizes": "1280x800",
       "type": "image/png",
       "platform": "wide",
-      "label": "WordsThatSells.Website Desktop Homepage"
+      "label": "WordsThatSells.com Desktop Homepage"
     },
     {
       "src": "/images/screenshots/screenshot-mobile-1.png",
       "sizes": "750x1334",
       "type": "image/png",
       "platform": "narrow",
-      "label": "WordsThatSells.Website Mobile Homepage"
+      "label": "WordsThatSells.com Mobile Homepage"
     },
     {
       "src": "/images/screenshots/screenshot-services.png",
       "sizes": "1280x800",
       "type": "image/png",
       "platform": "wide",
-      "label": "WordsThatSells.Website Services Page"
+      "label": "WordsThatSells.com Services Page"
     }
   ],
   "shortcuts": [
@@ -106,7 +106,7 @@
     {
       "name": "Contact Us",
       "short_name": "Contact",
-      "description": "Get in touch with the WordsThatSells.Website team.",
+      "description": "Get in touch with the WordsThatSells.com team.",
       "url": "/en/company/contact-us/",
       "icons": [
         { "src": "/images/shortcuts/shortcut-contact.png", "sizes": "192x192" }

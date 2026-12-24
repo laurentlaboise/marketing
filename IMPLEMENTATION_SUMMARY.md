@@ -4,7 +4,7 @@
 Successfully implemented a feature that allows users to add multiple images from the application's image library to articles. The feature is accessible from the article edit form and provides a user-friendly modal interface for selecting images.
 
 ## Problem Statement (Original Request)
-> In https://admin.wordsthatsells.website/content/articles/[form ID]/edit I want you to insert a button (same CSS code as the other (read more) button with text saying add article image url box below Article Code box. When the button is pressed a selection is made from the image library within the application. Can only upload a link of the image from the application image library. I want to be able add as many image links CDN and ID to the article edit form. This section would be called Article images.
+> In https://admin.wordsthatsells.com/content/articles/[form ID]/edit I want you to insert a button (same CSS code as the other (read more) button with text saying add article image url box below Article Code box. When the button is pressed a selection is made from the image library within the application. Can only upload a link of the image from the application image library. I want to be able add as many image links CDN and ID to the article edit form. This section would be called Article images.
 
 ## Solution Delivered
 ✅ Added "Add Article Image" button below Article Code field

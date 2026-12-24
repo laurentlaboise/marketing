@@ -23,7 +23,7 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const SEED = path.join(ROOT, 'wts-admin/database/seed/top-100-ai-tools.json');
 const OUT_DIR = path.join(ROOT, 'en/resources/ai-tools');
-const SITE = 'https://wordsthatsells.website';
+const SITE = 'https://wordsthatsells.com';
 const GTAG = fs.readFileSync(path.join(ROOT, 'partials/gtag.html'), 'utf8').trim();
 const CLEAN = process.argv.includes('--clean');
 

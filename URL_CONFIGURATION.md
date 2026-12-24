@@ -4,7 +4,7 @@ This document explains how clean article URLs work across different hosting plat
 
 ## URL Format
 
-**Clean URLs:** `https://wordsthatsells.website/en/articles/article-slug`
+**Clean URLs:** `https://wordsthatsells.com/en/articles/article-slug`
 
 No query parameters like `?slug=article-slug` - just clean, SEO-friendly paths.
 

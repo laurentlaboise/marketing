@@ -1,4 +1,4 @@
-# robots.txt for WordsThatSells.website
+# robots.txt for WordsThatSells.com
 User-agent: *
 Allow: /
 

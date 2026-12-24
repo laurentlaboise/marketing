@@ -7,7 +7,7 @@ How a product gets real art on the portal card and slide-in — and why setting
 
 **A URL goes into the database only after the file behind it returns HTTP 200.**
 
-The portal (`admin.wordsthatsells.website`) renders whatever
+The portal (`admin.wordsthatsells.com`) renders whatever
 `GET /api/public/products` returns: `image_url` for the card,
 `slide_in_image || image_url` for the slide-in detail
 (`wts-admin/src/routes/public-api.js`). Neither the admin UI nor the Machine
@@ -23,7 +23,7 @@ product except Logo Design showed the placeholder.
 | What | Where |
 |---|---|
 | Binary (source of truth) | this repo, `images/products/{slug}-featured.webp` (+ optional `{slug}-card.webp`) |
-| Served at | `https://wordsthatsells.website/images/products/<file>` (GitHub Pages, deployed from `main` by `.github/workflows/main.yml` — webpack copies `images/` into `dist/`) |
+| Served at | `https://wordsthatsells.com/images/products/<file>` (GitHub Pages, deployed from `main` by `.github/workflows/main.yml` — webpack copies `images/` into `dist/`) |
 | CDN mirror | `https://cdn.jsdelivr.net/gh/laurentlaboise/marketing@main/images/products/<file>` |
 | DB fields | `products.image_url`, `products.slide_in_image` (both point at the `-featured` asset) |
 | Image Library | `images` table row with `file_path = images/products/<file>` and the jsDelivr `cdn_url` — metadata only, it does **not** host binaries |
@@ -39,7 +39,7 @@ website is concerned.
    featured), name it `{slug}-featured.webp` (and optionally
    `{slug}-card.webp`), put it in `images/products/`, open a PR.
 2. **Deploy.** Merge to `main`; the Pages workflow deploys. Verify:
-   `curl -sI https://wordsthatsells.website/images/products/{slug}-featured.webp` → 200.
+   `curl -sI https://wordsthatsells.com/images/products/{slug}-featured.webp` → 200.
 3. **Wire the DB.** From `wts-admin/`, with `ADMIN_API_TOKEN` set:
    ```bash
    node scripts/sync-product-images.js            # dry-run: shows the plan

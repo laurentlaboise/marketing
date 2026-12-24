@@ -3,31 +3,31 @@
   "@graph": [
     {
       "@type": "WebSite",
-      "@id": "https://wordsthatsells.website/#website",
-      "url": "https://wordsthatsells.website",
+      "@id": "https://wordsthatsells.com/#website",
+      "url": "https://wordsthatsells.com",
       "name": "WordsThatSells",
       "alternateName": "Words That Sells",
       "description": "AI-powered digital marketing agency in Laos — SEO, content, social media, and business automation for SMEs in Southeast Asia.",
       "inLanguage": ["en", "th", "lo", "fr"],
       "publisher": {
-        "@id": "https://wordsthatsells.website/#organization"
+        "@id": "https://wordsthatsells.com/#organization"
       }
     },
     {
       "@type": "Organization",
-      "@id": "https://wordsthatsells.website/#organization",
+      "@id": "https://wordsthatsells.com/#organization",
       "name": "WordsThatSells",
       "legalName": "Laboise eworker Laos enterprise",
-      "url": "https://wordsthatsells.website",
+      "url": "https://wordsthatsells.com",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://wordsthatsells.website/images/SEO_AI_Digital_Marketing_Agency_Laos_Thailand_Asia_logo_with-words_white_colour_SVG.svg"
+        "url": "https://wordsthatsells.com/images/SEO_AI_Digital_Marketing_Agency_Laos_Thailand_Asia_logo_with-words_white_colour_SVG.svg"
       },
       "contactPoint": {
         "@type": "ContactPoint",
         "telephone": "+8562055528034",
         "contactType": "customer service",
-        "email": "info@wordsthatsells.website",
+        "email": "info@wordsthatsells.com",
         "areaServed": ["LA", "TH", "SEA"],
         "availableLanguage": ["English", "Lao", "Thai", "French"]
       },
@@ -41,12 +41,12 @@
     },
     {
       "@type": "LocalBusiness",
-      "@id": "https://wordsthatsells.website/#localbusiness",
+      "@id": "https://wordsthatsells.com/#localbusiness",
       "name": "WordsThatSells — AI Digital Marketing Agency Laos",
-      "url": "https://wordsthatsells.website/en/",
-      "image": "https://wordsthatsells.website/images/AIDigitalMarketingthailandlaossoutheastasia.webp",
+      "url": "https://wordsthatsells.com/en/",
+      "image": "https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia.webp",
       "telephone": "+8562055528034",
-      "email": "info@wordsthatsells.website",
+      "email": "info@wordsthatsells.com",
       "priceRange": "$$",
       "address": {
         "@type": "PostalAddress",
@@ -61,7 +61,7 @@
         "longitude": 102.5969311
       },
       "parentOrganization": {
-        "@id": "https://wordsthatsells.website/#organization"
+        "@id": "https://wordsthatsells.com/#organization"
       },
       "areaServed": [
         { "@type": "Country", "name": "Laos" },

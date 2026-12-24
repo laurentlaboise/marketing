@@ -93,7 +93,7 @@ whatever is typed in the number field (use the international
 - **Page assignments** — URL pattern → variant, evaluated top-to-bottom. Exact
   paths and `/*` suffix wildcards (a `/foo/*` rule also matches the section root
   `/foo`). Patterns may be pasted as full URLs (e.g.
-  `https://wordsthatsells.website/en/resources/guides/`) — they're normalized to
+  `https://wordsthatsells.com/en/resources/guides/`) — they're normalized to
   a path automatically. `keep` leaves a page's existing footer untouched;
   unmatched pages use the default variant. If no assignments exist,
   `/en/resources/*` defaults to `keep` so the article pages are never clobbered.

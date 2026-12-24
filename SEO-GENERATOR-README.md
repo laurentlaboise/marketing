@@ -53,7 +53,7 @@ Each article HTML file includes:
 ### In `<head>`:
 ```html
 <!-- Page title -->
-<title>Article Title | WordsThatSells.Website</title>
+<title>Article Title | WordsThatSells.com</title>
 
 <!-- SEO meta tags -->
 <meta name="description" content="...">
@@ -197,13 +197,13 @@ This makes the "Read Full Article" button point to your SEO-optimized static pag
 
 ```
 User Experience:
-https://wordsthatsells.website/en/resources/articles/
+https://wordsthatsells.com/en/resources/articles/
   └─ Interactive listing page (users browse here)
   └─ Click article → Modal preview
   └─ Click "Read Full Article" → Opens static SEO page
 
 SEO/Google:
-https://wordsthatsells.website/en/articles/article-slug.html
+https://wordsthatsells.com/en/articles/article-slug.html
   └─ Static SEO-optimized HTML
   └─ Full content in initial HTML
   └─ All Schema.org markup

@@ -1,4 +1,4 @@
-# AdSense Setup — wordsthatsells.website
+# AdSense Setup — wordsthatsells.com
 
 The monetization layer is fully injected into the site's long-form content pages
 (articles, glossary, AI-tools directory). One manual step remains that only the
@@ -7,7 +7,7 @@ paste their slot IDs into the config file.** Until then every injected unit
 hides itself automatically (no broken grey boxes render).
 
 - Publisher account: `pub-8300153677207733` (already active)
-- `ads.txt`: must be copied into `dist/` by webpack (`from: 'ads.txt'`). GitHub Pages deploys **only** `dist/`. If this file is missing from the artifact, AdSense reports **ads.txt not found** even when the repo root file is correct. Live URL: https://wordsthatsells.website/ads.txt
+- `ads.txt`: must be copied into `dist/` by webpack (`from: 'ads.txt'`). GitHub Pages deploys **only** `dist/`. If this file is missing from the artifact, AdSense reports **ads.txt not found** even when the repo root file is correct. Live URL: https://wordsthatsells.com/ads.txt
 - Config file: [`config/adsense.config.js`](../config/adsense.config.js)
 
 ---
@@ -64,7 +64,7 @@ in each page's `<head>`.
 
 ## 4. Keep Auto ads OFF
 
-AdSense → **Ads** → **By site** → wordsthatsells.website → ensure **Auto ads is
+AdSense → **Ads** → **By site** → wordsthatsells.com → ensure **Auto ads is
 off**. This integration uses manual placements only; Auto ads would double-place
 units, break the CLS reservations, and can inject ads into the main marketing
 site, which must stay ad-free.
@@ -153,7 +153,7 @@ To remove all ad markup site-wide: `node scripts/inject-adsense.js --strip`
 
 ## Verification checklist (after pasting slot IDs + deploy)
 
-1. ☐ https://wordsthatsells.website/ads.txt loads and contains
+1. ☐ https://wordsthatsells.com/ads.txt loads and contains
    `google.com, pub-8300153677207733, DIRECT, f08c47fec0942fa0`
 2. ☐ All five `SLOTS` values in `config/adsense.config.js` are real 10-digit
    IDs (no `REPLACE_ME` remains) and `--strip` + `inject:ads` was re-run

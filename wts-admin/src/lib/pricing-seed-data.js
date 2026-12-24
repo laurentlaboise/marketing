@@ -155,7 +155,7 @@ const AFFILIATE_SOLUTIONS = [
     commission_rate: '20–25% recurring (plan-based)',
     cookie_duration: '30 days',
     payout_threshold: 100,
-    affiliate_url: 'https://wordsthatsells.website/en/company/affiliate-sales/',
+    affiliate_url: 'https://wordsthatsells.com/en/company/affiliate-sales/',
     status: 'active',
   },
   {
@@ -166,7 +166,7 @@ const AFFILIATE_SOLUTIONS = [
     commission_rate: 'One-time project commission',
     cookie_duration: '30 days',
     payout_threshold: 100,
-    affiliate_url: 'https://wordsthatsells.website/en/company/affiliate-sales/',
+    affiliate_url: 'https://wordsthatsells.com/en/company/affiliate-sales/',
     status: 'active',
   },
   {
@@ -177,7 +177,7 @@ const AFFILIATE_SOLUTIONS = [
     commission_rate: '20–25% recurring',
     cookie_duration: '30 days',
     payout_threshold: 100,
-    affiliate_url: 'https://wordsthatsells.website/en/company/affiliate-sales/',
+    affiliate_url: 'https://wordsthatsells.com/en/company/affiliate-sales/',
     status: 'active',
   },
   {
@@ -188,7 +188,7 @@ const AFFILIATE_SOLUTIONS = [
     commission_rate: '20–25% recurring',
     cookie_duration: '30 days',
     payout_threshold: 100,
-    affiliate_url: 'https://wordsthatsells.website/en/company/affiliate-sales/',
+    affiliate_url: 'https://wordsthatsells.com/en/company/affiliate-sales/',
     status: 'active',
   },
   {
@@ -199,7 +199,7 @@ const AFFILIATE_SOLUTIONS = [
     commission_rate: '20–25% recurring',
     cookie_duration: '30 days',
     payout_threshold: 100,
-    affiliate_url: 'https://wordsthatsells.website/en/company/affiliate-sales/',
+    affiliate_url: 'https://wordsthatsells.com/en/company/affiliate-sales/',
     status: 'active',
   },
   {
@@ -210,7 +210,7 @@ const AFFILIATE_SOLUTIONS = [
     commission_rate: 'One-time project commission',
     cookie_duration: '30 days',
     payout_threshold: 100,
-    affiliate_url: 'https://wordsthatsells.website/en/company/affiliate-sales/',
+    affiliate_url: 'https://wordsthatsells.com/en/company/affiliate-sales/',
     status: 'active',
   },
 ];

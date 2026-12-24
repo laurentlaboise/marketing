@@ -3,7 +3,7 @@
  * Guard against product image URLs that point at files this repo doesn't ship.
  *
  * Fetches the live product catalog (public API) and, for every image_url /
- * slide_in.image hosted on this repo's CDNs (wordsthatsells.website or the
+ * slide_in.image hosted on this repo's CDNs (wordsthatsells.com or the
  * jsDelivr mirror of laurentlaboise/marketing@main), asserts the referenced
  * file exists in the working tree. A missing file means the portal will render
  * an empty placeholder on the sell path — that's a failure, not a warning.
@@ -19,13 +19,13 @@ const fs = require('fs');
 const path = require('path');
 
 const LIVE = process.argv.includes('--live');
-const API = 'https://admin.wordsthatsells.website/api/public/products';
+const API = 'https://admin.wordsthatsells.com/api/public/products';
 const REPO_ROOT = path.join(__dirname, '..');
 
 // Returns the repo-relative path for URLs served from this repo, else null.
 function repoPathFor(url) {
   const m =
-    url.match(/^https?:\/\/(?:www\.)?wordsthatsells\.website\/(.+)$/) ||
+    url.match(/^https?:\/\/(?:www\.)?wordsthatsells\.(?:com|website)\/(.+)$/) ||
     url.match(/^https?:\/\/cdn\.jsdelivr\.net\/gh\/laurentlaboise\/marketing@[^/]+\/(.+)$/);
   return m ? decodeURIComponent(m[1].split('?')[0]) : null;
 }

@@ -1,0 +1,69 @@
+name: Replace wordsthatsells.website with wordsthatsells.com
+
+on:
+  push:
+    branches: [website-to-com]
+    paths:
+      - '.github/workflows/replace-website-domain.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: replace-website-domain
+  cancel-in-progress: false
+
+jobs:
+  replace:
+    if: github.ref == 'refs/heads/website-to-com'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          ref: website-to-com
+          fetch-depth: 0
+
+      - name: Replace domain references
+        run: |
+          python3 - <<'PY'
+          import os, re
+          pat = re.compile(r'(?i)(wordsthatsells)\.website(?!\.laos)')
+          skip_dirs = {'.git', 'node_modules', '.github'}
+          changed = 0
+          for dirpath, dirnames, filenames in os.walk('.'):
+              dirnames[:] = [d for d in dirnames if d not in skip_dirs]
+              for name in filenames:
+                  path = os.path.join(dirpath, name)
+                  try:
+                      with open(path, 'rb') as f:
+                          raw = f.read()
+                  except Exception:
+                      continue
+                  if b'\0' in raw:
+                      continue
+                  try:
+                      text = raw.decode('utf-8')
+                  except UnicodeDecodeError:
+                      continue
+                  new = pat.sub(lambda m: m.group(1) + '.com', text)
+                  new = re.sub(r'(?i)wordsthatsells%2Ewebsite', 'wordsthatsells%2Ecom', new)
+                  if new != text:
+                      with open(path, 'w', encoding='utf-8') as f:
+                          f.write(new)
+                      changed += 1
+          print('changed_files', changed)
+          PY
+
+      - name: Commit replacements
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No remaining replacements"
+            exit 0
+          fi
+          git commit -m "Replace remaining wordsthatsells.website emails, links, and text with wordsthatsells.com."
+          git push origin HEAD:website-to-com

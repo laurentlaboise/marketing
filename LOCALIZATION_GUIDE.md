@@ -65,7 +65,7 @@ links, and writes the `wts_lang` cookie that the root redirect honours
 ## Commands
 
 ```bash
-npm run localize -- --api https://admin.wordsthatsells.website   # generate mirrors
+npm run localize -- --api https://admin.wordsthatsells.com   # generate mirrors
 npm run localize -- --dry-run                                    # inspect only
 npm run sitemap                                                  # multi-language sitemap.xml
 npm run audit:hreflang                                           # CI gate: reciprocity + files exist
@@ -93,7 +93,7 @@ Configuration:
 
 - Railway (wts-admin): `GITHUB_TOKEN` — already used for image/footer
   publishing; the same token fires the workflow dispatch.
-- GitHub repo variable `WTS_ADMIN_URL` = `https://admin.wordsthatsells.website`
+- GitHub repo variable `WTS_ADMIN_URL` = `https://admin.wordsthatsells.com`
   (Settings → Secrets and variables → Actions → Variables).
 
 Dispatch failures never block an approval — the generator is idempotent,

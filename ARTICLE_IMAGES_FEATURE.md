@@ -90,7 +90,7 @@ This feature allows users to add multiple images from the application's image li
 
 ## Location in Application
 
-- **URL**: `https://admin.wordsthatsells.website/content/articles/[article-id]/edit`
+- **URL**: `https://admin.wordsthatsells.com/content/articles/[article-id]/edit`
 - **Section**: Below "Article Code" textarea
 - **Button Text**: "Add Article Image"
 - **Button Style**: Secondary button (gray) with plus icon

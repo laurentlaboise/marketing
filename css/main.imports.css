@@ -29,7 +29,7 @@
   }
 }
 
-/* Long unbreakable tokens (brand names like "WordsThatSells.Website",
+/* Long unbreakable tokens (brand names like "WordsThatSells.com",
    example URLs in glossary text) must wrap instead of forcing phones
    into a wider virtual viewport. Inherited from body so it covers
    headings, paragraphs, list items, and table cells alike. `anywhere`
