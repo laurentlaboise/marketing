@@ -67,6 +67,7 @@ function headBlock() {
   return [
     HEAD_START,
     `<style id="wts-ads-css">${AD_CSS}</style>`,
+    `<meta name="google-adsense-account" content="ca-${PUBLISHER_ID}">`,
     `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-${PUBLISHER_ID}" crossorigin="anonymous"></script>`,
     '<script defer src="/js/ads.js"></script>',
     HEAD_END,
