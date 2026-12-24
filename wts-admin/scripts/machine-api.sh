@@ -39,6 +39,11 @@ Commands:
   affiliates                     GET  /v1/affiliate-solutions
   footer                         GET  /v1/footer-settings
   menus [location]               GET  /v1/menus
+  submissions [status]           GET  /v1/form-submissions
+  submission <id>                GET  /v1/form-submissions/:id
+  patch-submission <id> <json>   PATCH /v1/form-submissions/:id
+  notifications                  GET  /v1/notifications
+  patch-notification <id> <json> PATCH /v1/notifications/:id
   article <id-or-slug>           GET  /v1/articles/:idOrSlug
   create-article <json|@file>    POST /v1/articles then PUT the full payload
                                  (payload needs at least "title"; "slug"
@@ -161,6 +166,31 @@ case "$cmd" in
     else
       api GET /v1/menus
     fi
+    ;;
+  submissions)
+    if [[ -n "${1:-}" ]]; then
+      api GET "/v1/form-submissions?status=$(python3 -c "import urllib.parse,sys; print(urllib.parse.quote(sys.argv[1]))" "$1")"
+    else
+      api GET /v1/form-submissions
+    fi
+    ;;
+  submission)
+    id="${1:-}"
+    [[ -n "$id" ]] || { echo "Usage: $0 submission <id>" >&2; exit 1; }
+    api GET "/v1/form-submissions/${id}"
+    ;;
+  patch-submission)
+    id="${1:-}"; body="${2:-}"
+    [[ -n "$id" && -n "$body" ]] || { echo "Usage: $0 patch-submission <id> '<json>'" >&2; exit 1; }
+    api PATCH "/v1/form-submissions/${id}" "$body"
+    ;;
+  notifications)
+    api GET /v1/notifications
+    ;;
+  patch-notification)
+    id="${1:-}"; body="${2:-}"
+    [[ -n "$id" && -n "$body" ]] || { echo "Usage: $0 patch-notification <id> '<json>'" >&2; exit 1; }
+    api PATCH "/v1/notifications/${id}" "$body"
     ;;
   article)
     key="${1:-}"
