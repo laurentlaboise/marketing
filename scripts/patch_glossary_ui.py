@@ -196,7 +196,7 @@ def patch_file(path: Path) -> bool:
 
     # 4) CTA talk to team -> button
     t = re.sub(
-        r'<a href="https://wordsthatsells\.website/en/contact/?"[^>]*>Talk to our team</a>',
+        r'<a href="https://wordsthatsells\.(?:com|website)/en/contact/?"[^>]*>Talk to our team</a>',
         '<button type="button" class="cta-team-btn" id="open-team-form">Talk to our team</button>',
         t,
         count=1,
