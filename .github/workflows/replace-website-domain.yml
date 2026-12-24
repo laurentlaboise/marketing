@@ -30,7 +30,7 @@ jobs:
           python3 - <<'PY'
           import os, re
           pat = re.compile(r'(?i)(wordsthatsells)\.website(?!\.laos)')
-          skip_dirs = {'.git', 'node_modules'}
+          skip_dirs = {'.git', 'node_modules', '.github'}
           changed = 0
           for dirpath, dirnames, filenames in os.walk('.'):
               dirnames[:] = [d for d in dirnames if d not in skip_dirs]
