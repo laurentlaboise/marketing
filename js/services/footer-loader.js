@@ -15,7 +15,30 @@
 (function () {
   'use strict';
 
-  var API_BASE = 'https://marketing-production-c961.up.railway.app/api/public';
+  var API_BASE = 'https://admin.wordsthatsells.com/api/public';
+
+  function rewriteSiteUrl(value) {
+    if (!value || typeof value !== 'string') return value;
+    var next = value.replace(/@wordsthatsells\.website\b/gi, '@wordsthatsells.com');
+    if (!/^https?:\/\//i.test(next)) return next;
+    try {
+      var parsed = new URL(next);
+      if (parsed.hostname === 'wordsthatsells.website' || parsed.hostname === 'www.wordsthatsells.website') {
+        parsed.protocol = 'https:';
+        parsed.hostname = 'wordsthatsells.com';
+        return parsed.toString();
+      }
+    } catch (e) {}
+    return next;
+  }
+
+  function laosWhatsApp(value) {
+    var digits = String(value || '').replace(/[^0-9]/g, '');
+    if (digits === '02055528034' || digits === '2055528034' || digits === '8562055528034') {
+      return { href: 'https://wa.me/8562055528034', label: '+856 20 5552 8034' };
+    }
+    return { href: 'https://wa.me/' + digits, label: value };
+  }
 
   function init() {
     var footer = document.querySelector('footer.footer');
@@ -57,7 +80,7 @@
     container.innerHTML = '';
     present.forEach(function (s) {
       var a = document.createElement('a');
-      a.href = social[s.key];
+      a.href = rewriteSiteUrl(social[s.key]);
       a.target = '_blank';
       a.rel = 'noopener noreferrer';
       a.setAttribute('aria-label', 'Visit our ' + s.label);
@@ -97,14 +120,15 @@
       ul.appendChild(contactItem('fas fa-map-marker-alt', multiline(contact.address)));
     }
     if (contact.maps_url) {
-      ul.appendChild(contactItem('fab fa-google', link(contact.maps_url, 'Find us on Google', true)));
+      ul.appendChild(contactItem('fab fa-google', link(rewriteSiteUrl(contact.maps_url), 'Find us on Google', true)));
     }
     if (contact.whatsapp) {
-      var digits = contact.whatsapp.replace(/[^0-9]/g, '');
-      ul.appendChild(contactItem('fab fa-whatsapp', link('https://wa.me/' + digits, contact.whatsapp, true)));
+      var wa = laosWhatsApp(contact.whatsapp);
+      ul.appendChild(contactItem('fab fa-whatsapp', link(wa.href, wa.label, true)));
     }
     if (contact.email) {
-      ul.appendChild(contactItem('fas fa-envelope', link('mailto:' + contact.email, contact.email, false)));
+      var email = rewriteSiteUrl(contact.email);
+      ul.appendChild(contactItem('fas fa-envelope', link('mailto:' + email, email, false)));
     }
     return col;
   }
@@ -114,7 +138,7 @@
     var ul = el.querySelector('.footer-list');
     (col.children || []).forEach(function (child) {
       var li = document.createElement('li');
-      li.appendChild(link(child.url || '#', child.label, child.open_in_new_tab));
+      li.appendChild(link(rewriteSiteUrl(child.url) || '#', child.label, child.open_in_new_tab));
       ul.appendChild(li);
     });
     return el;
@@ -151,13 +175,14 @@
 
     var bottom = footer.querySelector('.footer-bottom');
     if (!bottom) return;
+    var langSwitcher = bottom.querySelector('.lang-switcher');
     bottom.innerHTML = '';
 
     if (hasLegal) {
       var legalDiv = document.createElement('div');
       legalDiv.className = 'footer-legal';
       legal.forEach(function (item) {
-        legalDiv.appendChild(link(item.url || '#', item.label, item.open_in_new_tab));
+        legalDiv.appendChild(link(rewriteSiteUrl(item.url) || '#', item.label, item.open_in_new_tab));
       });
       bottom.appendChild(legalDiv);
     }
@@ -167,6 +192,8 @@
       p.appendChild(multiline(copyright));
       bottom.appendChild(p);
     }
+
+    if (langSwitcher) bottom.appendChild(langSwitcher);
   }
 
   // ── Helpers ────────────────────────────────────────────────
@@ -177,6 +204,7 @@
     if (href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0 || href.indexOf('#') === 0) return href;
     if (/[?#]/.test(href)) return href;
     if (/\.[a-zA-Z0-9]{1,8}$/.test(href)) return href; // file extension
+    if (/^https?:\/\//i.test(href) && href.indexOf('wordsthatsells.com') === -1) return href;
     if (href.charAt(href.length - 1) !== '/') return href + '/';
     return href;
   }

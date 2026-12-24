@@ -16,7 +16,7 @@
 (function () {
   'use strict';
 
-  var API_BASE = 'https://marketing-production-c961.up.railway.app/api/public';
+  var API_BASE = 'https://admin.wordsthatsells.com/api/public';
 
   function init() {
     var mounts = document.querySelectorAll('[data-wts-menu]');
