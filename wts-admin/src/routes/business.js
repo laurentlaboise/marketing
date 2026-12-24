@@ -1185,7 +1185,7 @@ router.post('/customers', async (req, res) => {
     const customer = await upsertCustomer(email, (req.body.name || '').trim().slice(0, 255) || null);
     await linkOrdersByEmail(customer.id, email);
     if (req.body.send_invite === 'true') {
-      const sent = await issueLoginLink(customer, customer.preferred_language || 'en');
+      const sent = await issueLoginLink(customer, customer.preferred_language || 'en', null, req);
       req.session.successMessage = sent.sent
         ? `Client added — sign-in link emailed to ${email}`
         : `Client added, but the invite email could not be sent (check Brevo configuration)`;
@@ -1268,7 +1268,7 @@ router.post('/customers/:id/send-login', async (req, res) => {
       req.session.errorMessage = 'This account is disabled — enable it before sending a sign-in link';
       return res.redirect(`/business/customers/${req.params.id}`);
     }
-    const sent = await issueLoginLink(customer.rows[0], customer.rows[0].preferred_language || 'en');
+    const sent = await issueLoginLink(customer.rows[0], customer.rows[0].preferred_language || 'en', null, req);
     req.session.successMessage = sent.sent
       ? `Sign-in link emailed to ${customer.rows[0].email}`
       : 'Could not send the email — check the Brevo configuration (BREVO_API_KEY / BREVO_FROM_EMAIL)';

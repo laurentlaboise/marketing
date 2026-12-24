@@ -1,5 +1,6 @@
 const nodemailer = require('nodemailer');
 const escapeHtml = require('escape-html');
+const { sendEmail, isConfigured: brevoConfigured } = require('./mailer');
 
 // Create transporter
 const createTransporter = () => {
@@ -14,21 +15,16 @@ const createTransporter = () => {
       }
     });
   }
-
-  // Use Ethereal for development/testing
-  return nodemailer.createTransport({
-    host: 'smtp.ethereal.email',
-    port: 587,
-    auth: {
-      user: 'test@ethereal.email',
-      pass: 'test'
-    }
-  });
+  return null;
 };
 
-const sendPasswordResetEmail = async (email, token, firstName) => {
+const adminBaseUrl = (baseUrl) =>
+  String(baseUrl || process.env.APP_ADMIN_URL || process.env.PORTAL_URL || 'http://localhost:3000').replace(/\/$/, '');
+
+const sendPasswordResetEmail = async (email, token, firstName, baseUrl) => {
   const transporter = createTransporter();
-  const resetUrl = `${process.env.APP_URL || 'http://localhost:3000'}/auth/reset-password/${token}`;
+  // Reset links belong on the admin app, not the public marketing site.
+  const resetUrl = `${adminBaseUrl(baseUrl)}/auth/reset-password/${token}`;
 
   const mailOptions = {
     from: process.env.EMAIL_FROM || 'WTS Admin <noreply@wordsthatsells.website>',
@@ -46,7 +42,7 @@ const sendPasswordResetEmail = async (email, token, firstName) => {
         <table width="100%" cellpadding="0" cellspacing="0" style="max-width: 600px; margin: 0 auto; background-color: #ffffff;">
           <tr>
             <td style="padding: 32px 30px; text-align: center; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
-              <img src="${process.env.EMAIL_LOGO_URL || 'https://wordsthatsells.website/images/SEO_AI_Digital_Marketing_Agency_Laos_Thailand_Asia_logo_with_words_white_colour_PNG_900x900.png'}" alt="Words That Sells" height="48" style="height:48px;max-width:100%;border:0;">
+              <img src="${process.env.EMAIL_LOGO_URL || 'https://wordsthatsells.com/images/SEO_AI_Digital_Marketing_Agency_Laos_Thailand_Asia_logo_with_words_white_colour_PNG_900x900.png'}" alt="Words That Sells" height="48" style="height:48px;max-width:100%;border:0;">
               <p style="color: rgba(255,255,255,0.9); margin: 10px 0 0 0;">Admin Dashboard</p>
             </td>
           </tr>
@@ -96,6 +92,21 @@ If you didn't request this password reset, you can safely ignore this email.
   };
 
   try {
+    if (brevoConfigured()) {
+      const result = await sendEmail({
+        to: email,
+        subject: mailOptions.subject,
+        html: mailOptions.html,
+        text: mailOptions.text
+      });
+      if (!result.sent) {
+        throw new Error(`Password reset email was not sent (${result.reason || 'unknown'})`);
+      }
+      return result;
+    }
+    if (!transporter) {
+      throw new Error('Password reset email was not sent: Brevo and SMTP are both unconfigured');
+    }
     const info = await transporter.sendMail(mailOptions);
     console.log('Password reset email sent:', info.messageId);
     return info;
@@ -140,6 +151,15 @@ const sendWelcomeEmail = async (email, firstName) => {
   };
 
   try {
+    if (brevoConfigured()) {
+      await sendEmail({
+        to: email,
+        subject: mailOptions.subject,
+        html: mailOptions.html
+      });
+      return;
+    }
+    if (!transporter) return;
     await transporter.sendMail(mailOptions);
   } catch (error) {
     console.error('Failed to send welcome email:', error);

@@ -35,6 +35,7 @@ function registerPortalOAuth() {
       clientID: process.env.GOOGLE_CLIENT_ID,
       clientSecret: process.env.GOOGLE_CLIENT_SECRET,
       callbackURL: process.env.PORTAL_GOOGLE_CALLBACK_URL || '/portal/auth/google/callback',
+      proxy: true,
     }, verify));
   }
   if (process.env.FACEBOOK_APP_ID && process.env.FACEBOOK_APP_SECRET) {
@@ -43,6 +44,7 @@ function registerPortalOAuth() {
       clientID: process.env.FACEBOOK_APP_ID,
       clientSecret: process.env.FACEBOOK_APP_SECRET,
       callbackURL: process.env.PORTAL_FACEBOOK_CALLBACK_URL || '/portal/auth/facebook/callback',
+      proxy: true,
       profileFields: ['id', 'emails', 'name', 'displayName'],
     }, verify));
   }
