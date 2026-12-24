@@ -47,15 +47,17 @@ function oauthFlags() {
 }
 
 // Validation middleware
+const EMAIL_NORMALIZE = { gmail_remove_dots: false };
+
 const validateSignup = [
-  body('email').isEmail().normalizeEmail().withMessage('Please enter a valid email'),
+  body('email').isEmail().normalizeEmail(EMAIL_NORMALIZE).withMessage('Please enter a valid email'),
   body('password').isLength({ min: 8 }).withMessage('Password must be at least 8 characters'),
   body('firstName').trim().notEmpty().withMessage('First name is required'),
   body('lastName').trim().notEmpty().withMessage('Last name is required')
 ];
 
 const validateLogin = [
-  body('email').isEmail().normalizeEmail().withMessage('Please enter a valid email'),
+  body('email').isEmail().normalizeEmail(EMAIL_NORMALIZE).withMessage('Please enter a valid email'),
   body('password').notEmpty().withMessage('Password is required')
 ];
 
@@ -203,7 +205,7 @@ router.get('/forgot-password', (req, res) => {
 
 // Forgot password POST
 router.post('/forgot-password', [
-  body('email').isEmail().normalizeEmail().withMessage('Please enter a valid email')
+  body('email').isEmail().normalizeEmail(EMAIL_NORMALIZE).withMessage('Please enter a valid email')
 ], async (req, res) => {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
