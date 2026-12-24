@@ -4,7 +4,7 @@ const bcrypt = require('bcryptjs');
 const rateLimit = require('express-rate-limit');
 const passport = require('passport');
 const db = require('../../database/db');
-const { sendMagicLink } = require('../utils/mailer');
+const { sendMagicLink, notifyFormSubmission } = require('../utils/mailer');
 const { portalOAuthEnabled } = require('../utils/portal-oauth');
 const { isDisposableEmail } = require('../lib/disposable-emails');
 const {
@@ -458,6 +458,19 @@ router.post('/request', requireCustomer, async (req, res) => {
         JSON.stringify({ kind, customer_id: c.id, source: 'portal' })
       ]
     );
+    try {
+      await notifyFormSubmission({
+        form_type: 'portal_request',
+        name: c.name || c.email,
+        email: c.email,
+        company: c.company || '',
+        phone: c.phone || '',
+        message,
+        metadata: { kind, customer_id: c.id, source: 'portal' }
+      });
+    } catch (emailError) {
+      console.error('Portal request notification email failed:', emailError);
+    }
     res.redirect('/portal/?sent=1');
   } catch (e) {
     console.error('Portal request error:', e);
@@ -627,6 +640,22 @@ router.post('/brief', requireCustomer, async (req, res) => {
         }),
       ]
     );
+    try {
+      await notifyFormSubmission({
+        form_type: 'portal_brief',
+        name: customer.name || customer.email,
+        email: customer.email,
+        company: customer.company || '',
+        message,
+        metadata: {
+          customer_id: req.session.customerId,
+          order_ref: String(req.body.order_ref || '').slice(0, 80),
+          source: 'portal_brief',
+        }
+      });
+    } catch (emailError) {
+      console.error('Portal brief notification email failed:', emailError);
+    }
     res.redirect('/portal/brief?sent=1');
   } catch (e) {
     console.error('Portal brief submit error:', e);

@@ -12,6 +12,7 @@
 const express = require('express');
 const crypto = require('crypto');
 const db = require('../../database/db');
+const { notifyFormSubmission } = require('../utils/mailer');
 const {
   normalizeTiers,
   unitPriceForQuantity,
@@ -566,6 +567,19 @@ router.post('/quote', async (req, res) => {
         JSON.stringify({ kind: 'cart_quote', customer_id: customer.id, items, source: 'portal-cart' }),
       ]
     );
+    try {
+      await notifyFormSubmission({
+        form_type: 'portal_request',
+        name: customer.name || customer.email,
+        email: customer.email,
+        company: customer.company || '',
+        phone: customer.phone || '',
+        message,
+        metadata: { kind: 'cart_quote', customer_id: customer.id, items, source: 'portal-cart' }
+      });
+    } catch (emailError) {
+      console.error('Cart quote notification email failed:', emailError);
+    }
     await db.query(
       `UPDATE saved_services SET quote_requested_at = CURRENT_TIMESTAMP
        WHERE customer_id = $1 AND product_id = ANY($2::uuid[])`,

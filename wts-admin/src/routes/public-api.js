@@ -2,6 +2,7 @@ const express = require('express');
 const db = require('../../database/db');
 const rateLimit = require('express-rate-limit');
 const { isOriginAllowed } = require('../utils/origins');
+const { notifyFormSubmission } = require('../utils/mailer');
 const { normalizeTiers, normalizePriceOptions } = require('../utils/pricing');
 // Teasers saved before the CTA button was dropped still carry it in the
 // content column; strip it at read time so no consumer renders the button.
@@ -1684,6 +1685,20 @@ router.post('/submissions', formLimiter, async (req, res) => {
          VALUES ($1, 'info', $2, $3, '/webdev/submissions')`,
         [admin.id, notifTitle, notifMessage]
       );
+    }
+
+    try {
+      await notifyFormSubmission({
+        form_type,
+        name: name.trim(),
+        email: email.trim(),
+        company: company || '',
+        phone: phone || '',
+        message: message || '',
+        metadata: metadata && typeof metadata === 'object' ? metadata : undefined
+      });
+    } catch (emailError) {
+      console.error('Form notification email failed:', emailError);
     }
 
     respond(res, { success: true, message: 'Submission received. We will be in touch.' });

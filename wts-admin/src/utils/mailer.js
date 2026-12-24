@@ -9,6 +9,7 @@
 //   BREVO_FROM_NAME   display name (default: Words That Sells)
 
 const { translate } = require('../lib/i18n');
+const escapeHtml = require('escape-html');
 
 const BREVO_ENDPOINT = 'https://api.brevo.com/v3/smtp/email';
 
@@ -16,7 +17,7 @@ function isConfigured() {
   return !!(process.env.BREVO_API_KEY && process.env.BREVO_FROM_EMAIL);
 }
 
-async function sendEmail({ to, subject, html, text }) {
+async function sendEmail({ to, subject, html, text, replyTo }) {
   if (!isConfigured()) {
     console.warn('Mailer not configured (BREVO_API_KEY / BREVO_FROM_EMAIL missing) — email not sent:', subject);
     return { sent: false, reason: 'not_configured' };
@@ -31,6 +32,7 @@ async function sendEmail({ to, subject, html, text }) {
     htmlContent: html,
     textContent: text || undefined
   };
+  if (replyTo) payload.replyTo = { email: replyTo };
   const res = await fetch(BREVO_ENDPOINT, {
     method: 'POST',
     headers: {
@@ -92,4 +94,76 @@ async function sendMagicLink(to, link, locale = 'en') {
   });
 }
 
-module.exports = { sendEmail, sendMagicLink, emailShell, isConfigured };
+function formNotifyRecipients() {
+  const raw = process.env.FORM_NOTIFY_EMAIL || process.env.ADMIN_EMAILS || '';
+  return [...new Set(raw.split(',').map((s) => s.trim().toLowerCase()).filter(Boolean))];
+}
+
+function formatMetadata(metadata) {
+  if (!metadata || typeof metadata !== 'object') return '';
+  return Object.entries(metadata)
+    .filter(([, value]) => value !== undefined && value !== null && String(value).trim() !== '')
+    .map(([key, value]) => `${key}: ${typeof value === 'string' ? value : JSON.stringify(value)}`)
+    .join('\n');
+}
+
+async function notifyFormSubmission(submission) {
+  const recipients = formNotifyRecipients();
+  if (!recipients.length) {
+    console.warn('Form notification email skipped: FORM_NOTIFY_EMAIL / ADMIN_EMAILS missing');
+    return { sent: false, reason: 'no_recipient' };
+  }
+
+  const typeLabel = submission.form_type || 'form';
+  const adminUrl = String(process.env.APP_ADMIN_URL || 'https://admin.wordsthatsells.com').replace(/\/$/, '');
+  const inboxUrl = `${adminUrl}/webdev/submissions`;
+  const extra = formatMetadata(submission.metadata);
+  const subject = `New website form: ${typeLabel} from ${submission.name || submission.email}`;
+  const lines = [
+    `A new ${typeLabel} submission arrived from the website.`,
+    '',
+    `Name: ${submission.name || ''}`,
+    `Email: ${submission.email || ''}`,
+    submission.company ? `Company: ${submission.company}` : '',
+    submission.phone ? `Phone: ${submission.phone}` : '',
+    '',
+    'Message:',
+    submission.message || '(none)',
+    extra ? `\nOther fields:\n${extra}` : '',
+    '',
+    `Open the inbox: ${inboxUrl}`
+  ].filter((line, index, arr) => line !== '' || (arr[index - 1] !== '' && arr[index - 1] !== undefined));
+
+  const html = emailShell('New website form submission', `
+    <p style="color:#334155;font-size:0.95rem;line-height:1.6;">A new <strong>${escapeHtml(typeLabel)}</strong> submission arrived from the website.</p>
+    <p style="color:#334155;font-size:0.95rem;line-height:1.6;">
+      <strong>Name:</strong> ${escapeHtml(submission.name || '')}<br>
+      <strong>Email:</strong> ${escapeHtml(submission.email || '')}<br>
+      ${submission.company ? `<strong>Company:</strong> ${escapeHtml(submission.company)}<br>` : ''}
+      ${submission.phone ? `<strong>Phone:</strong> ${escapeHtml(submission.phone)}<br>` : ''}
+    </p>
+    <p style="color:#334155;font-size:0.95rem;line-height:1.6;white-space:pre-wrap;"><strong>Message:</strong><br>${escapeHtml(submission.message || '(none)')}</p>
+    ${extra ? `<p style="color:#334155;font-size:0.9rem;line-height:1.6;white-space:pre-wrap;"><strong>Other fields:</strong><br>${escapeHtml(extra)}</p>` : ''}
+    <p style="text-align:center;margin:24px 0;">
+      <a href="${inboxUrl}" style="background:#d62b83;color:#ffffff;text-decoration:none;padding:12px 28px;border-radius:8px;font-weight:bold;display:inline-block;">Open submissions</a>
+    </p>
+  `);
+
+  const results = [];
+  for (const to of recipients) {
+    results.push(await sendEmail({
+      to,
+      subject,
+      html,
+      text: lines.join('\n'),
+      replyTo: submission.email
+    }));
+  }
+  const sent = results.some((result) => result.sent);
+  if (!sent) {
+    console.error('Form notification email was not sent:', results.map((result) => result.reason).join(', '));
+  }
+  return { sent, results };
+}
+
+module.exports = { sendEmail, sendMagicLink, emailShell, isConfigured, notifyFormSubmission, formNotifyRecipients };
