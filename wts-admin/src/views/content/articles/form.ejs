@@ -22,6 +22,11 @@
     </div>
     <% } %>
 
+    <div class="alert" style="background: var(--gray-50); border: 1px solid var(--gray-200); margin-bottom: 16px;">
+      <i class="fas fa-list-ol"></i>
+      <span><strong>Article process:</strong> 1. Write the Full Article. 2. Choose the featured image. 3. Press AI Auto-fill so Claude writes SEO, social cards, and content labels from that body. 4. Review SEO and Social. 5. Publish. The listing teaser is rebuilt on save — you do not write it by hand.</span>
+    </div>
+
     <div class="card" style="max-width: 1100px; overflow: visible;">
       <div class="card-body" style="padding: 0;">
         <form id="articleForm" action="<%= article ? '/content/articles/' + article.id : '/content/articles' %>" method="POST">
@@ -32,7 +37,7 @@
           <!-- ===== STICKY ACTION BAR ===== -->
           <div class="sticky-action-bar" id="stickyActionBar">
             <div class="sticky-bar-left">
-              <button type="button" id="aiArticleBtn" class="btn btn-secondary btn-sm">
+              <button type="button" id="aiArticleBtn" class="btn btn-secondary btn-sm" title="Reads the Full Article and fills SEO, social, and content labels">
                 <i class="fas fa-robot"></i> AI Auto-fill
               </button>
               <div class="completion-indicator" id="completionIndicator">
@@ -177,26 +182,6 @@
               </div>
             </div>
 
-            <div class="form-group">
-              <label class="form-label" for="content"><i class="fas fa-file-code"></i> Listing Teaser <span style="font-weight: 400; color: var(--gray-500);">(auto-generated — read only)</span></label>
-              <% if (article && article.content) { %>
-                <!-- Fully sandboxed preview: the stored HTML renders visually
-                     but can never run scripts or touch the admin page -->
-                <iframe id="teaserPreviewBox" title="Listing teaser preview" sandbox
-                        style="width: 100%; height: 420px; border: 1px dashed var(--gray-300); border-radius: 8px; background: #fff;"
-                        srcdoc="<%= article.content %>"></iframe>
-              <% } else { %>
-                <div id="teaserPreviewBox" style="border: 1px dashed var(--gray-300); border-radius: 8px; padding: 12px; background: var(--gray-50);">
-                  <p style="color: var(--gray-500); font-size: 14px; margin: 0;">The teaser card appears here after the first save.</p>
-                </div>
-              <% } %>
-              <details style="margin-top: 8px;">
-                <summary style="cursor: pointer; font-size: 13px; color: var(--gray-600);">View teaser HTML</summary>
-                <textarea id="content" name="content" class="form-input" rows="8" readonly style="margin-top: 8px; background: var(--gray-50); color: var(--gray-600); font-family: monospace; font-size: 12px;"><%= article ? article.content : '' %></textarea>
-              </details>
-              <p class="form-help"><strong>You don't edit this box.</strong> The server rebuilds it from Title, Category, Featured Image and the <em>Content Labels</em> section (chapters / facts / sources) on every save — it's the preview card on the articles listing. The article body readers see lives in <em>Full Article (Text)</em> above.</p>
-            </div>
-
             <!-- Auto-Hyperlink Button -->
             <div class="form-group" style="background: var(--gray-50); border: 1px solid var(--gray-200); border-radius: 8px; padding: 14px;">
               <div class="autolink-header">
@@ -209,17 +194,6 @@
               </div>
               <p class="form-help" style="margin: 0;">Scans the Full Article and auto-creates hyperlinks for glossary terms, SEO terms, and AI tools from your database. First occurrence of each term gets linked.</p>
               <div id="hyperlinkStatus" style="display: none; margin-top: 8px;"></div>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="published_url">Article Published URL</label>
-              <input type="url" id="published_url" name="published_url" class="form-input" placeholder="https://example.com/article-slug" value="<%= article ? article.published_url : '' %>">
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="article_code"><i class="fas fa-code"></i> HTML Article Page</label>
-              <textarea id="article_code" name="article_code" class="form-input" rows="10" placeholder="Enter the full HTML code for the article page"><%= article ? article.article_code : '' %></textarea>
-              <p class="form-help">The actual HTML code of the article page.</p>
             </div>
 
             <div class="form-group">
@@ -606,6 +580,40 @@
 
           <!-- ===== TAB: ADVANCED ===== -->
           <div class="form-tab-panel" id="panel-advanced" style="display:none;">
+
+          <div class="form-section">
+            <h3 class="form-section-title"><i class="fas fa-file-code"></i> Generated listing and legacy HTML</h3>
+            <p class="form-help" style="margin-bottom: 12px;">These boxes are not the article readers see. Keep writing in Full Article on the Content tab.</p>
+
+            <div class="form-group">
+              <label class="form-label" for="content"><i class="fas fa-file-code"></i> Listing Teaser <span style="font-weight: 400; color: var(--gray-500);">(auto-generated — read only)</span></label>
+              <% if (article && article.content) { %>
+                <iframe id="teaserPreviewBox" title="Listing teaser preview" sandbox
+                        style="width: 100%; height: 420px; border: 1px dashed var(--gray-300); border-radius: 8px; background: #fff;"
+                        srcdoc="<%= article.content %>"></iframe>
+              <% } else { %>
+                <div id="teaserPreviewBox" style="border: 1px dashed var(--gray-300); border-radius: 8px; padding: 12px; background: var(--gray-50);">
+                  <p style="color: var(--gray-500); font-size: 14px; margin: 0;">The teaser card appears here after the first save.</p>
+                </div>
+              <% } %>
+              <details style="margin-top: 8px;">
+                <summary style="cursor: pointer; font-size: 13px; color: var(--gray-600);">View teaser HTML</summary>
+                <textarea id="content" name="content" class="form-input" rows="8" readonly style="margin-top: 8px; background: var(--gray-50); color: var(--gray-600); font-family: monospace; font-size: 12px;"><%= article ? article.content : '' %></textarea>
+              </details>
+              <p class="form-help"><strong>You don't edit this box.</strong> The server rebuilds it from Title, Category, Featured Image and the Content Labels section on every save.</p>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="published_url">Article Published URL</label>
+              <input type="url" id="published_url" name="published_url" class="form-input" placeholder="https://wordsthatsells.com/en/articles/your-slug.html" value="<%= article ? article.published_url : '' %>">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="article_code"><i class="fas fa-code"></i> HTML Article Page</label>
+              <textarea id="article_code" name="article_code" class="form-input" rows="10" placeholder="Optional legacy HTML for the article page"><%= article ? article.article_code : '' %></textarea>
+              <p class="form-help">Legacy HTML copy. The live article body is Full Article on the Content tab.</p>
+            </div>
+          </div>
 
           <!-- Article Audio Section -->
           <div class="form-section">
@@ -2647,8 +2655,16 @@ function getArticleImageObjects() {
   return imageObjects;
 }
 
+function articleAiSourceText() {
+  var body = document.getElementById('text_article');
+  var teaser = document.getElementById('content');
+  var textVal = body ? body.value.trim() : '';
+  if (textVal) return textVal;
+  return teaser ? teaser.value.trim() : '';
+}
+
 function getWordCount() {
-  var content = document.getElementById('content').value || '';
+  var content = (document.getElementById('text_article') && document.getElementById('text_article').value) || document.getElementById('content').value || '';
 
   // Strip HTML tags from the content without interpreting it as HTML
   var text = content.replace(/<[^>]*>/g, ' ');
@@ -3193,13 +3209,13 @@ function renderSidebarSources() {
 // ==================== AI Article Analysis ====================
 function aiAnalyzeArticle() {
   var titleVal = document.getElementById('title').value.trim();
-  var contentVal = document.getElementById('content').value.trim();
+  var contentVal = articleAiSourceText();
   var excerptVal = document.getElementById('excerpt').value.trim();
 
   if (!titleVal && !contentVal) {
     var status = document.getElementById('aiArticleStatus');
     status.style.display = 'block';
-    status.innerHTML = '<div style="padding: 12px; background: #fff3cd; border: 1px solid #ffc107; border-radius: var(--radius); font-size: 13px; color: #856404;"><i class="fas fa-exclamation-triangle"></i> <strong>Title or content required.</strong> Enter at least an article title or content before running AI analysis.</div>';
+    status.innerHTML = '<div style="padding: 12px; background: #fff3cd; border: 1px solid #ffc107; border-radius: var(--radius); font-size: 13px; color: #856404;"><i class="fas fa-exclamation-triangle"></i> <strong>Title or Full Article required.</strong> Write the article body before running AI analysis.</div>';
     return;
   }
 
@@ -3211,23 +3227,18 @@ function aiAnalyzeArticle() {
   status.style.display = 'block';
   status.innerHTML = '<div style="padding: 12px; background: var(--primary-light, #eff6ff); border: 1px solid rgba(59,130,246,0.3); border-radius: var(--radius); font-size: 13px; color: var(--primary);"><i class="fas fa-robot"></i> AI is analyzing your article content and generating SEO metadata, social previews, and content labels...</div>';
 
-  // Determine which endpoint to use
-  var articleId = '<%= (typeof articleId !== "undefined" && articleId) ? articleId : "" %>';
-  var url, fetchOptions;
-
-  if (articleId && titleVal === '<%= article ? (article.title || "").replace(/\'/g, "\\\'") : "" %>') {
-    // Existing article with unchanged title - use saved data
-    url = '/content/articles/' + articleId + '/ai-analyze';
-    fetchOptions = { method: 'POST', headers: { 'Content-Type': 'application/json' } };
-  } else {
-    // New article or modified content - send form data
-    url = '/content/articles/ai-analyze-draft';
-    fetchOptions = {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ title: titleVal, content: contentVal, excerpt: excerptVal })
-    };
-  }
+  // Always analyze the Full Article currently on the form, including unsaved edits.
+  var url = '/content/articles/ai-analyze-draft';
+  var fetchOptions = {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      title: titleVal,
+      text_article: (document.getElementById('text_article') || {}).value || '',
+      content: (document.getElementById('content') || {}).value || '',
+      excerpt: excerptVal
+    })
+  };
 
   fetch(url, fetchOptions)
     .then(function(res) { return res.json(); })
@@ -3402,11 +3413,11 @@ function removeFeaturedImage() {
 // ==================== AI Confirmation Dialog ====================
 function confirmAiAnalysis() {
   var titleVal = document.getElementById('title').value.trim();
-  var contentVal = document.getElementById('content').value.trim();
+  var contentVal = articleAiSourceText();
   if (!titleVal && !contentVal) {
     var status = document.getElementById('aiArticleStatus');
     status.style.display = 'block';
-    status.innerHTML = '<div style="padding: 12px; background: #fff3cd; border: 1px solid #ffc107; border-radius: var(--radius); font-size: 13px; color: #856404;"><i class="fas fa-exclamation-triangle"></i> <strong>Title or content required.</strong> Enter at least an article title or content before running AI analysis.</div>';
+    status.innerHTML = '<div style="padding: 12px; background: #fff3cd; border: 1px solid #ffc107; border-radius: var(--radius); font-size: 13px; color: #856404;"><i class="fas fa-exclamation-triangle"></i> <strong>Title or Full Article required.</strong> Write the article body before running AI analysis.</div>';
     return;
   }
   document.getElementById('aiConfirmModal').style.display = 'block';
@@ -3426,9 +3437,9 @@ function aiSuggestSection(section) {
   }
   // No cache, run full analysis and then apply just this section
   var titleVal = document.getElementById('title').value.trim();
-  var contentVal = document.getElementById('content').value.trim();
+  var contentVal = articleAiSourceText();
   var excerptVal = document.getElementById('excerpt').value.trim();
-  if (!titleVal && !contentVal) { alert('Please enter at least a title or content first.'); return; }
+  if (!titleVal && !contentVal) { alert('Please enter at least a title or the Full Article first.'); return; }
 
   var evt = window.event || {};
   var btn = evt.target ? evt.target.closest('button') : null;
@@ -3437,19 +3448,17 @@ function aiSuggestSection(section) {
     btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Analyzing...';
   }
 
-  var articleId = '<%= (typeof articleId !== "undefined" && articleId) ? articleId : "" %>';
-  <% 
-    var _originalTitle = article ? (article.title || "") : "";
-    var _escapedTitle = JSON.stringify(_originalTitle).slice(1, -1);
-  %>
-  var url, fetchOptions;
-  if (articleId && titleVal === '<%= _escapedTitle %>') {
-    url = '/content/articles/' + articleId + '/ai-analyze';
-    fetchOptions = { method: 'POST', headers: { 'Content-Type': 'application/json' } };
-  } else {
-    url = '/content/articles/ai-analyze-draft';
-    fetchOptions = { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ title: titleVal, content: contentVal, excerpt: excerptVal }) };
-  }
+  var url = '/content/articles/ai-analyze-draft';
+  var fetchOptions = {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      title: titleVal,
+      text_article: (document.getElementById('text_article') || {}).value || '',
+      content: (document.getElementById('content') || {}).value || '',
+      excerpt: excerptVal
+    })
+  };
 
   fetch(url, fetchOptions)
     .then(function(res) { return res.json(); })
@@ -3565,7 +3574,7 @@ function updateCompletionIndicator() {
   // Content: title + content
   var cDot = document.querySelector('.completion-dot[data-section="content"]');
   var hasTitle = document.getElementById('title').value.trim();
-  var hasContent = document.getElementById('content').value.trim();
+  var hasContent = articleAiSourceText();
   if (hasTitle && hasContent) { cDot.className = 'completion-dot complete'; complete++; }
   else if (hasTitle || hasContent) { cDot.className = 'completion-dot partial'; }
   else { cDot.className = 'completion-dot'; }

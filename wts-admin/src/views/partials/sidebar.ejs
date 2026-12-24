@@ -76,6 +76,18 @@
 
       <% if (isAdminRole) { %>
       <li class="nav-item">
+        <a href="/webdev/submissions" class="nav-link <%= currentPage === 'submissions' ? 'active' : '' %>" title="Submissions">
+          <i class="fas fa-inbox"></i>
+          <span>Submissions</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="/business/orders" class="nav-link <%= currentPage === 'orders' ? 'active' : '' %>" title="Orders">
+          <i class="fas fa-receipt"></i>
+          <span>Orders</span>
+        </a>
+      </li>
+      <li class="nav-item">
         <a href="/partners" class="nav-link <%= currentPage === 'partners' ? 'active' : '' %>" title="Partner Programs">
           <i class="fas fa-handshake-angle"></i>
           <span>Partner Programs</span>

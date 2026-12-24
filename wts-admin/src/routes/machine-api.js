@@ -14,6 +14,7 @@ const { seedAiTools } = require('../lib/ai-tools-seed');
 const { buildArticleListingTeaserHtml, stripTeaserCtaButtons } = require('../lib/article-teaser');
 const { publishBlockedReason, countArticleWords } = require('../lib/article-adsense-gate');
 const { syncArticleKeywordLinks } = require('../lib/article-keyword-sync');
+const { rewriteSiteUrl } = require('../lib/canonical-site-url');
 
 const router = express.Router();
 
@@ -1845,7 +1846,7 @@ router.put('/v1/articles/:idOrSlug', async (req, res) => {
         featured_image: body.featured_image != null ? String(body.featured_image) : row.featured_image,
         author_name: body.author_name != null ? String(body.author_name) : row.author_name,
         time_to_read: body.time_to_read != null ? (parseInt(body.time_to_read, 10) || null) : row.time_to_read,
-        published_url: body.published_url != null ? String(body.published_url) : row.published_url,
+        published_url: body.published_url != null ? rewriteSiteUrl(String(body.published_url)) : rewriteSiteUrl(row.published_url),
         slug,
         category: body.category != null ? String(body.category) : row.category,
         content_labels: body.content_labels !== undefined ? asJson(body.content_labels, {}) : row.content_labels,
@@ -1873,7 +1874,7 @@ router.put('/v1/articles/:idOrSlug', async (req, res) => {
       add('status', st);
     }
     if (body.featured_image != null) add('featured_image', str(body.featured_image, 2000) || null);
-    if (body.published_url != null) add('published_url', str(body.published_url, 2000) || null);
+    if (body.published_url != null) add('published_url', rewriteSiteUrl(str(body.published_url, 2000)) || null);
     if (body.article_code != null) add('article_code', str(body.article_code));
     if (body.featured != null) add('featured', body.featured === true || body.featured === 'true');
     if (body.time_to_read != null) {
@@ -1905,7 +1906,7 @@ router.put('/v1/articles/:idOrSlug', async (req, res) => {
       add('twitter_creator', s || null);
     }
     if (body.canonical_url != null) {
-      add('canonical_url', str(body.canonical_url, 2000) || `https://wordsthatsells.com/en/articles/${slug}.html`);
+      add('canonical_url', rewriteSiteUrl(str(body.canonical_url, 2000)) || `https://wordsthatsells.com/en/articles/${slug}.html`);
     }
     if (body.robots_meta != null) add('robots_meta', str(body.robots_meta, 100) || 'index, follow');
 

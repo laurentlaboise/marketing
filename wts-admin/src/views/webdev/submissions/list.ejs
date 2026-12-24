@@ -89,6 +89,7 @@
                     <input type="hidden" name="_csrf" value="<%= csrfToken %>">
                     <select name="status" class="form-input" style="width: auto; min-width: 110px; padding: 0.25rem 0.5rem; font-size: 0.85rem;" onchange="this.form.submit()">
                       <option value="new" <%= sub.status === 'new' ? 'selected' : '' %>>New</option>
+                      <option value="in-crm" <%= sub.status === 'in-crm' ? 'selected' : '' %>>In CRM</option>
                       <option value="reviewed" <%= sub.status === 'reviewed' ? 'selected' : '' %>>Reviewed</option>
                       <option value="contacted" <%= sub.status === 'contacted' ? 'selected' : '' %>>Contacted</option>
                       <option value="closed" <%= sub.status === 'closed' ? 'selected' : '' %>>Closed</option>

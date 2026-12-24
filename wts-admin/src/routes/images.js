@@ -857,12 +857,30 @@ router.post('/sync', async (req, res) => {
     let updated = 0;
     for (const file of imageFiles) {
       // Check if already tracked
-      const existing = await db.query('SELECT id, cdn_url FROM images WHERE file_path = $1', [file.relPath]);
+      const existing = await db.query('SELECT id, cdn_url, file_size, width, height FROM images WHERE file_path = $1', [file.relPath]);
       if (existing.rows.length > 0) {
-        // Update CDN URL if it has unencoded spaces or is missing
         const correctCdnUrl = buildCdnUrl(file.relPath);
-        if (existing.rows[0].cdn_url !== correctCdnUrl) {
-          await db.query('UPDATE images SET cdn_url = $1, updated_at = CURRENT_TIMESTAMP WHERE id = $2', [correctCdnUrl, existing.rows[0].id]);
+        const stats = fs.statSync(file.fullPath);
+        let width = existing.rows[0].width;
+        let height = existing.rows[0].height;
+        if (!/\.svg$/i.test(file.name) && (!width || !height)) {
+          try {
+            const meta = await sharp(file.fullPath).metadata();
+            width = meta.width || width;
+            height = meta.height || height;
+          } catch (e) {
+            // ignore dimension errors
+          }
+        }
+        const needsRefresh = existing.rows[0].cdn_url !== correctCdnUrl
+          || !existing.rows[0].file_size
+          || Number(existing.rows[0].file_size) === 0
+          || Number(existing.rows[0].file_size) !== stats.size;
+        if (needsRefresh) {
+          await db.query(
+            `UPDATE images SET cdn_url = $1, file_size = $2, width = $3, height = $4, updated_at = CURRENT_TIMESTAMP WHERE id = $5`,
+            [correctCdnUrl, stats.size, width, height, existing.rows[0].id]
+          );
           updated++;
         }
         continue;

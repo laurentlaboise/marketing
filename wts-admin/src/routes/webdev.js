@@ -4,6 +4,7 @@ const { ensureAuthenticated } = require('../middleware/auth');
 const db = require('../../database/db');
 const rateLimit = require('express-rate-limit');
 const taxonomy = require('../config/product-taxonomy');
+const { rewriteSiteUrl } = require('../lib/canonical-site-url');
 
 // Pages that actually have a button slot (.form-buttons-section) on the live
 // site, so a button targeted here will really render. Derived from the taxonomy
@@ -339,7 +340,7 @@ router.post('/microsites/:id/deploy', async (req, res) => {
       'UPDATE microsites SET last_deployed_at = CURRENT_TIMESTAMP WHERE id = $1',
       [req.params.id]
     );
-    req.session.successMessage = 'Deployment logged successfully';
+    req.session.successMessage = 'Deployment recorded. Live microsite files still publish from GitHub.';
     res.redirect('/webdev/microsites/' + req.params.id + '?tab=deployments');
   } catch (error) {
     console.error('Deploy error:', error);
@@ -677,7 +678,7 @@ router.post('/menus', async (req, res) => {
     await db.query(
       `INSERT INTO menu_items (label, url, icon_class, parent_id, location, sort_order, is_visible, open_in_new_tab, css_class)
        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
-      [label, url || null, icon_class || null, parent_id || null, location || 'header',
+      [label, rewriteSiteUrl(url) || null, icon_class || null, parent_id || null, location || 'header',
        parseInt(sort_order) || 0, is_visible !== 'false', open_in_new_tab === 'true', css_class || null]
     );
     req.session.successMessage = 'Menu item created successfully';
@@ -726,7 +727,7 @@ router.post('/menus/:id', async (req, res) => {
       `UPDATE menu_items SET label=$1, url=$2, icon_class=$3, parent_id=$4, location=$5,
        sort_order=$6, is_visible=$7, open_in_new_tab=$8, css_class=$9,
        updated_at=CURRENT_TIMESTAMP WHERE id=$10`,
-      [label, url || null, icon_class || null, parent, location || 'header',
+      [label, rewriteSiteUrl(url) || null, icon_class || null, parent, location || 'header',
        parseInt(sort_order) || 0, is_visible !== 'false', open_in_new_tab === 'true', css_class || null,
        req.params.id]
     );
@@ -818,7 +819,7 @@ router.post('/footer-settings', async (req, res) => {
   const prefix = footerSettingPrefix(variant);
   try {
     for (const field of FOOTER_SETTING_FIELDS) {
-      const value = (req.body['footer_' + field] || '').trim();
+      const value = rewriteSiteUrl((req.body['footer_' + field] || '').trim());
       await db.query(
         `INSERT INTO site_settings (key, value, updated_at)
          VALUES ($1, $2, CURRENT_TIMESTAMP)
@@ -1607,7 +1608,7 @@ router.get('/submissions', async (req, res) => {
 router.post('/submissions/:id/status', async (req, res) => {
   try {
     const { status } = req.body;
-    const allowed = ['new', 'reviewed', 'contacted', 'closed'];
+    const allowed = ['new', 'in-crm', 'reviewed', 'contacted', 'closed'];
     if (!allowed.includes(status)) {
       req.session.errorMessage = 'Invalid status';
       return res.redirect('/webdev/submissions');

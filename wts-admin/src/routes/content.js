@@ -36,8 +36,10 @@ const createSlug = (title) => {
 // Regenerated on every article save — admin form and machine API alike — so
 // the listing modal never drifts from Advanced → Chapters / Quick Facts / Sources.
 const { buildArticleListingTeaserHtml, stripTeaserCtaButtons } = require('../lib/article-teaser');
+const { articleBodyForAi, truncateArticleBodyForAi } = require('../lib/article-ai-body');
 const { publishBlockedReason } = require('../lib/article-adsense-gate');
 const { syncArticleKeywordLinks } = require('../lib/article-keyword-sync');
+const { rewriteSiteUrl } = require('../lib/canonical-site-url');
 
 // The teaser is derived data; an article is savable as long as there is a
 // real body (Full Article) or Content Labels to regenerate the teaser from.
@@ -212,7 +214,8 @@ router.post('/articles', [
     }
 
     // Auto-populate canonical URL from slug if empty
-    const resolvedCanonical = canonical_url || `https://wordsthatsells.com/en/articles/${slug}.html`;
+    const resolvedCanonical = rewriteSiteUrl(canonical_url) || `https://wordsthatsells.com/en/articles/${slug}.html`;
+    const resolvedPublishedUrl = rewriteSiteUrl(published_url) || resolvedCanonical;
 
     // Keep listing teaser in sync with Content Labels (chapters/facts/sources)
     const regeneratedTeaser = buildArticleListingTeaserHtml({
@@ -220,7 +223,7 @@ router.post('/articles', [
       featured_image,
       author_name,
       time_to_read: timeToRead,
-      published_url: published_url || resolvedCanonical,
+      published_url: resolvedPublishedUrl,
       slug,
       category,
       content_labels: contentLabelsJson,
@@ -250,7 +253,7 @@ router.post('/articles', [
     await db.query(
       `INSERT INTO articles (title, slug, content, excerpt, category, tags, seo_title, seo_description, seo_keywords, status, featured_image, published_url, article_code, featured, author_id, published_at, updated_at, time_to_read, article_images, og_title, og_description, og_image, og_type, twitter_card, twitter_title, twitter_description, twitter_image, twitter_site, twitter_creator, canonical_url, robots_meta, schema_markup, citations, content_labels, text_article, audio_files, word_count, author_type, author_name, author_job_title, author_url)
        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19::jsonb, $20, $21, $22, $23, $24, $25, $26, $27, $28, $29, $30, $31, $32::jsonb, $33::jsonb, $34::jsonb, $35, $36::jsonb, $37, $38, $39, $40, $41)`,
-      [title, slug, contentToSave, excerpt, category, normalizedTags, seo_title, seo_description, keywordsArray, status || 'draft', featured_image, published_url, article_code, isFeatured, req.user.id, publishedAtValue, updatedAtValue, timeToRead, JSON.stringify(articleImagesArray), og_title, og_description, og_image, og_type || 'article', twitter_card || 'summary_large_image', twitter_title, twitter_description, twitter_image, normalizedTwitterSite, normalizedTwitterCreator, resolvedCanonical, robots_meta || 'index, follow', schemaMarkupJson ? JSON.stringify(schemaMarkupJson) : null, JSON.stringify(citationsArray), JSON.stringify(contentLabelsJson), text_article || null, JSON.stringify(audioFilesJson), wordCount, author_type || 'organization', author_name || null, author_job_title || null, author_url || null]
+      [title, slug, contentToSave, excerpt, category, normalizedTags, seo_title, seo_description, keywordsArray, status || 'draft', featured_image, resolvedPublishedUrl, article_code, isFeatured, req.user.id, publishedAtValue, updatedAtValue, timeToRead, JSON.stringify(articleImagesArray), og_title, og_description, og_image, og_type || 'article', twitter_card || 'summary_large_image', twitter_title, twitter_description, twitter_image, normalizedTwitterSite, normalizedTwitterCreator, resolvedCanonical, robots_meta || 'index, follow', schemaMarkupJson ? JSON.stringify(schemaMarkupJson) : null, JSON.stringify(citationsArray), JSON.stringify(contentLabelsJson), text_article || null, JSON.stringify(audioFilesJson), wordCount, author_type || 'organization', author_name || null, author_job_title || null, author_url || null]
     );
 
     if ((status || 'draft') === 'published') {
@@ -281,12 +284,13 @@ router.post('/articles', [
 // AI analyze article from form data (for new articles not yet saved)
 router.post('/articles/ai-analyze-draft', async (req, res) => {
   try {
-    const { title, content, excerpt } = req.body;
-    if (!title && !content) {
-      return res.status(400).json({ error: 'Provide at least a title or content for AI analysis' });
+    const { title, content, text_article, excerpt } = req.body;
+    const body = articleBodyForAi({ text_article, content });
+    if (!title && !body) {
+      return res.status(400).json({ error: 'Provide at least a title or the full article for AI analysis' });
     }
 
-    const analysis = await analyzeArticleWithAI(title || '', content || '', excerpt || '');
+    const analysis = await analyzeArticleWithAI(title || '', body, excerpt || '');
     res.json({ success: true, ...analysis });
   } catch (error) {
     console.error('Article AI draft analysis error:', error);
@@ -514,6 +518,7 @@ router.get('/articles/:id/edit', async (req, res) => {
     res.render('content/articles/form', {
       title: 'Edit Article - WTS Admin',
       article,
+      articleId: article.id,
       currentPage: 'articles'
     });
   } catch (error) {
@@ -607,7 +612,8 @@ router.post('/articles/:id', async (req, res) => {
     }
 
     // Auto-populate canonical URL from slug if empty
-    const resolvedCanonical = canonical_url || `https://wordsthatsells.com/en/articles/${slug}.html`;
+    const resolvedCanonical = rewriteSiteUrl(canonical_url) || `https://wordsthatsells.com/en/articles/${slug}.html`;
+    const resolvedPublishedUrl = rewriteSiteUrl(published_url) || resolvedCanonical;
 
     // Keep listing teaser in sync with Content Labels on every Update Article
     const regeneratedTeaser = buildArticleListingTeaserHtml({
@@ -615,7 +621,7 @@ router.post('/articles/:id', async (req, res) => {
       featured_image,
       author_name,
       time_to_read: timeToRead,
-      published_url: published_url || resolvedCanonical,
+      published_url: resolvedPublishedUrl,
       slug,
       category,
       content_labels: contentLabelsJson,
@@ -656,7 +662,7 @@ router.post('/articles/:id', async (req, res) => {
            author_type = $37, author_name = $38, author_job_title = $39, author_url = $40,
            slug = $41, previous_slugs = $42
        WHERE id = $18 RETURNING id`,
-      [title, contentToSave, excerpt, category, normalizedTags, seo_title, seo_description, keywordsArray, status, featured_image, published_url, isFeatured, updatedAtValue, publishedAtValue, timeToRead, article_code, JSON.stringify(articleImagesArray), req.params.id, og_title, og_description, og_image, og_type || 'article', twitter_card || 'summary_large_image', twitter_title, twitter_description, twitter_image, normalizedTwitterSite, normalizedTwitterCreator, resolvedCanonical, robots_meta || 'index, follow', schemaMarkupJson ? JSON.stringify(schemaMarkupJson) : null, JSON.stringify(citationsArray), JSON.stringify(contentLabelsJson), text_article || null, JSON.stringify(audioFilesJson), wordCount, author_type || 'organization', author_name || null, author_job_title || null, author_url || null, slug, nextPreviousSlugs]
+      [title, contentToSave, excerpt, category, normalizedTags, seo_title, seo_description, keywordsArray, status, featured_image, resolvedPublishedUrl, isFeatured, updatedAtValue, publishedAtValue, timeToRead, article_code, JSON.stringify(articleImagesArray), req.params.id, og_title, og_description, og_image, og_type || 'article', twitter_card || 'summary_large_image', twitter_title, twitter_description, twitter_image, normalizedTwitterSite, normalizedTwitterCreator, resolvedCanonical, robots_meta || 'index, follow', schemaMarkupJson ? JSON.stringify(schemaMarkupJson) : null, JSON.stringify(citationsArray), JSON.stringify(contentLabelsJson), text_article || null, JSON.stringify(audioFilesJson), wordCount, author_type || 'organization', author_name || null, author_job_title || null, author_url || null, slug, nextPreviousSlugs]
     );
 
     if (result.rowCount === 0) {
@@ -777,8 +783,8 @@ async function analyzeArticleWithAI(title, content, excerpt) {
     throw new Error('ANTHROPIC_API_KEY is not configured. Add it to your environment variables.');
   }
 
-  // Truncate content to ~8000 chars to stay within token limits
-  const truncatedContent = content && content.length > 8000 ? content.substring(0, 8000) + '...' : content;
+  // Keep enough of a long-form article for SEO labels without sending raw HTML.
+  const truncatedContent = truncateArticleBodyForAi(content);
 
   const requestBody = JSON.stringify({
     model: ARTICLE_AI_MODEL,
@@ -890,17 +896,18 @@ function requestArticleSeo(requestBody, apiKey) {
 // AI analyze article endpoint
 router.post('/articles/:id/ai-analyze', async (req, res) => {
   try {
-    const result = await db.query('SELECT title, content, excerpt FROM articles WHERE id = $1', [req.params.id]);
+    const result = await db.query('SELECT title, content, text_article, excerpt FROM articles WHERE id = $1', [req.params.id]);
     if (result.rows.length === 0) {
       return res.status(404).json({ error: 'Article not found' });
     }
 
     const article = result.rows[0];
-    if (!article.title && !article.content) {
-      return res.status(400).json({ error: 'Article needs at least a title or content for AI analysis' });
+    const body = articleBodyForAi(article);
+    if (!article.title && !body) {
+      return res.status(400).json({ error: 'Article needs at least a title or the full article for AI analysis' });
     }
 
-    const analysis = await analyzeArticleWithAI(article.title, article.content, article.excerpt);
+    const analysis = await analyzeArticleWithAI(article.title, body, article.excerpt);
     res.json({ success: true, ...analysis });
   } catch (error) {
     console.error('Article AI analysis error:', error);

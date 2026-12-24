@@ -2097,6 +2097,39 @@ const db = {
       } catch (e) {
         console.warn('Link hygiene migration failed:', e.message);
       }
+
+      // Rewrite leftover .website public URLs to the live .com domain.
+      // Idempotent: Instagram handles that contain ".website" are left alone
+      // because rewriteSiteUrl only changes the site hostname.
+      try {
+        const { rewriteSiteUrl } = require('../src/lib/canonical-site-url');
+        const menuRows = await client.query(`SELECT id, url FROM menu_items WHERE url ILIKE '%wordsthatsells.website%'`);
+        for (const row of menuRows.rows) {
+          const next = rewriteSiteUrl(row.url);
+          if (next && next !== row.url) {
+            await client.query(`UPDATE menu_items SET url = $1, updated_at = CURRENT_TIMESTAMP WHERE id = $2`, [next, row.id]);
+          }
+        }
+        const articleRows = await client.query(
+          `SELECT id, published_url, canonical_url FROM articles
+           WHERE published_url ILIKE '%wordsthatsells.website%' OR canonical_url ILIKE '%wordsthatsells.website%'`
+        );
+        for (const row of articleRows.rows) {
+          await client.query(
+            `UPDATE articles SET published_url = $1, canonical_url = $2, updated_at = CURRENT_TIMESTAMP WHERE id = $3`,
+            [rewriteSiteUrl(row.published_url), rewriteSiteUrl(row.canonical_url), row.id]
+          );
+        }
+        const settingRows = await client.query(`SELECT key, value FROM site_settings WHERE value ILIKE '%wordsthatsells.website%'`);
+        for (const row of settingRows.rows) {
+          const next = rewriteSiteUrl(row.value);
+          if (next && next !== row.value) {
+            await client.query(`UPDATE site_settings SET value = $1, updated_at = CURRENT_TIMESTAMP WHERE key = $2`, [next, row.key]);
+          }
+        }
+      } catch (e) {
+        console.warn('Canonical .com URL rewrite failed:', e.message);
+      }
     } catch (error) {
       await client.query('ROLLBACK');
       console.error('Database initialization error:', error);

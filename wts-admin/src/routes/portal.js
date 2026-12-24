@@ -4,7 +4,8 @@ const bcrypt = require('bcryptjs');
 const rateLimit = require('express-rate-limit');
 const passport = require('passport');
 const db = require('../../database/db');
-const { sendMagicLink } = require('../utils/mailer');
+const { sendMagicLink, notifyFormSubmission } = require('../utils/mailer');
+const { importSubmissionAsLead } = require('../lib/lead-import');
 const { portalOAuthEnabled } = require('../utils/portal-oauth');
 const { isDisposableEmail } = require('../lib/disposable-emails');
 const {
@@ -33,7 +34,7 @@ const PORTAL_BASE = (req) => {
   if (req && typeof req.get === 'function' && req.get('host')) {
     return `${req.protocol}://${req.get('host')}`.replace(/\/$/, '');
   }
-  return (process.env.PORTAL_URL || process.env.APP_ADMIN_URL || 'https://marketing-production-c961.up.railway.app').replace(/\/$/, '');
+  return (process.env.PORTAL_URL || process.env.APP_ADMIN_URL || 'https://my.wordsthatsells.com').replace(/\/$/, '');
 };
 const TOKEN_TTL_MS = 15 * 60 * 1000;
 
@@ -612,9 +613,10 @@ router.post('/brief', requireCustomer, async (req, res) => {
         error: req.t('brief.needMessage'),
       });
     }
-    await db.query(
+    const inserted = await db.query(
       `INSERT INTO form_submissions (form_type, name, email, company, message, metadata)
-       VALUES ('portal_brief', $1, $2, $3, $4, $5)`,
+       VALUES ('portal_brief', $1, $2, $3, $4, $5)
+       RETURNING id, name, email, company, phone, message`,
       [
         customer.name || customer.email,
         customer.email,
@@ -627,6 +629,27 @@ router.post('/brief', requireCustomer, async (req, res) => {
         }),
       ]
     );
+    try {
+      await importSubmissionAsLead(db, inserted.rows[0]);
+    } catch (leadError) {
+      console.error('Lead import after portal brief failed:', leadError);
+    }
+    try {
+      await notifyFormSubmission({
+        form_type: 'portal_brief',
+        name: customer.name || customer.email,
+        email: customer.email,
+        company: customer.company || '',
+        message,
+        metadata: {
+          customer_id: req.session.customerId,
+          order_ref: String(req.body.order_ref || '').slice(0, 80),
+          source: 'portal_brief',
+        },
+      });
+    } catch (emailError) {
+      console.error('Portal brief notification email failed:', emailError);
+    }
     res.redirect('/portal/brief?sent=1');
   } catch (e) {
     console.error('Portal brief submit error:', e);

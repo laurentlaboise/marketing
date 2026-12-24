@@ -12,6 +12,8 @@
 const express = require('express');
 const crypto = require('crypto');
 const db = require('../../database/db');
+const { notifyFormSubmission } = require('../utils/mailer');
+const { importSubmissionAsLead } = require('../lib/lead-import');
 const {
   normalizeTiers,
   unitPriceForQuantity,
@@ -25,7 +27,7 @@ const PORTAL_BASE = (req) => {
   if (req && typeof req.get === 'function' && req.get('host')) {
     return (req.protocol + '://' + req.get('host')).replace(/\/$/, '');
   }
-  return (process.env.PORTAL_URL || process.env.APP_ADMIN_URL || 'https://marketing-production-c961.up.railway.app').replace(/\/$/, '');
+  return (process.env.PORTAL_URL || process.env.APP_ADMIN_URL || 'https://my.wordsthatsells.com').replace(/\/$/, '');
 };
 const WHATSAPP_NUMBER = '8562055528034'; // D6 — same constant as the marketing site
 
@@ -553,9 +555,10 @@ router.post('/quote', async (req, res) => {
       items.map((i) => '- ' + i.name).join('\n') +
       (note ? '\n\nClient note: ' + note : '');
 
-    await db.query(
+    const inserted = await db.query(
       `INSERT INTO form_submissions (form_type, name, email, company, phone, message, metadata)
-       VALUES ($1, $2, $3, $4, $5, $6, $7)`,
+       VALUES ($1, $2, $3, $4, $5, $6, $7)
+       RETURNING id, name, email, company, phone, message`,
       [
         'portal_request',
         customer.name || customer.email,
@@ -566,6 +569,24 @@ router.post('/quote', async (req, res) => {
         JSON.stringify({ kind: 'cart_quote', customer_id: customer.id, items, source: 'portal-cart' }),
       ]
     );
+    try {
+      await importSubmissionAsLead(db, inserted.rows[0]);
+    } catch (leadError) {
+      console.error('Lead import after cart quote failed:', leadError);
+    }
+    try {
+      await notifyFormSubmission({
+        form_type: 'portal_request',
+        name: customer.name || customer.email,
+        email: customer.email,
+        company: customer.company || '',
+        phone: customer.phone || '',
+        message,
+        metadata: { kind: 'cart_quote', customer_id: customer.id, items, source: 'portal-cart' },
+      });
+    } catch (emailError) {
+      console.error('Cart quote notification email failed:', emailError);
+    }
     await db.query(
       `UPDATE saved_services SET quote_requested_at = CURRENT_TIMESTAMP
        WHERE customer_id = $1 AND product_id = ANY($2::uuid[])`,
