@@ -48,7 +48,8 @@
           </div>
 
           <div class="ok-actions">
-            <a class="primary" href="/portal/"><%= t('nav.dashboard') %></a>
+            <a class="primary" href="/portal/brief"><%= t('brief.submit') %></a>
+            <a class="secondary" href="/portal/workspace"><%= t('nav.workspace') %></a>
             <a class="secondary" href="/portal/billing"><%= t('nav.billing') %></a>
           </div>
           <% if (!allCompleted) { %><p class="pending-note"><%= t('cart.pendingNote') %></p><% } %>
