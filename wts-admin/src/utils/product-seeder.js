@@ -90,4 +90,93 @@ async function seedCatalogIfSparse() {
   return { seeded: true, created, skipped, failed, total: products.length };
 }
 
-module.exports = { insertSeedProduct, seedCatalogIfSparse, seedEntryExists };
+const RETAINER_PRODUCTS = [
+  {
+    name: 'Digital Footprint',
+    slug: 'digital-footprint',
+    sku: 'WTS-FOOTPRINT',
+    description: 'Monthly retainer for SMEs starting online: social foundation, professional presence, foundational content, and a plain-language monthly report.',
+    monthly: 329,
+    features: ['1–2 social platforms', '8 posts / month', 'Foundational content', 'Plain-language monthly report'],
+  },
+  {
+    name: 'Growth Engine',
+    slug: 'growth-engine',
+    sku: 'WTS-GROWTH',
+    description: 'Monthly retainer for leads and visibility: social, local SEO, lead assets, and ad campaign support. Media budget is billed separately.',
+    monthly: 649,
+    features: ['Social foundation', 'Local / organic SEO', 'Lead assets', 'Ad campaign management'],
+  },
+  {
+    name: 'Automation Pro',
+    slug: 'automation-pro',
+    sku: 'WTS-AUTOMATION',
+    description: 'Monthly retainer for systems: CRM orientation, email workflows, and priority delivery coordination.',
+    monthly: 1099,
+    features: ['CRM orientation', 'Email workflows', 'Priority delivery', 'Advanced ops report'],
+  },
+];
+
+const STARTER_SLUGS = [
+  'logo-design',
+  'google-business-profile-setup',
+  'landing-page-wordpress',
+  'website-copywriting',
+  'digital-footprint',
+];
+
+async function ensureRetailerProducts() {
+  let created = 0;
+  for (const plan of RETAINER_PRODUCTS) {
+    const yearly = Math.round(plan.monthly * 12 * 0.8 * 100) / 100;
+    const existing = await db.query(
+      'SELECT id FROM products WHERE slug = $1 OR LOWER(name) = LOWER($2) LIMIT 1',
+      [plan.slug, plan.name]
+    );
+    if (existing.rows.length) {
+      await db.query(
+        `UPDATE products
+            SET purchase_mode = 'buy',
+                product_type = 'subscription',
+                pricing_type = 'subscription',
+                monthly_price = COALESCE(monthly_price, $2),
+                yearly_price = COALESCE(yearly_price, $3),
+                price = COALESCE(price, $2),
+                default_billing = 'monthly',
+                allow_billing_toggle = true,
+                status = 'active',
+                service_page = COALESCE(service_page, 'business-tools'),
+                updated_at = CURRENT_TIMESTAMP
+          WHERE id = $1`,
+        [existing.rows[0].id, plan.monthly, yearly]
+      );
+      continue;
+    }
+    await db.query(
+      `INSERT INTO products (
+         name, slug, description, price, currency, features, status,
+         service_page, subcategory, icon_class, sort_order, product_type,
+         pricing_type, monthly_price, yearly_price, default_billing,
+         allow_billing_toggle, purchase_mode, price_unit, sku, is_featured
+       ) VALUES (
+         $1,$2,$3,$4,'USD',$5,'active',
+         'business-tools','sme-packages','fas fa-seedling',$6,'subscription',
+         'subscription',$4,$7,'monthly',
+         true,'buy','fixed',$8,$9
+       )`,
+      [
+        plan.name, plan.slug, plan.description, plan.monthly, plan.features,
+        plan.monthly, yearly, plan.sku, plan.slug === 'digital-footprint',
+      ]
+    );
+    created++;
+  }
+  await db.query(
+    `UPDATE products SET is_featured = true, updated_at = CURRENT_TIMESTAMP
+      WHERE slug = ANY($1::text[]) AND status = 'active'`,
+    [STARTER_SLUGS]
+  );
+  return { created };
+}
+
+module.exports = { insertSeedProduct, seedCatalogIfSparse, seedEntryExists, ensureRetailerProducts };
