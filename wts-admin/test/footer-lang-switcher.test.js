@@ -95,8 +95,8 @@ test('footer /en/ links are localized to the page language when the mirror exist
     '<a href="https://wordsthatsells.com/en/company/legal/privacy-policy.html">Privacy</a>';
   const out = localizeFooterLinks(footer, 'th', base);
 
-  assert.match(out, /href="https:\/\/wordsthatsells\.website\/th\/digital-marketing-services\/"/);
-  assert.match(out, /href="https:\/\/wordsthatsells\.website\/th\/company\/legal\/privacy-policy\.html"/);
+  assert.match(out, /href="https:\/\/wordsthatsells\.com\/th\/digital-marketing-services\/"/);
+  assert.match(out, /href="https:\/\/wordsthatsells\.com\/th\/company\/legal\/privacy-policy\.html"/);
   assert.doesNotMatch(out, /\/en\//, 'no /en/ link should survive when a Thai mirror exists');
 });
 

@@ -226,7 +226,7 @@ function injectIntoFooter(footerHtml, variant) {
       'src="/images/SEO_AI_Digital_Marketing_Agency_Laos_Thailand_Asia_logo_with-words_white_colour_SVG.svg"'
     )
     .replace(
-      /src="https:\/\/wordsthatsells\.website\/images\/SEO_AI_Digital_Marketing_Agency_Laos_Thailand_Asia_logo_with-words_white_colour_SVG\.svg"/g,
+      /src="https:\/\/wordsthatsells\.(?:com|website)\/images\/SEO_AI_Digital_Marketing_Agency_Laos_Thailand_Asia_logo_with-words_white_colour_SVG\.svg"/g,
       'src="/images/SEO_AI_Digital_Marketing_Agency_Laos_Thailand_Asia_logo_with-words_white_colour_SVG.svg"'
     );
   if (footerHtml !== beforeLogo) changed = true;
@@ -362,7 +362,7 @@ function mirrorExists(base, dir, fileRest) {
 // path are left untouched — the pattern only matches an /en segment at the
 // root of a same-site (or root-relative) href.
 const FOOTER_EN_HREF_RE =
-  /(href=")((?:https?:\/\/(?:www\.)?wordsthatsells\.website)?)\/en(\/[^"?#]*)?((?:[?#][^"]*)?)(")/gi;
+  /(href=")((?:https?:\/\/(?:www\.)?wordsthatsells\.(?:com|website))?)\/en(\/[^"?#]*)?((?:[?#][^"]*)?)(")/gi;
 
 function localizeFooterLinks(footerHtml, lang, base = BASE) {
   if (!lang || lang === 'en') return footerHtml;

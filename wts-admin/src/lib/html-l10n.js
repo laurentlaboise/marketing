@@ -188,8 +188,8 @@ function extractSegments(html) {
 function rewriteSegmentHrefs(text, toDir) {
   if (!text || typeof text !== 'string' || !toDir || toDir === 'en') return text;
   let out = text;
-  out = out.replace(/(https?:\/\/(?:www\.)?wordsthatsells\.website)\/en\//g, `$1/${toDir}/`);
-  out = out.replace(/(https?:\/\/(?:www\.)?wordsthatsells\.website)\/en(["'\s>])/g, `$1/${toDir}$2`);
+  out = out.replace(/(https?:\/\/(?:www\.)?wordsthatsells\.(?:com|website))\/en\//g, `$1/${toDir}/`);
+  out = out.replace(/(https?:\/\/(?:www\.)?wordsthatsells\.(?:com|website))\/en(["'\s>])/g, `$1/${toDir}$2`);
   out = out.replace(/((?:href|src|action|data-href)=["'])\/en\//gi, `$1/${toDir}/`);
   out = out.replace(/((?:href|src|action|data-href)=["'])\/en(["'])/gi, `$1/${toDir}$2`);
   // Common AI-invented French company slugs → real site paths
@@ -367,8 +367,8 @@ function applyChromeStrings(html, pairs) {
 function rewriteLinks(html, toDir) {
   return html
     // Absolute URLs (footer links, JSON-LD @id/url, breadcrumbs, OG)
-    .replace(/(https?:\/\/(?:www\.)?wordsthatsells\.website)\/en\//g, `$1/${toDir}/`)
-    .replace(/(https?:\/\/(?:www\.)?wordsthatsells\.website)\/en(["'])/g, `$1/${toDir}$2`)
+    .replace(/(https?:\/\/(?:www\.)?wordsthatsells\.(?:com|website))\/en\//g, `$1/${toDir}/`)
+    .replace(/(https?:\/\/(?:www\.)?wordsthatsells\.(?:com|website))\/en(["'])/g, `$1/${toDir}$2`)
     // Root-relative attribute URLs
     .replace(/((?:href|src|content|action|data-href)=")\/en\//g, `$1/${toDir}/`)
     .replace(/((?:href|src|content|action|data-href)=")\/en(")/g, `$1/${toDir}$2`);
