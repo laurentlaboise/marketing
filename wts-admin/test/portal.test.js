@@ -69,6 +69,15 @@ test('portal workspace page renders for signed-in customer', async () => {
   assert.match(html, /href="\/portal\/workspace"/, 'nav includes workspace');
 });
 
+test('portal login script carries the CSP nonce and can submit without JS', async () => {
+  const session = new Session(server.base);
+  const page = await session.fetch('/portal/login');
+  const html = await page.text();
+  assert.match(html, /<script nonce="[^"]+">/, 'login script is allowed by CSP');
+  assert.match(html, /id="btn-continue"/);
+  assert.match(html, /<button type="submit" class="btn-continue"/, 'Continue still submits if the script is blocked');
+});
+
 test('portal social sign-in: hidden when unconfigured, live hand-off when configured', async () => {
   // This server has no OAuth credentials: no buttons, and the routes
   // bounce quietly back to the login page.

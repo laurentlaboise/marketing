@@ -386,7 +386,7 @@ router.get('/images/seo', async (req, res) => {
       let pathCandidate = '';
       if (url) {
         try {
-          const u = new URL(url, 'https://wordsthatsells.website');
+          const u = new URL(url, 'https://wordsthatsells.com');
           pathCandidate = decodeURIComponent(u.pathname).replace(/^\/+/, '');
         } catch (e) {
           pathCandidate = url.replace(/^\/+/, '');
@@ -1548,7 +1548,7 @@ router.post('/portal-signup', portalSignupLimiter, async (req, res) => {
   try {
     const { upsertCustomer, issueLoginLink } = require('./portal');
     const customer = await upsertCustomer(email, String(req.body.name || '').trim().slice(0, 255) || null);
-    await issueLoginLink(customer, resolveLocale(req));
+    await issueLoginLink(customer, resolveLocale(req), null, req);
   } catch (e) {
     console.error('Portal signup error:', e);
     // Fall through to the neutral response.

@@ -19,6 +19,13 @@ test('login page renders with a CSRF token', async () => {
   assert.equal(token.length, 64);
 });
 
+test('admin login inline script carries the CSP nonce', async () => {
+  const session = new Session(server.base);
+  const page = await session.fetch('/auth/login');
+  const html = await page.text();
+  assert.match(html, /<script nonce="[^"]+">/, 'password toggle script is allowed by CSP');
+});
+
 test('login without CSRF token is rejected with 403', async () => {
   const session = new Session(server.base);
   await session.fetch('/auth/login'); // establish session
