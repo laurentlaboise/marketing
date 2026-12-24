@@ -1276,7 +1276,7 @@ router.get('/pricing', async (req, res) => {
     let individualServices = [];
     try {
       const productsResult = await db.query(
-        `SELECT name, description, price, currency, service_page, category, features, icon_class
+        `SELECT name, slug, description, price, currency, service_page, category, features, icon_class, purchase_mode
          FROM products WHERE status = 'active'
          ORDER BY service_page ASC, name ASC`
       );
@@ -1309,9 +1309,11 @@ router.get('/pricing', async (req, res) => {
             : '';
         byPage[key].services.push({
           name: p.name,
+          slug: p.slug,
           serviceTitle: p.name + priceLabel,
           description: p.description || '',
           price: p.price != null ? parseFloat(p.price) : null,
+          purchase_mode: p.purchase_mode || 'consult',
         });
       });
       individualServices = Object.values(byPage);
