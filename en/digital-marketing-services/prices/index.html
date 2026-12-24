@@ -1960,7 +1960,7 @@ src="https://www.facebook.com/tr?id=870830501505334&ev=PageView&noscript=1"
                             <p><strong>Project video</strong></p>
                             <p>No video is attached to this project. Open the client portal for pricing and plans.</p>
                             <p style="margin-top:0.75rem;">
-                                <a class="btn btn-accent" href="https://admin.wordsthatsells.website/portal/login?from=prices&amp;src=project_video" style="display:inline-block;">Open client portal</a>
+                                <a class="btn btn-accent" href="https://marketing-production-c961.up.railway.app/portal/login?from=prices&amp;src=project_video" style="display:inline-block;">Open client portal</a>
                             </p>
                         </div>
                     </div>
@@ -2078,7 +2078,7 @@ src="https://www.facebook.com/tr?id=870830501505334&ev=PageView&noscript=1"
                     </div>
                     <p class="lao-program-note" style="margin-top:1rem;">
                         After you apply and if you’re invited, open the
-                        <a href="https://admin.wordsthatsells.website/portal/" target="_blank" rel="noopener noreferrer" style="color:#fff;font-weight:800;text-decoration:underline;">client portal</a>
+                        <a href="https://marketing-production-c961.up.railway.app/portal/" target="_blank" rel="noopener noreferrer" style="color:#fff;font-weight:800;text-decoration:underline;">client portal</a>
                         to see program pricing for your approved scope.
                         <span class="lao-price-pill-inline">Find out about the pricing → after apply</span>
                     </p>
@@ -2102,14 +2102,14 @@ src="https://www.facebook.com/tr?id=870830501505334&ev=PageView&noscript=1"
             <section id="individual-services" class="section section-alt">
                 <p class="section-kicker">More services</p>
                 <h2>À la carte categories</h2>
-                <p class="section-lead">Optional add-ons and project lines—names only here. Open the client portal for current pricing.</p>
+                <p class="section-lead">One-time projects and add-ons with current prices. Add them in the client portal, then pay or request a quote.</p>
                 <div id="services-accordion">
                     <p id="services-accordion-empty" style="text-align:center;color:#1e3a4f;max-width:32rem;margin:0 auto;line-height:1.6;">
-                        Browse one-time packages above, or <a class="btn btn-outline" style="margin-top:0.75rem;display:inline-block;" href="https://admin.wordsthatsells.website/portal/login?from=prices&amp;src=alacarte_empty">open client portal</a>
+                        Browse one-time packages above, or <a class="btn btn-outline" style="margin-top:0.75rem;display:inline-block;" href="https://marketing-production-c961.up.railway.app/portal/login?from=prices&amp;src=alacarte_empty">open client portal</a>
                     </p>
                 </div>
                  <div style="text-align: center; margin-top: 2.5rem; display:flex; flex-wrap:wrap; gap:0.75rem; justify-content:center;">
-                    <a class="btn btn-accent" href="https://admin.wordsthatsells.website/portal/login?from=prices&amp;src=alacarte" id="btn-open-portal">Open client portal</a>
+                    <a class="btn btn-accent" href="https://marketing-production-c961.up.railway.app/portal/login?from=prices&amp;src=alacarte" id="btn-open-portal">Open client portal</a>
                     <button type="button" class="btn btn-outline" id="btn-white-label">Apply for white-label partnership</button>
                 </div>
             </section>
@@ -2355,7 +2355,7 @@ src="https://www.facebook.com/tr?id=870830501505334&ev=PageView&noscript=1"
         // Pricing Page — All data loaded from Admin API
         // No hardcoded pricing data. Admin backend is the single source of truth.
         // ============================================================
-        const API_BASE = 'https://admin.wordsthatsells.website/api/public';
+        const API_BASE = 'https://marketing-production-c961.up.railway.app/api/public';
 
         async function loadPricingData() {
             try {
@@ -2379,18 +2379,14 @@ src="https://www.facebook.com/tr?id=870830501505334&ev=PageView&noscript=1"
                 (/\d+\s*(pcs|pack|cards?|units?)?/i.test(t) || /volume|qty|quantity/i.test(t) || /nfc|utap/.test(t));
         }
 
-        // À la carte section: never show dollar amounts (portal is pricing surface)
         function stripServicePrices(text) {
-            if (!text) return '';
-            let s = String(text);
-            // " · $33" / " - $1,174.20" / " · $33/mo"
-            s = s.replace(/\s*[·|•\-–—]\s*\$\s*[\d,]+(?:\.\d{1,2})?(?:\s*\/\s*(?:mo|month|yr|year|hr|hour|day))?\s*/gi, ' ');
-            // bare "$33" / "$1,500" / "$33/mo" / "from $95"
-            s = s.replace(/(?:from\s*)?\$\s*[\d,]+(?:\.\d{1,2})?(?:\s*\/\s*(?:mo|month|yr|year|hr|hour|day))?/gi, '');
-            // leftover "USD 33" etc.
-            s = s.replace(/\b(?:USD|usd)\s*[\d,]+(?:\.\d{1,2})?\b/g, '');
-            s = s.replace(/\s{2,}/g, ' ').replace(/\s+([.,;:])/g, '$1').trim();
-            return s.replace(/^[\s·|•\-–—]+|[\s·|•\-–—]+$/g, '').trim();
+            return text ? String(text) : '';
+        }
+
+        function serviceOrderHref(service) {
+            const slug = (service && service.slug) ? String(service.slug) : '';
+            const plan = slug || (service && service.name) || '';
+            return PORTAL_LOGIN + '?from=prices&src=alacarte&plan=' + encodeURIComponent(plan);
         }
 
         function escapeHtml(str) {
@@ -2421,6 +2417,7 @@ src="https://www.facebook.com/tr?id=870830501505334&ev=PageView&noscript=1"
                 <div class="service-item-card">
                     <div class="title">${serviceDisplayTitle(service)}</div>
                     <div class="description">${serviceDisplayDesc(service)}</div>
+                    <a class="btn btn-outline" style="margin-top:0.7rem;display:inline-block;" href="${serviceOrderHref(service)}">${service.purchase_mode === 'buy' ? 'Order in portal' : 'Request in portal'}</a>
                 </div>
             `).join('');
 
@@ -2444,6 +2441,7 @@ src="https://www.facebook.com/tr?id=870830501505334&ev=PageView&noscript=1"
                     <div class="service-item-card">
                         <div class="title">${serviceDisplayTitle(service)}</div>
                         <div class="description">${serviceDisplayDesc(service)}</div>
+                    <a class="btn btn-outline" style="margin-top:0.7rem;display:inline-block;" href="${serviceOrderHref(service)}">${service.purchase_mode === 'buy' ? 'Order in portal' : 'Request in portal'}</a>
                     </div>
                 `).join('');
             }
@@ -2502,7 +2500,7 @@ src="https://www.facebook.com/tr?id=870830501505334&ev=PageView&noscript=1"
             if (!section || !grid) return;
             const featured = (products || []).filter(isFeaturedProject);
             if (!featured.length) return;
-            const portalBase = 'https://admin.wordsthatsells.website/portal/login?from=prices&src=project&plan=';
+            const portalBase = 'https://marketing-production-c961.up.railway.app/portal/login?from=prices&src=project&plan=';
             grid.innerHTML = featured.map(p => {
                 const name = escapeHtml(p.name || 'Project');
                 const video = escapeHtml((p.slide_in && p.slide_in.video) || '');
@@ -2974,11 +2972,11 @@ src="https://www.facebook.com/tr?id=870830501505334&ev=PageView&noscript=1"
 
     <!-- Form Modal JS (outside DOMContentLoaded so onclick handlers work) -->
     <script>
-        const FORM_API = 'https://admin.wordsthatsells.website/api/public/submissions';
+        const FORM_API = 'https://marketing-production-c961.up.railway.app/api/public/submissions';
 
         
         // Client portal is the conversion destination (account + retargeting).
-        const PORTAL_LOGIN = 'https://admin.wordsthatsells.website/portal/login';
+        const PORTAL_LOGIN = 'https://marketing-production-c961.up.railway.app/portal/login';
         function goToPortal(source, plan) {
             try {
                 const url = new URL(PORTAL_LOGIN);
@@ -3250,7 +3248,7 @@ src="https://www.facebook.com/tr?id=870830501505334&ev=PageView&noscript=1"
         (async function loadDynamicFormTemplates() {
             const formTypes = ['consultation', 'free-support', 'affiliate', 'white-label'];
             try {
-                const res = await fetch('https://admin.wordsthatsells.website/api/public/form-templates');
+                const res = await fetch('https://marketing-production-c961.up.railway.app/api/public/form-templates');
                 if (!res.ok) return;
                 const data = await res.json();
                 if (!data.templates) return;
