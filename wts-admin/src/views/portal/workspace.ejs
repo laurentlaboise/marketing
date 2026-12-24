@@ -29,6 +29,12 @@
         <% } %>
 
         <div class="card">
+          <h2><span class="sec-ico" aria-hidden="true"><%- include('partials/icon', { name: 'clipboard' }) %></span><%= t('brief.heading') %></h2>
+          <p class="lead"><%= t('brief.intro') %></p>
+          <p><a class="cta" href="/portal/brief" style="display:inline-block;background:var(--wts-magenta);color:#fff;border-radius:999px;padding:0.55rem 1.15rem;font-weight:800;text-decoration:none;"><%= t('brief.submit') %></a></p>
+        </div>
+
+        <div class="card">
           <h2><span class="sec-ico" aria-hidden="true"><%- include('partials/icon', { name: 'target' }) %></span><%= t('workspace.scopeTitle') %></h2>
           <p class="lead"><%= t('workspace.scopeLead') %></p>
           <% if (scopeHints && scopeHints.length) { %>
