@@ -1,0 +1,49 @@
+<%- include('partials/head') %>
+  <style>
+    .brief-card { background: #fff; border: 1px solid var(--wts-border); border-radius: var(--wts-radius); box-shadow: var(--wts-shadow); padding: 1.2rem 1.25rem; max-width: 640px; }
+    .brief-card label { display: block; font-weight: 700; margin: 0.85rem 0 0.35rem; color: var(--wts-text); }
+    .brief-card textarea, .brief-card input { width: 100%; box-sizing: border-box; border: 1px solid #cbd5e1; border-radius: 10px; padding: 0.65rem 0.8rem; font: inherit; }
+    .brief-card textarea { min-height: 160px; resize: vertical; }
+    .brief-card button { margin-top: 1rem; background: var(--wts-magenta); color: #fff; border: none; border-radius: 999px; padding: 0.7rem 1.4rem; font-weight: 800; cursor: pointer; font-family: inherit; }
+    .ok { background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; border-radius: 12px; padding: 0.8rem 1rem; margin-bottom: 1rem; font-weight: 600; }
+    .err { background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; border-radius: 12px; padding: 0.8rem 1rem; margin-bottom: 1rem; font-weight: 600; }
+    .order-list { margin: 0.4rem 0 0; padding-left: 1.15rem; color: var(--wts-text-2); }
+  </style>
+</head>
+<body class="portal-app">
+  <%- include('partials/topbar') %>
+  <div class="app-shell">
+    <%- include('partials/nav', { active: 'workspace' }) %>
+    <main class="main">
+      <div class="main-inner">
+        <div class="page-head">
+          <p class="page-kicker"><%= t('brief.kicker') %></p>
+          <h1><%= t('brief.heading') %></h1>
+          <p class="page-sub"><%= t('brief.intro') %></p>
+        </div>
+
+        <% if (sent) { %><div class="ok"><%= t('brief.sent') %></div><% } %>
+        <% if (error) { %><div class="err"><%= error %></div><% } %>
+
+        <div class="brief-card">
+          <% if (orders && orders.length) { %>
+            <p style="margin:0;color:var(--wts-text-2);"><%= t('brief.recentOrders') %></p>
+            <ul class="order-list">
+              <% orders.forEach(function (o) { %>
+                <li><%= o.product_name || t('cart.item') %></li>
+              <% }); %>
+            </ul>
+          <% } %>
+          <form method="POST" action="/portal/brief">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <label for="brief-message"><%= t('brief.messageLabel') %></label>
+            <textarea id="brief-message" name="message" required minlength="8" placeholder="<%= t('brief.messagePlaceholder') %>"></textarea>
+            <label for="brief-ref"><%= t('brief.refLabel') %></label>
+            <input id="brief-ref" name="order_ref" maxlength="80" placeholder="WTS-">
+            <button type="submit"><%= t('brief.submit') %></button>
+          </form>
+        </div>
+      </div>
+    </main>
+  </div>
+  <%- include('partials/footer') %>
