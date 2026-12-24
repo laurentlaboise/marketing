@@ -3,9 +3,9 @@
     "brand": "Words That Sells",
     "myProfile": "My Profile",
     "signOut": "Sign out",
-    "footerHelp": "Need help with an order? Reply to any of our emails or use the contact form on wordsthatsells.website",
-    "footerBrand": "Words That Sells · wordsthatsells.website",
-    "footerLegalAgree": "By using this portal you agree to our <a href=\"https://wordsthatsells.website/en/company/legal/terms-and-conditions.html\" target=\"_blank\" rel=\"noopener noreferrer\">Terms</a>, <a href=\"https://wordsthatsells.website/en/company/legal/privacy-policy.html\" target=\"_blank\" rel=\"noopener noreferrer\">Privacy Policy</a>, and <a href=\"https://wordsthatsells.website/en/company/legal/cookie-policy.html\" target=\"_blank\" rel=\"noopener noreferrer\">Cookie Policy</a>.",
+    "footerHelp": "Need help with an order? Reply to any of our emails or use the contact form on wordsthatsells.com",
+    "footerBrand": "Words That Sells · wordsthatsells.com",
+    "footerLegalAgree": "By using this portal you agree to our <a href=\"https://wordsthatsells.com/en/company/legal/terms-and-conditions.html\" target=\"_blank\" rel=\"noopener noreferrer\">Terms</a>, <a href=\"https://wordsthatsells.com/en/company/legal/privacy-policy.html\" target=\"_blank\" rel=\"noopener noreferrer\">Privacy Policy</a>, and <a href=\"https://wordsthatsells.com/en/company/legal/cookie-policy.html\" target=\"_blank\" rel=\"noopener noreferrer\">Cookie Policy</a>.",
     "open": "Open",
     "download": "Download"
   },
@@ -23,7 +23,8 @@
     "groupWork": "Work",
     "groupAccount": "Account",
     "sidebarFoot": "WordsThatSells · client portal",
-    "cart": "Cart"
+    "cart": "Cart",
+    "services": "Services"
   },
   "workspace": {
     "title": "Workspace - Words That Sells",
@@ -76,7 +77,7 @@
     "forgotHint": "Leave password empty for a one-time email link, or enter the password you set in your profile.",
     "signIn": "Sign in",
     "autoAccountHint": "No account yet? Just enter your email — we create it automatically. Stay signed in on this device for 30 days.",
-    "legalAgree": "By signing in you agree to the <a href=\"https://wordsthatsells.website/en/company/legal/terms-and-conditions.html\" target=\"_blank\" rel=\"noopener noreferrer\">Terms</a> and <a href=\"https://wordsthatsells.website/en/company/legal/privacy-policy.html\" target=\"_blank\" rel=\"noopener noreferrer\">Privacy Policy</a> of Laboise eworker Laos enterprise.",
+    "legalAgree": "By signing in you agree to the <a href=\"https://wordsthatsells.com/en/company/legal/terms-and-conditions.html\" target=\"_blank\" rel=\"noopener noreferrer\">Terms</a> and <a href=\"https://wordsthatsells.com/en/company/legal/privacy-policy.html\" target=\"_blank\" rel=\"noopener noreferrer\">Privacy Policy</a> of Laboise eworker Laos enterprise.",
     "rateLimited": "Too many sign-in attempts, please try again later.",
     "errorInvalidCreds": "Email or password incorrect — or this account has no password yet. Leave the password empty and we’ll email you a sign-in link instead.",
     "errorLinkInvalid": "That sign-in link is not valid. Request a new one below.",
@@ -480,7 +481,7 @@
     },
     "shell": {
       "brand": "Words That Sells",
-      "footer": "{brand} — wordsthatsells.website"
+      "footer": "{brand} — wordsthatsells.com"
     },
     "magicLink": {
       "subject": "Your sign-in link — {brand}",
@@ -505,7 +506,7 @@
       "subject": "A new file is ready for you — {title}",
       "title": "A new file is ready for you",
       "button": "Open your portal",
-      "footer": "{brand} · wordsthatsells.website",
+      "footer": "{brand} · wordsthatsells.com",
       "text": "A new file is ready for you: {title}. Open your portal: {portalUrl}"
     },
     "partner": {
@@ -604,8 +605,8 @@
     "item": "Item",
     "nextTitle": "What happens next",
     "nextStep1": "Your confirmation email is on its way — keep the reference handy.",
-    "nextStep2": "Each item appears in your billing, and your files will arrive under Files.",
-    "nextStep3": "Our team starts on it and sends a first update within 1 business day.",
+    "nextStep2": "Send the project brief so we know what to deliver.",
+    "nextStep3": "Each item appears in billing, and files arrive under Files. We send a first update within 1 business day.",
     "pendingNote": "Payment confirmation is still syncing — this page will show everything as confirmed within a few minutes.",
     "monthly": "Monthly",
     "yearly": "Yearly",
@@ -621,5 +622,40 @@
     "payPanelLoading": "Preparing your secure Stripe payment…",
     "payPanelError": "The payment could not start",
     "payPanelErrorHint": "Nothing was charged. Close this panel and try again — or message us and we'll sort it out."
+  },
+  "services": {
+    "title": "Services - Words That Sells",
+    "heading": "Order a service",
+    "kicker": "Catalog",
+    "intro": "Browse retainers and one-time work, add what you need to the cart, then pay or request a quote.",
+    "loadError": "We could not load the catalog. Please try again.",
+    "added": "Added to your cart.",
+    "starterNote": "New here? Start with a logo, Google Business Profile, landing page, website copy, or the Digital Footprint retainer.",
+    "filterAll": "All",
+    "filterRetainers": "Monthly retainers",
+    "filterContent": "Content",
+    "filterWeb": "Web",
+    "filterSocial": "Social",
+    "filterTools": "Business tools",
+    "starters": "Starter offers",
+    "buyNow": "Buy now",
+    "quoteFirst": "Quote first",
+    "addToCart": "Add to cart",
+    "addForQuote": "Add for quote",
+    "inCart": "In cart",
+    "priceOnRequest": "Price on request"
+  },
+  "brief": {
+    "title": "Project brief - Words That Sells",
+    "heading": "Tell us what to deliver",
+    "kicker": "After payment",
+    "intro": "Share the brief, links, and deadline so work can start. You can also send this later from Workspace.",
+    "needMessage": "Please write a short brief so we know what to deliver.",
+    "sent": "Brief received. We will start from this and update you in Workspace.",
+    "recentOrders": "Recent orders",
+    "messageLabel": "Project brief",
+    "messagePlaceholder": "Business name, goal, pages or posts needed, deadline, and any links or files we should use.",
+    "refLabel": "Order reference (optional)",
+    "submit": "Send brief"
   }
 }
