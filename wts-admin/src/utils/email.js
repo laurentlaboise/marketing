@@ -27,7 +27,7 @@ const sendPasswordResetEmail = async (email, token, firstName, baseUrl) => {
   const resetUrl = `${adminBaseUrl(baseUrl)}/auth/reset-password/${token}`;
 
   const mailOptions = {
-    from: process.env.EMAIL_FROM || 'WTS Admin <noreply@wordsthatsells.website>',
+    from: process.env.EMAIL_FROM || 'WTS Admin <noreply@wordsthatsells.com>',
     to: email,
     subject: 'Reset Your Password - Words That Sells',
     html: `
@@ -120,7 +120,7 @@ const sendWelcomeEmail = async (email, firstName) => {
   const transporter = createTransporter();
 
   const mailOptions = {
-    from: process.env.EMAIL_FROM || 'WTS Admin <noreply@wordsthatsells.website>',
+    from: process.env.EMAIL_FROM || 'WTS Admin <noreply@wordsthatsells.com>',
     to: email,
     subject: 'Welcome to Words That Sells Admin',
     html: `

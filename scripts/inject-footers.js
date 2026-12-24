@@ -426,11 +426,11 @@ function ensureLangSwitcher(html, file, base = BASE) {
 // Static brand block (logo + divider + tagline). The logo/brand are not admin-
 // managed, so they live here as the shared footer header.
 // First-party logo (same as affiliate-sales / company pages) so every footer
-// matches visually and image equity stays on wordsthatsells.website.
+// matches visually and image equity stays on wordsthatsells.com.
 var BRAND_HTML =
   '<img src="/images/SEO_AI_Digital_Marketing_Agency_Laos_Thailand_Asia_logo_with-words_white_colour_SVG.svg" ' +
-  'alt="WordsThatSells.website - AI Digital Marketing Agency in Laos" class="footer-logo" width="200" height="50" loading="lazy" decoding="async" ' +
-  "onerror=\"this.onerror=null;this.src='https://wordsthatsells.website/images/SEO_AI_Digital_Marketing_Agency_Laos_Thailand_Asia_logo_with-words_white_colour_SVG.svg'\">" +
+  'alt="WordsThatSells.com - AI Digital Marketing Agency in Laos" class="footer-logo" width="200" height="50" loading="lazy" decoding="async" ' +
+  "onerror=\"this.onerror=null;this.src='https://wordsthatsells.com/images/SEO_AI_Digital_Marketing_Agency_Laos_Thailand_Asia_logo_with-words_white_colour_SVG.svg'\">" +
   '<div class="footer-brand-divider"></div>' +
   '<p class="footer-brand-text">Laboise eworker Laos enterprise<br>Empowering businesses in Southeast Asia with AI-driven marketing.</p>';
 
@@ -591,7 +591,7 @@ function urlPathFor(file) {
 // Normalize an assignment pattern the same way urlPathFor normalizes a page
 // path: accept a full URL (strip scheme + host), drop a trailing slash and a
 // .html extension, preserving any '/*' suffix. So a pattern pasted as
-// "https://wordsthatsells.website/en/resources/guides/" matches "/en/resources/guides".
+// "https://wordsthatsells.com/en/resources/guides/" matches "/en/resources/guides".
 function normalizePattern(pat) {
   let p = String(pat || '').trim();
   p = p.replace(/^https?:\/\/[^/]+/i, '');     // full URL → path

@@ -12,7 +12,7 @@ const {
 test('article URLs always end in .html', () => {
   assert.equal(articlePublicPath('logo-design-in-laos'), '/en/articles/logo-design-in-laos.html');
   assert.equal(articlePublicPath('logo-design-in-laos.html'), '/en/articles/logo-design-in-laos.html');
-  assert.equal(articlePublicUrl('x', 'th'), 'https://wordsthatsells.website/th/articles/x.html');
+  assert.equal(articlePublicUrl('x', 'th'), 'https://wordsthatsells.com/th/articles/x.html');
 });
 
 test('indexable article filter skips shells, stubs, and folder redirects', () => {
@@ -24,7 +24,7 @@ test('indexable article filter skips shells, stubs, and folder redirects', () =>
 });
 
 test('sitemap insert is idempotent', () => {
-  const loc = 'https://wordsthatsells.website/en/articles/new-piece.html';
+  const loc = 'https://wordsthatsells.com/en/articles/new-piece.html';
   const base = '<?xml version="1.0"?>\n<urlset>\n</urlset>\n';
   const first = insertSitemapLoc(base, loc, { lastmod: '2026-09-09' });
   assert.equal(first.changed, true);
@@ -36,8 +36,8 @@ test('sitemap insert is idempotent', () => {
 test('assertArticleHead flags homepage x-default', () => {
   const html = `<html><head>
     <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://wordsthatsells.website/en/articles/demo.html">
-    <link rel="alternate" hreflang="x-default" href="https://wordsthatsells.website/en/">
+    <link rel="canonical" href="https://wordsthatsells.com/en/articles/demo.html">
+    <link rel="alternate" hreflang="x-default" href="https://wordsthatsells.com/en/">
     <script type="application/ld+json">{"@type":"Article"}</script>
   </head></html>`;
   const errors = assertArticleHead(html, { slug: 'demo' });

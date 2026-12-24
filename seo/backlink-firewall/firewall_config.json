@@ -1,7 +1,7 @@
 {
   "name": "WordsThatSells Link Quality Firewall",
   "version": "1.0",
-  "site": "wordsthatsells.website",
+  "site": "wordsthatsells.com",
 
   "thresholds": {
     "min_domain_rating": 20,

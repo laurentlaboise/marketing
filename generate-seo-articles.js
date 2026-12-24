@@ -19,8 +19,8 @@ const path = require('path');
 const striptags = require('striptags');
 const sidebarLib = require('./js/services/article-sidebar');
 const linkHygiene = require('./wts-admin/src/lib/link-hygiene');
-const API_BASE_URL = 'https://admin.wordsthatsells.website/api/public';
-const SITE_BASE_URL = 'https://wordsthatsells.website';
+const API_BASE_URL = 'https://admin.wordsthatsells.com/api/public';
+const SITE_BASE_URL = 'https://wordsthatsells.com';
 const OUTPUT_DIR = path.join(__dirname, 'en', 'articles');
 const { RULES } = require('./config/adsense.config.js');
 const ARTICLE_PUBLISH_MIN = RULES.ARTICLE_PUBLISH_MIN || 800;
@@ -217,7 +217,7 @@ function generateAudioWidgetHTML(article) {
  */
 function resolveSocialMeta(article) {
   const sm = article.social_meta || {};
-  const defaultImage = 'https://wordsthatsells.website/images/default-blog.jpg';
+  const defaultImage = 'https://wordsthatsells.com/images/default-blog.jpg';
 
   return {
     ogTitle: sm.og_title || article.title,
@@ -238,7 +238,7 @@ function resolveSocialMeta(article) {
 
 // SEO terms cache (fetched once at build time)
 let seoTermsCache = [];
-const ADMIN_API_BASE = 'https://admin.wordsthatsells.website/api/public';
+const ADMIN_API_BASE = 'https://admin.wordsthatsells.com/api/public';
 
 /**
  * Fetch SEO terms from admin backend for build-time highlighting
@@ -334,7 +334,7 @@ function generateSchemaMarkup(article) {
   const imageObjects = [];
 
   // Add primary image first (og/featured image)
-  if (primaryImage && primaryImage !== 'https://wordsthatsells.website/images/default-blog.jpg') {
+  if (primaryImage && primaryImage !== 'https://wordsthatsells.com/images/default-blog.jpg') {
     imageObjects.push({
       "@type": "ImageObject",
       "url": primaryImage,
@@ -390,7 +390,7 @@ function generateSchemaMarkup(article) {
     articleObj.author = {
       "@type": "Organization",
       "name": "Words That Sells",
-      "url": "https://wordsthatsells.website",
+      "url": "https://wordsthatsells.com",
       "sameAs": SOCIAL_LINKS
     };
   }
@@ -400,7 +400,7 @@ function generateSchemaMarkup(article) {
     "name": "Words That Sells",
     "logo": {
       "@type": "ImageObject",
-      "url": "https://wordsthatsells.website/assets/images/logo.png"
+      "url": "https://wordsthatsells.com/assets/images/logo.png"
     },
     "sameAs": SOCIAL_LINKS
   };
@@ -450,8 +450,8 @@ function generateSchemaMarkup(article) {
   const breadcrumb = {
     "@type": "BreadcrumbList",
     "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://wordsthatsells.website" },
-      { "@type": "ListItem", "position": 2, "name": "Articles", "item": "https://wordsthatsells.website/en/articles/" },
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://wordsthatsells.com" },
+      { "@type": "ListItem", "position": 2, "name": "Articles", "item": "https://wordsthatsells.com/en/articles/" },
       { "@type": "ListItem", "position": 3, "name": article.title }
     ]
   };
@@ -529,7 +529,7 @@ function generateArticleHTML(article) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>${escapeHtml(article.title)} | WordsThatSells.Website</title>
+    <title>${escapeHtml(article.title)} | WordsThatSells.com</title>
 
     <!-- SEO Meta Tags -->
     <meta name="description" content="${escapeHtml(social.ogDescription)}">
@@ -548,7 +548,7 @@ function generateArticleHTML(article) {
     </script>
 
     <!-- Open Graph / Facebook / LinkedIn / WhatsApp / Pinterest / Slack / Discord -->
-    <meta property="og:site_name" content="WordsThatSells.Website">
+    <meta property="og:site_name" content="WordsThatSells.com">
     <meta property="og:type" content="${social.ogType}">
     <meta property="og:title" content="${escapeHtml(social.ogTitle)}">
     <meta property="og:description" content="${escapeHtml(social.ogDescription)}">
@@ -558,7 +558,7 @@ function generateArticleHTML(article) {
     <meta property="og:url" content="${articleUrl}">
     <meta property="article:published_time" content="${formatSchemaDate(article.published_at || article.created_at)}">
     ${article.updated_at ? `<meta property="article:modified_time" content="${formatSchemaDate(article.updated_at)}">` : ''}
-    <meta property="article:author" content="WordsThatSells.Website">
+    <meta property="article:author" content="WordsThatSells.com">
     ${article.categories && article.categories.length > 0 ? article.categories.map(cat => `<meta property="article:tag" content="${escapeHtml(cat)}">`).join('\n    ') : ''}
     ${article.tags && article.tags.length > 0 ? article.tags.map(tag => `<meta property="article:tag" content="${escapeHtml(tag)}">`).join('\n    ') : ''}
 
@@ -1226,7 +1226,7 @@ ${JSON.stringify(faqSchema, null, 2)}
                 gtag('event', 'internal_link_click', { link_url: el.getAttribute('href') || '', link_type: el.getAttribute('data-type') || '' });
             } else if ((el = e.target.closest('a[href]'))) {
                 var href = el.getAttribute('href') || '';
-                if (/^https?:\\/\\//i.test(href) && href.indexOf('wordsthatsells.website') === -1) {
+                if (/^https?:\\/\\//i.test(href) && href.indexOf('wordsthatsells.com') === -1) {
                     gtag('event', 'outbound_click', { link_url: href });
                 }
             }

@@ -17,7 +17,7 @@
 // byte-identical (indentation, attribute order, entities are preserved).
 const crypto = require('crypto');
 
-const SITE_ORIGIN = 'https://wordsthatsells.website';
+const SITE_ORIGIN = 'https://wordsthatsells.com';
 
 // Language registry: dir = URL prefix, hreflang = ISO code (Lao: dir /la,
 // code lo), fonts = extra font families needed beyond Poppins.

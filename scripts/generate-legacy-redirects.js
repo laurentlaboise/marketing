@@ -115,7 +115,7 @@ for (const section of LO_SECTIONS) {
 }
 
 function redirectHtml(to) {
-  const abs = `https://wordsthatsells.website${to}`;
+  const abs = `https://wordsthatsells.com${to}`;
   return `<!DOCTYPE html>
 <html lang="en">
 <head>

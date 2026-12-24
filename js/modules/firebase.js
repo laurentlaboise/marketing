@@ -180,7 +180,7 @@ export async function mountAdminForms() {
       const res = await fetch(`${API_BASE}/form-template/${encodeURIComponent(formType)}`);
       if (!res.ok) {
         if (!hasStaticForm) {
-          showFormMountError(el, 'Form temporarily unavailable. Email us at info@wordsthatsells.website');
+          showFormMountError(el, 'Form temporarily unavailable. Email us at info@wordsthatsells.com');
         } else {
           // Wire static fallback form to dynamic submit handler
           const staticForm = el.querySelector('form');
@@ -198,7 +198,7 @@ export async function mountAdminForms() {
       const data = await res.json();
       if (!data || !data.fields || !data.fields.length) {
         if (!hasStaticForm) {
-          showFormMountError(el, 'Form temporarily unavailable. Email us at info@wordsthatsells.website');
+          showFormMountError(el, 'Form temporarily unavailable. Email us at info@wordsthatsells.com');
         } else {
           const staticForm = el.querySelector('form');
           if (staticForm && !staticForm.dataset.wtsBound) {
@@ -233,7 +233,7 @@ export async function mountAdminForms() {
     } catch (e) {
       console.warn('[Forms] Could not mount template', formType, e.message);
       if (!hasStaticForm) {
-        showFormMountError(el, 'Could not load the form. Please email info@wordsthatsells.website or try again.');
+        showFormMountError(el, 'Could not load the form. Please email info@wordsthatsells.com or try again.');
       } else {
         const staticForm = el.querySelector('form');
         if (staticForm && !staticForm.dataset.wtsBound) {
@@ -250,7 +250,7 @@ export async function mountAdminForms() {
 function showFormMountError(el, message) {
   if (!el) return;
   el.innerHTML = `<p class="wts-form-error" style="margin:0;color:#b91c1c;">${escapeHtml(message)}</p>
-    <p style="margin:0.75rem 0 0;"><a href="mailto:info@wordsthatsells.website">info@wordsthatsells.website</a>
+    <p style="margin:0.75rem 0 0;"><a href="mailto:info@wordsthatsells.com">info@wordsthatsells.com</a>
     · <a href="https://wa.me/8562055528034" target="_blank" rel="noopener noreferrer">WhatsApp</a></p>`;
   revealFormAncestors(el);
 }

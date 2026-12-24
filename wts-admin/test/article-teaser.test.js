@@ -22,7 +22,7 @@ test('the generated teaser has no CTA button, whatever cta_text says', () => {
     featured_image: 'https://x.test/img.webp',
     author_name: 'Words That Sells',
     time_to_read: 12,
-    published_url: 'https://wordsthatsells.website/en/articles/logo-design.html',
+    published_url: 'https://wordsthatsells.com/en/articles/logo-design.html',
     slug: 'logo-design',
     category: 'branding',
     content_labels: LABELS,
@@ -40,7 +40,7 @@ test('stripTeaserCtaButtons drops a legacy CTA button, keeps badges and links', 
     '<article class="preview-card">',
     '<p>Body copy with an <a href="https://example.org/x">inline link</a>.</p>',
     '<a href="https://example.org/s" style="display:inline-block;background:#eef2ff;color:#1e3a8a;padding:4px 10px;border-radius:999px;">Source badge</a>',
-    '<a href="https://wordsthatsells.website/en/articles/other" style="display:inline-block;background:#1f85c9;color:#fff;padding:10px 18px;border-radius:8px;font-weight:700;text-decoration:none;font-size:14px;">test →</a>',
+    '<a href="https://wordsthatsells.com/en/articles/other" style="display:inline-block;background:#1f85c9;color:#fff;padding:10px 18px;border-radius:8px;font-weight:700;text-decoration:none;font-size:14px;">test →</a>',
     '</article>',
   ].join('');
   const stripped = stripTeaserCtaButtons(legacy);

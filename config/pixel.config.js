@@ -1,5 +1,5 @@
 /**
- * Central Meta Pixel configuration for wordsthatsells.website.
+ * Central Meta Pixel configuration for wordsthatsells.com.
  *
  * Single source of truth consumed by scripts/inject-pixel.js.
  * The owner only ever edits two things here:

@@ -1,7 +1,7 @@
 # WordsThatSells Backlink Cleanup & Link Quality Firewall
 
 Toolkit for cleaning up and protecting the backlink profile of
-**wordsthatsells.website** (Ahrefs snapshot, August 2026: DR 18, 440
+**wordsthatsells.com** (Ahrefs snapshot, August 2026: DR 18, 440
 backlinks / 365 referring domains, ~97–99% nofollow, dominated by
 .shop/.store SEO-seller spam).
 
@@ -43,7 +43,7 @@ Reasons (all of them share this footprint):
 - **Keyword-stuffed domain names** (`rank`, `backlink`, `seo`, `link`,
   `high-da`, `crawl-budget`, `traffic-surge`) — a classic link-scheme footprint
   Google explicitly pattern-matches.
-- **Fake testimonials / fake case studies** mentioning wordsthatsells.website —
+- **Fake testimonials / fake case studies** mentioning wordsthatsells.com —
   fabricated content whose only purpose is selling link packages; this is
   exactly the "link schemes" behavior in Google's spam policies.
 - **No editorial value**: no real traffic, no topical relevance, near-zero DR,
@@ -93,11 +93,11 @@ then merge the generated lines into `disavow.txt` (Group 6) and re-upload the
 
 ### Upload
 
-1. Verify wordsthatsells.website in Google Search Console (GSC) if not already.
+1. Verify wordsthatsells.com in Google Search Console (GSC) if not already.
 2. Open the disavow tool directly: <https://search.google.com/search-console/disavow-links>
    (it is not in the normal GSC menu).
 3. Select the property. If your Domain property is not listed in the dropdown,
-   add a **URL-prefix property** for `https://wordsthatsells.website/` in GSC,
+   add a **URL-prefix property** for `https://wordsthatsells.com/` in GSC,
    verify it, and select that one.
 4. Click **Upload disavow list** and choose `disavow.txt`
    (UTF-8 plain text, one entry per line, `#` comments allowed,

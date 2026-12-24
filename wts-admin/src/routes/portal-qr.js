@@ -1,5 +1,5 @@
 // Public paper-QR door. Mounted at /q from server.js so the printed URL
-// is https://admin.wordsthatsells.website/q/{slug} — same host as the
+// is https://admin.wordsthatsells.com/q/{slug} — same host as the
 // portal session cookie. Does not invent a second cart.
 
 const express = require('express');

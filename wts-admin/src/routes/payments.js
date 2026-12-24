@@ -57,7 +57,7 @@ router.post('/create-checkout-session', express.json(), async (req, res) => {
     const isSubscription = product.pricing_type === 'subscription' || product.product_type === 'subscription';
     const isOptions = product.pricing_type === 'options';
     const currency = (product.currency || 'USD').toLowerCase();
-    const baseUrl = process.env.APP_URL || 'https://wordsthatsells.website';
+    const baseUrl = process.env.APP_URL || 'https://wordsthatsells.com';
 
     // Named options (e.g. Logo Design → AI vs Designer)
     let selectedOption = null;
@@ -406,7 +406,7 @@ router.post('/bcel-order/:id/email', express.json(), async (req, res) => {
     await linkOrdersByEmail(customer.id, email);
 
     const reference = (order.metadata && order.metadata.reference) || null;
-    const portalUrl = (process.env.PORTAL_URL || process.env.APP_ADMIN_URL || 'https://admin.wordsthatsells.website').replace(/\/$/, '') + '/portal';
+    const portalUrl = (process.env.PORTAL_URL || process.env.APP_ADMIN_URL || 'https://admin.wordsthatsells.com').replace(/\/$/, '') + '/portal';
     // The upserted customer row carries the language preference; fall back
     // to the visitor's session locale, then English.
     const locale = customer.preferred_language

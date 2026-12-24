@@ -1211,7 +1211,7 @@ function generateFormSpecWithAI(description, hint) {
   };
 
   const systemPrompt =
-    'You design lead-capture and contact forms for WordsThatSells.website, a digital ' +
+    'You design lead-capture and contact forms for WordsThatSells.com, a digital ' +
     'marketing agency that works on a consult-first model (clients meet a strategist ' +
     'before buying). Generate concise, conversion-focused forms. Keep them short — ask ' +
     'only for what is genuinely needed. Always use type "email" for email and "tel" for ' +

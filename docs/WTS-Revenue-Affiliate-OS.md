@@ -142,5 +142,5 @@ Do **not** re-architect the public site around directory or cards until P0 OS is
 
 - Docs A–F links above  
 - Product menu xlsx + `wts-top8-product-import.md`  
-- Live site: wordsthatsells.website  
+- Live site: wordsthatsells.com  
 - Full confidential NLHS narrative stays in Google Doc + Obsidian restricted note — not mirrored on the public site.

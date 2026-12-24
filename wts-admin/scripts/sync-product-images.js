@@ -4,7 +4,7 @@
  * deployed on the marketing CDN (GitHub Pages), via the Machine API.
  *
  * For every active product it resolves the expected asset
- *   https://wordsthatsells.website/images/products/{slug}-featured.webp
+ *   https://wordsthatsells.com/images/products/{slug}-featured.webp
  * (see SLUG_TO_FILE for slug↔filename exceptions), and only writes a URL
  * to the database after the URL has been verified to return HTTP 200.
  * Products whose current image_url already resolves are left untouched
@@ -24,8 +24,8 @@
  *   --force          also rewrite URLs that currently resolve (standardize hosts)
  *   --library        register each verified file in the Image Library (images/seo-upsert)
  *   --only=<slugs>   comma-separated product slugs to process
- *   --base=<url>     Machine API base (default https://admin.wordsthatsells.website/api/machine)
- *   --site=<url>     public site base (default https://wordsthatsells.website)
+ *   --base=<url>     Machine API base (default https://admin.wordsthatsells.com/api/machine)
+ *   --site=<url>     public site base (default https://wordsthatsells.com)
  *
  * Requires: ADMIN_API_TOKEN, Node 18+ (global fetch). No other dependencies.
  */
@@ -38,9 +38,9 @@ const ONLY = ((process.argv.find((a) => a.startsWith('--only=')) || '').split('=
   .split(',').map((s) => s.trim()).filter(Boolean);
 const BASE = (process.argv.find((a) => a.startsWith('--base=')) || '').split('=')[1]
   || process.env.ADMIN_API_BASE
-  || 'https://admin.wordsthatsells.website/api/machine';
+  || 'https://admin.wordsthatsells.com/api/machine';
 const SITE = (process.argv.find((a) => a.startsWith('--site=')) || '').split('=')[1]
-  || 'https://wordsthatsells.website';
+  || 'https://wordsthatsells.com';
 const TOKEN = process.env.ADMIN_API_TOKEN || '';
 
 // DB slug → asset basename, where they differ. Everything else uses

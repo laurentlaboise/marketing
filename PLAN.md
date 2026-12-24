@@ -422,13 +422,13 @@ Dashboard shows remaining quotas:
 ```
 ┌─ Link & Tracking ─────────────────────────────────────────────┐
 │                                                                │
-│  Link URL: [https://wordsthatsells.website/en/articles/...  ] │
+│  Link URL: [https://wordsthatsells.com/en/articles/...  ] │
 │                                                                │
 │  ☑ Shorten with Bitly    ☑ Add UTM parameters                │
 │                                                                │
 │  Preview:                                                      │
 │  Short URL: bit.ly/3xK9abc                                    │
-│  Full URL:  https://wordsthatsells.website/en/articles/       │
+│  Full URL:  https://wordsthatsells.com/en/articles/       │
 │             seo-audit?utm_source=twitter&utm_medium=social     │
 │             &utm_campaign=q1-awareness                         │
 │                                                                │

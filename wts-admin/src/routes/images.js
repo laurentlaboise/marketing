@@ -1740,7 +1740,7 @@ async function analyzeImageWithAI(imageBuffer, mimeType, filename) {
           },
           {
             type: 'text',
-            text: `Analyze this image for SEO on a digital marketing agency website (WordsThatSells.website). The filename is: "${filename}"
+            text: `Analyze this image for SEO on a digital marketing agency website (WordsThatSells.com). The filename is: "${filename}"
 
 Focus on: what the image depicts, its purpose on a marketing website, and relevant SEO keywords. Record the metadata with the ${SEO_TOOL.name} tool.`
           }
@@ -1963,7 +1963,7 @@ router.get('/:id', async (req, res) => {
 
     const image = result.rows[0];
     image.file_size_formatted = formatFileSize(image.file_size || 0);
-    image.web_url = `https://wordsthatsells.website/${image.file_path}`;
+    image.web_url = `https://wordsthatsells.com/${image.file_path}`;
 
     const folders = await getFolderTree();
 
@@ -1999,7 +1999,7 @@ router.post('/:id', async (req, res) => {
     const tagsArray = tags ? tags.split(',').map(t => t.trim()).filter(Boolean) : [];
 
     // Optional: promote primary CDN URL to first-party site host so image-search
-    // equity accrues to wordsthatsells.website (jsDelivr remains available via GH).
+    // equity accrues to wordsthatsells.com (jsDelivr remains available via GH).
     let firstPartyCdn = null;
     if (prefer_first_party === '1' || prefer_first_party === 'on' || prefer_first_party === true) {
       const row = await db.query('SELECT file_path, filename FROM images WHERE id = $1', [req.params.id]);
@@ -2007,7 +2007,7 @@ router.post('/:id', async (req, res) => {
         const rel = (row.rows[0].file_path || ('images/' + row.rows[0].filename) || '')
           .replace(/^\/+/, '');
         const pathPart = rel.startsWith('images/') ? rel : `images/${rel}`;
-        firstPartyCdn = `https://wordsthatsells.website/${pathPart}`;
+        firstPartyCdn = `https://wordsthatsells.com/${pathPart}`;
       }
     } else if (typeof cdn_url === 'string' && /^https:\/\/wordsthatsells\.website\/images\//i.test(cdn_url.trim())) {
       firstPartyCdn = cdn_url.trim();
@@ -2374,7 +2374,7 @@ router.get('/:id/json', async (req, res) => {
       id: img.id,
       filename: img.filename,
       cdn_url: img.cdn_url,
-      web_url: `https://wordsthatsells.website/${img.file_path}`,
+      web_url: `https://wordsthatsells.com/${img.file_path}`,
       alt_text: img.alt_text,
       title: img.title,
       width: img.width,

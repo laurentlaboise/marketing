@@ -1580,7 +1580,7 @@ router.get('/v1/whatsapp/status', async (req, res) => {
     verifyTokenPresent: verify,
     tableOk,
     inboxCount,
-    webhookUrl: 'https://admin.wordsthatsells.website/api/webhooks/whatsapp',
+    webhookUrl: 'https://admin.wordsthatsells.com/api/webhooks/whatsapp',
   });
 });
 
@@ -1905,7 +1905,7 @@ router.put('/v1/articles/:idOrSlug', async (req, res) => {
       add('twitter_creator', s || null);
     }
     if (body.canonical_url != null) {
-      add('canonical_url', str(body.canonical_url, 2000) || `https://wordsthatsells.website/en/articles/${slug}.html`);
+      add('canonical_url', str(body.canonical_url, 2000) || `https://wordsthatsells.com/en/articles/${slug}.html`);
     }
     if (body.robots_meta != null) add('robots_meta', str(body.robots_meta, 100) || 'index, follow');
 

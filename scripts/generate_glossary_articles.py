@@ -185,7 +185,7 @@ def build_article(t: dict, filename: str) -> str:
     meta_desc = (definition[:155] + "…") if len(definition) > 155 else definition
     if not meta_desc:
         meta_desc = f"Learn what {term} means for SEO, crawling, and rankings — with SEA examples and practical steps."
-    canonical = f"https://wordsthatsells.website/en/resources/glossary/{filename}"
+    canonical = f"https://wordsthatsells.com/en/resources/glossary/{filename}"
     related_inline = ", ".join(related_link(r) for r in related[:4]) if related else "related SEO terms"
 
     share_text = f"{term} — SEO guide on WordsThatSells"
@@ -293,7 +293,7 @@ def build_article(t: dict, filename: str) -> str:
         "publisher": {
             "@type": "Organization",
             "name": "WordsThatSells",
-            "url": "https://wordsthatsells.website",
+            "url": "https://wordsthatsells.com",
         },
         "mainEntityOfPage": canonical,
         "dateModified": date.today().isoformat(),
@@ -391,14 +391,14 @@ def build_article(t: dict, filename: str) -> str:
     <meta property="og:title" content="{esc(term)}: SEO Guide 2026">
     <meta property="og:description" content="{esc(meta_desc)}">
     <meta property="og:url" content="{esc(canonical)}">
-    <meta property="og:site_name" content="WordsThatSells.Website">
+    <meta property="og:site_name" content="WordsThatSells.com">
     {og_image_tag}
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{esc(term)}: SEO Guide 2026">
     <meta name="twitter:description" content="{esc(meta_desc)}">
     <link rel="canonical" href="{esc(canonical)}">
     <link rel="alternate" hreflang="en" href="{esc(canonical)}">
-    <link rel="alternate" hreflang="x-default" href="https://wordsthatsells.website/en/resources/glossary/">
+    <link rel="alternate" hreflang="x-default" href="https://wordsthatsells.com/en/resources/glossary/">
     <style>{CSS}</style>
     <script type="application/ld+json">
     {schema_json}
@@ -456,7 +456,7 @@ def build_article(t: dict, filename: str) -> str:
     <div class="cta">
       <p style="margin:0 0 12px;font-size:1.15rem;font-weight:600">Need this implemented for your site in Laos or Southeast Asia?</p>
       <p style="margin:0">WordsThatSells builds crawlable sites, content systems, and SEO that ranks.
-      <a href="https://wordsthatsells.website/en/contact/">Talk to our team</a> ·
+      <a href="https://wordsthatsells.com/en/contact/">Talk to our team</a> ·
       <a href="/en/resources/glossary/">Browse the full glossary</a></p>
     </div>
     </article>

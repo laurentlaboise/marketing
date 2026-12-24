@@ -1,6 +1,6 @@
 # WTS Admin — orientation (help reference)
 
-The admin back-office at admin.wordsthatsells.website manages the WordsThatSells marketing site, customer portal, localization platform, and workforce.
+The admin back-office at admin.wordsthatsells.com manages the WordsThatSells marketing site, customer portal, localization platform, and workforce.
 
 ## Main areas (sidebar)
 - /dashboard — overview, profile, settings. Reachable by any signed-in staff account.
@@ -18,4 +18,4 @@ The admin back-office at admin.wordsthatsells.website manages the WordsThatSells
 - user — signed-in account with no admin surfaces (restricted dashboard only).
 
 ## Customer portal (what customers see)
-Customers use a separate portal (my.wordsthatsells.website or /portal): passwordless login, orders/billing history, shared files, partner-program applications, profile, and an AI assistant chat. Customer requests submitted there land in the admin form-submissions inbox tagged portal_request.
+Customers use a separate portal (my.wordsthatsells.com or /portal): passwordless login, orders/billing history, shared files, partner-program applications, profile, and an AI assistant chat. Customer requests submitted there land in the admin form-submissions inbox tagged portal_request.

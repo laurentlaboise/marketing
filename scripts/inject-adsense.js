@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * AdSense injection for wordsthatsells.website content pages.
+ * AdSense injection for wordsthatsells.com content pages.
  *
  * Idempotent, marker-based, string-anchored — never re-serializes the DOM, so
  * diffs are limited to exactly the injected blocks. Safe to re-run after every

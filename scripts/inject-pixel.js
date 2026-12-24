@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Meta Pixel injection for wordsthatsells.website public pages.
+ * Meta Pixel injection for wordsthatsells.com public pages.
  *
  * Idempotent, marker-based, string-anchored — never re-serializes the DOM, so
  * diffs are limited to the injected head block. Safe to re-run after every

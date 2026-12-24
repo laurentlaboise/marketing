@@ -856,7 +856,7 @@
   // still helps in-app browsers, deep-link landings, and analytics. Share
   // buttons always append platform UTMs so GA4 can attribute referral traffic.
 
-  var DEFAULT_OG_IMAGE = 'https://wordsthatsells.website/images/AIDigitalMarketingthailandlaossoutheastasia.webp';
+  var DEFAULT_OG_IMAGE = 'https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia.webp';
   var X_ICON_SVG =
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true" focusable="false">' +
       '<path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z"/>' +
@@ -868,7 +868,7 @@
   function canonicalPageUrl() {
     var origin = (typeof window !== 'undefined' && window.location && window.location.origin)
       ? window.location.origin
-      : 'https://wordsthatsells.website';
+      : 'https://wordsthatsells.com';
     var path = (typeof window !== 'undefined' && window.location && window.location.pathname)
       ? window.location.pathname
       : '/en/digital-marketing-services/content-creation/';
@@ -884,7 +884,7 @@
     if (s.indexOf('//') === 0) return 'https:' + s;
     var origin = (typeof window !== 'undefined' && window.location && window.location.origin)
       ? window.location.origin
-      : 'https://wordsthatsells.website';
+      : 'https://wordsthatsells.com';
     if (s.charAt(0) === '/') return origin + s;
     return origin + '/' + s;
   }

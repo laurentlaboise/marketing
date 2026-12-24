@@ -1,7 +1,7 @@
 # Article Images Feature - UI Guide
 
 ## Feature Location
-**URL:** `https://admin.wordsthatsells.website/content/articles/[article-id]/edit`
+**URL:** `https://admin.wordsthatsells.com/content/articles/[article-id]/edit`
 **Section:** Below "Article Code" field in the article edit form
 
 ## UI Components

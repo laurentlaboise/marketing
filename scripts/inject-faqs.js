@@ -171,7 +171,7 @@ function localizeLinks(html, langDir) {
   if (langDir === 'en') return html;
   return String(html)
     .replace(/href="\/en\//g, `href="/${langDir}/`)
-    .replace(/href="https:\/\/wordsthatsells\.website\/en\//g, `href="https://wordsthatsells.website/${langDir}/`);
+    .replace(/href="https:\/\/wordsthatsells\.website\/en\//g, `href="https://wordsthatsells.com/${langDir}/`);
 }
 
 // Strip tags for JSON-LD Answer.text? No — Google accepts limited HTML

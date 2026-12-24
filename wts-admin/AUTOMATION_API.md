@@ -64,7 +64,7 @@ Railway env vars (service → Variables):
 ```
 AUTOMATION_API_KEY=<run: openssl rand -hex 32>
 UPLOAD_DIR=/data/uploads          # Railway Volume mount path
-PUBLIC_BASE_URL=https://wordsthatsells.website
+PUBLIC_BASE_URL=https://wordsthatsells.com
 ```
 
 A Railway Volume mounted at `/data` is required for image uploads to survive

@@ -507,7 +507,7 @@ document.addEventListener('DOMContentLoaded', () => {
       url: image.web_url,
       name: document.getElementById('title').value || '<%= image.filename %>',
       description: document.getElementById('description').value || '',
-      creator: { '@type': 'Organization', name: 'WordsThatSells.website', url: 'https://wordsthatsells.website' },
+      creator: { '@type': 'Organization', name: 'WordsThatSells.com', url: 'https://wordsthatsells.com' },
     };
     if (image.width) schema.width = image.width;
     if (image.height) schema.height = image.height;

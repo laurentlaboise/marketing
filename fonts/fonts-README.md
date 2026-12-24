@@ -1,7 +1,7 @@
 fonts/README.md - Typography Asset Management and Optimization Guidelines
-This document provides comprehensive guidelines for implementing, optimizing, and managing the typography assets used on the WordsThatSells.Website website. Adhering to these standards ensures consistent branding, optimal performance, and enhanced accessibility across all language versions.
+This document provides comprehensive guidelines for implementing, optimizing, and managing the typography assets used on the WordsThatSells.com website. Adhering to these standards ensures consistent branding, optimal performance, and enhanced accessibility across all language versions.
 
-Fonts for WordsThatSells.website
+Fonts for WordsThatSells.com
 Code File in Docs: fonts/README.md
 
 Code File in GitHub: [https://github.com/WordsThatSells/website/tree/main/fonts/README.md](http://github.com/laurentlaboise/marketing/edit/main/fonts/fonts-README.md)
@@ -11,7 +11,7 @@ Purpose: Typography asset management and optimization guidelines.
 Description: Comprehensive documentation for custom font implementation, loading optimization strategies, fallback font definitions, licensing compliance, and performance best practices for web font loading and rendering.
 
 1. FONT SYSTEM OVERVIEW
-The typography system for WordsThatSells.website ensures consistent, accessible, and performant text rendering across multilingual pages (en, lo, th, fr) while aligning with the brand’s modern aesthetic.
+The typography system for WordsThatSells.com ensures consistent, accessible, and performant text rendering across multilingual pages (en, lo, th, fr) while aligning with the brand’s modern aesthetic.
 
 1.1. Typography Hierarchy and Usage Guidelines
 We use a clear typographic hierarchy to guide users through content and emphasize key information.
@@ -205,7 +205,7 @@ Example in .htaccess:
 
 CDN Usage: Serve fonts via a CDN (configurable in webpack.config.js’s publicPath):
 
-publicPath: 'https://cdn.wordsthatsells.website/'
+publicPath: 'https://cdn.wordsthatsells.com/'
 
 3.5. Core Web Vitals Impact Considerations
 LCP (Largest Contentful Paint): Font loading can block rendering. font-display: swap and preload help mitigate this.
@@ -286,7 +286,7 @@ cp Inter-OFL.txt fonts/
 cp Poppins-OFL.txt fonts/
 
 5.2. Commercial Usage Permissions
-Confirm that all fonts used are licensed for commercial use, which is essential for WordsThatSells.Website as a business.
+Confirm that all fonts used are licensed for commercial use, which is essential for WordsThatSells.com as a business.
 
 5.3. Distribution and Modification Rights
 Understand the rights to distribute font files (e.g., self-hosting) and modify them (e.g., subsetting). OFL generally permits these actions.

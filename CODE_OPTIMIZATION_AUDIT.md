@@ -393,11 +393,11 @@ async function githubRequest(path, init, attempts = 3) {
 
 ### Payload & Caching Surface [List payloads: full-content | Glossary: unbounded]
 
-Covered as Backend Bottleneck #3 (additive `fields=summary` param, glossary `limit`). Complementary integration-side wins, all additive: `Cache-Control`/ETag headers on the public GET endpoints (the data changes on admin edits, not per-request), and a `<link rel="preconnect" href="https://admin.wordsthatsells.website">` hint on pages that call the API at load.
+Covered as Backend Bottleneck #3 (additive `fields=summary` param, glossary `limit`). Complementary integration-side wins, all additive: `Cache-Control`/ETag headers on the public GET endpoints (the data changes on admin edits, not per-request), and a `<link rel="preconnect" href="https://admin.wordsthatsells.com">` hint on pages that call the API at load.
 
 ### Hardcoded Endpoint Configuration [Files: 4]
 
-`API_BASE = 'https://admin.wordsthatsells.website/api/public'` is independently declared in `js/modules/firebase.js:4`, `js/services/product-loader.js` (line 16), `js/services/page-sidebar.js` (line 14), and — as a hardcoded `https://admin.wordsthatsells.website/api/payments/order-status/...` fetch — inline in `en/checkout/success.html:47`. Staging or API migration requires editing four files. Proposed: one `window.WTS_CONFIG = { apiBase: ... }` injected in HTML `<head>` (or a single shared `config.js`), with each module falling back to the current literal — `const API_BASE = window.WTS_CONFIG?.apiBase ?? 'https://admin.wordsthatsells.website/api/public';` — making the change risk-free for existing pages. ✅ Backward compatible via the fallback.
+`API_BASE = 'https://admin.wordsthatsells.com/api/public'` is independently declared in `js/modules/firebase.js:4`, `js/services/product-loader.js` (line 16), `js/services/page-sidebar.js` (line 14), and — as a hardcoded `https://admin.wordsthatsells.com/api/payments/order-status/...` fetch — inline in `en/checkout/success.html:47`. Staging or API migration requires editing four files. Proposed: one `window.WTS_CONFIG = { apiBase: ... }` injected in HTML `<head>` (or a single shared `config.js`), with each module falling back to the current literal — `const API_BASE = window.WTS_CONFIG?.apiBase ?? 'https://admin.wordsthatsells.com/api/public';` — making the change risk-free for existing pages. ✅ Backward compatible via the fallback.
 
 ### Deployment Configuration Redundancy [Configs: 5 + CNAME]
 

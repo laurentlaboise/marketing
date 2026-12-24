@@ -1,4 +1,4 @@
-# Blog CMS Setup Guide - WordsThatSells.Website
+# Blog CMS Setup Guide - WordsThatSells.com
 
 Complete step-by-step guide to set up and run your blog content management system.
 
@@ -311,7 +311,7 @@ const API_URL = 'http://localhost:5000/api';
 **For Production:**
 Replace with your production API URL:
 ```javascript
-const API_URL = 'https://api.wordsthatsells.website/api';
+const API_URL = 'https://api.wordsthatsells.com/api';
 ```
 
 ### 5. Create Your First Article
@@ -533,7 +533,7 @@ PORT=5001
 5. **Set Environment Variables:**
    ```
    NODE_ENV=production
-   CORS_ORIGIN=https://wordsthatsells.website
+   CORS_ORIGIN=https://wordsthatsells.com
    ```
    (DATABASE_URL auto-set by PostgreSQL addon)
 

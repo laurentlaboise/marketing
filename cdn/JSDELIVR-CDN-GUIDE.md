@@ -1,4 +1,4 @@
-# jsDelivr CDN Setup Guide for wordsthatsells.website
+# jsDelivr CDN Setup Guide for wordsthatsells.com
 
 ## Overview
 
@@ -68,7 +68,7 @@ Use lowercase, hyphen-separated, descriptive filenames:
 https://cdn.jsdelivr.net/gh/{user}/{repo}@{version}/{file}
 ```
 
-### URL Examples for wordsthatsells.website
+### URL Examples for wordsthatsells.com
 
 **Pinned to `main` branch (recommended for production):**
 ```
@@ -147,8 +147,8 @@ https://cdn.jsdelivr.net/gh/laurentlaboise/marketing/images/hero/ai-digital-mark
 ```html
 <img
     src="https://cdn.jsdelivr.net/gh/laurentlaboise/marketing@main/images/logos/wts-logo-with-words-white-colour.svg"
-    alt="WordsThatSells.website - AI Digital Marketing Agency in Laos"
-    title="WordsThatSells.website Logo"
+    alt="WordsThatSells.com - AI Digital Marketing Agency in Laos"
+    title="WordsThatSells.com Logo"
     class="footer-logo"
     width="200"
     height="50"
@@ -168,7 +168,7 @@ Add this to each page's `<script type="application/ld+json">` block within the `
 {
   "@type": "ImageObject",
   "contentUrl": "https://cdn.jsdelivr.net/gh/laurentlaboise/marketing@main/images/hero/ai-digital-marketing-thailand-laos-southeast-asia.webp",
-  "url": "https://wordsthatsells.website/en",
+  "url": "https://wordsthatsells.com/en",
   "name": "AI Digital Marketing Services in Southeast Asia",
   "description": "Professional AI-powered digital marketing team providing SEO, content creation, and business automation services for SMEs in Laos, Thailand, and Southeast Asia",
   "width": 2070,
@@ -176,14 +176,14 @@ Add this to each page's `<script type="application/ld+json">` block within the `
   "encodingFormat": "image/webp",
   "creator": {
     "@type": "Organization",
-    "name": "WordsThatSells.website",
-    "url": "https://wordsthatsells.website"
+    "name": "WordsThatSells.com",
+    "url": "https://wordsthatsells.com"
   },
   "copyrightHolder": {
     "@type": "Organization",
-    "name": "WordsThatSells.website"
+    "name": "WordsThatSells.com"
   },
-  "license": "https://wordsthatsells.website/en/company/legal/"
+  "license": "https://wordsthatsells.com/en/company/legal/"
 }
 ```
 
@@ -304,8 +304,8 @@ Look for:
 
 ### Step 4: Validate AI discoverability
 
-- Test with ChatGPT: Ask "What services does wordsthatsells.website offer?"
-- Test with Perplexity: Search "wordsthatsells.website digital marketing Laos"
+- Test with ChatGPT: Ask "What services does wordsthatsells.com offer?"
+- Test with Perplexity: Search "wordsthatsells.com digital marketing Laos"
 - Check that structured data is parseable by feeding the page URL to AI tools
 
 ### Step 5: Performance comparison

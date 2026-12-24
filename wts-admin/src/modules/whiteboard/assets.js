@@ -44,7 +44,7 @@ const assetUpload = multer({
 });
 
 function portalBaseUrl() {
-  return (process.env.PORTAL_URL || process.env.APP_ADMIN_URL || 'https://admin.wordsthatsells.website').replace(/\/$/, '');
+  return (process.env.PORTAL_URL || process.env.APP_ADMIN_URL || 'https://admin.wordsthatsells.com').replace(/\/$/, '');
 }
 
 // Fetch one asset row (metadata only) scoped to the actor's board.
@@ -440,7 +440,7 @@ function addAssetRoutes(router, side) {
           `INSERT INTO orders (customer_email, customer_name, amount, currency, stripe_session_id, status, payment_method, metadata)
            VALUES ($1, $2, $3, 'USD', $4, 'pending', 'stripe', $5)`,
           [
-            actor.email || 'unknown@wordsthatsells.website',
+            actor.email || 'unknown@wordsthatsells.com',
             actor.name || null,
             Number(asset.price),
             sessionId,
@@ -484,7 +484,7 @@ function addAssetRoutes(router, side) {
            AND metadata->>'kind' = 'board_asset' AND metadata->>'board_asset_id' = $1
            AND customer_email = $2
          ORDER BY created_at DESC LIMIT 1`,
-        [asset.id, actor.email || 'unknown@wordsthatsells.website']
+        [asset.id, actor.email || 'unknown@wordsthatsells.com']
       )).rows[0];
 
       let orderId, reference;
@@ -497,7 +497,7 @@ function addAssetRoutes(router, side) {
            VALUES ($1, $2, $3, 'USD', 'awaiting_payment', 'bcel_qr', $4)
            RETURNING id`,
           [
-            actor.email || 'unknown@wordsthatsells.website',
+            actor.email || 'unknown@wordsthatsells.com',
             actor.name || null,
             Number(asset.price),
             JSON.stringify({ kind: 'board_asset', board_asset_id: asset.id, board_id: actor.boardId, title: asset.title || null })

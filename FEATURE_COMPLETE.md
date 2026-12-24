@@ -18,7 +18,7 @@ Your request to add an "Article Images" feature has been fully implemented and i
 8. ✅ **Section Name**: Labeled as "Article Images"
 
 ### 📍 Feature Location
-**URL**: `https://admin.wordsthatsells.website/content/articles/[article-id]/edit`
+**URL**: `https://admin.wordsthatsells.com/content/articles/[article-id]/edit`
 **Position**: Immediately below the "Article Code" textarea field
 
 ## Visual Preview

@@ -19,19 +19,19 @@ const FIXTURE_PAGE = `<!DOCTYPE html>
     <meta charset="UTF-8">
     <title>Fixture Page | WordsThatSells</title>
     <meta name="description" content="A fixture page for the localization generator.">
-    <link rel="canonical" href="https://wordsthatsells.website/en/">
-    <link rel="alternate" hreflang="en" href="https://wordsthatsells.website/en/">
-    <link rel="alternate" hreflang="x-default" href="https://wordsthatsells.website/en/">
-    <meta property="og:url" content="https://wordsthatsells.website/en/">
+    <link rel="canonical" href="https://wordsthatsells.com/en/">
+    <link rel="alternate" hreflang="en" href="https://wordsthatsells.com/en/">
+    <link rel="alternate" hreflang="x-default" href="https://wordsthatsells.com/en/">
+    <meta property="og:url" content="https://wordsthatsells.com/en/">
     <script type="application/ld+json">
-    {"@type":"WebPage","@id":"https://wordsthatsells.website/en/","inLanguage":"en"}
+    {"@type":"WebPage","@id":"https://wordsthatsells.com/en/","inLanguage":"en"}
     </script>
 </head>
 <body>
     <h1>Grow your business with AI marketing</h1>
     <p>We build websites that convert visitors into customers.</p>
     <a href="/en/company/about-us/" class="btn">Read More</a>
-    <a href="https://wordsthatsells.website/en/digital-marketing-services/">Digital Marketing</a>
+    <a href="https://wordsthatsells.com/en/digital-marketing-services/">Digital Marketing</a>
     <footer class="footer">
         <div class="footer-grid"><div class="footer-column"><h3 class="footer-heading">Solutions</h3></div></div>
         <div class="footer-bottom"><p>© WordsThatSells</p></div>
@@ -90,18 +90,18 @@ test('generator writes a fully localized mirror from a payloads file', () => {
   // with strict equality — CodeQL's url-substring-sanitization heuristic
   // flags any includes()/indexOf() carrying a URL literal, equality never.
   const hrefs = [...generated.matchAll(/href="([^"]*)"/g)].map((m) => m[1]);
-  assert.ok(hrefs.some((h) => h === 'https://wordsthatsells.website/th/digital-marketing-services/'), 'absolute link rewritten to the th URL');
-  assert.ok(hrefs.every((h) => h !== 'https://wordsthatsells.website/en/digital-marketing-services/'), 'English absolute link no longer present');
-  assert.ok(generated.includes('<link rel="canonical" href="https://wordsthatsells.website/th/">'), 'self-canonical');
-  assert.ok(generated.includes('hreflang="th" href="https://wordsthatsells.website/th/"'), 'th alternate present');
-  assert.ok(generated.includes('hreflang="x-default" href="https://wordsthatsells.website/en/"'), 'x-default alternate');
+  assert.ok(hrefs.some((h) => h === 'https://wordsthatsells.com/th/digital-marketing-services/'), 'absolute link rewritten to the th URL');
+  assert.ok(hrefs.every((h) => h !== 'https://wordsthatsells.com/en/digital-marketing-services/'), 'English absolute link no longer present');
+  assert.ok(generated.includes('<link rel="canonical" href="https://wordsthatsells.com/th/">'), 'self-canonical');
+  assert.ok(generated.includes('hreflang="th" href="https://wordsthatsells.com/th/"'), 'th alternate present');
+  assert.ok(generated.includes('hreflang="x-default" href="https://wordsthatsells.com/en/"'), 'x-default alternate');
   assert.ok(!generated.includes('hreflang="lo"'), 'unwritten languages are not listed as alternates');
   assert.ok(generated.includes('"inLanguage":"th"'), 'JSON-LD inLanguage updated');
   assert.ok(generated.includes('Noto+Sans+Thai'), 'Thai font injected');
   assert.ok(generated.includes('/css/i18n.css'), 'i18n stylesheet injected');
   assert.ok(generated.includes('อ่านเพิ่มเติม'), 'chrome string (Read More) localized');
   assert.ok(generated.includes('โซลูชัน'), 'footer chrome heading localized');
-  assert.ok(generated.includes('content="https://wordsthatsells.website/th/"'), 'og:url localized');
+  assert.ok(generated.includes('content="https://wordsthatsells.com/th/"'), 'og:url localized');
 
   // No payload and no --include-untranslated → the page must not exist.
   assert.ok(!fs.existsSync(path.join(dir, 'th', 'company', 'about-us', 'index.html')),

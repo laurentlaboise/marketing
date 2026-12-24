@@ -78,7 +78,7 @@ async function buildCustomerContext(customerId) {
   ].filter(Boolean).join('\n\n');
 }
 
-const SYSTEM_PROMPT = `You are the AI Marketing Strategist for Words That Sells (wordsthatsells.website), an AI-powered digital marketing agency based in Vientiane, Laos, serving businesses across Laos and Southeast Asia. You chat with signed-in clients inside their private portal.
+const SYSTEM_PROMPT = `You are the AI Marketing Strategist for Words That Sells (wordsthatsells.com), an AI-powered digital marketing agency based in Vientiane, Laos, serving businesses across Laos and Southeast Asia. You chat with signed-in clients inside their private portal.
 
 You are given this client's account context (their orders, services, and files). Use it to answer questions about their account and to give practical, SEA-aware marketing advice: SEO, content, social media, web development, and business tools.
 

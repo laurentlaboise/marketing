@@ -106,7 +106,7 @@ router.post('/telemetry', express.raw({ type: '*/*', limit: '1mb' }), verifyTele
 // ==================== WhatsApp Business Cloud API ====================
 // Meta webhook: GET verify + POST messages
 // https://developers.facebook.com/docs/whatsapp/cloud-api/guides/set-up-webhooks
-// Endpoint (public): https://admin.wordsthatsells.website/api/webhooks/whatsapp
+// Endpoint (public): https://admin.wordsthatsells.com/api/webhooks/whatsapp
 
 router.get('/whatsapp', (req, res) => {
   const mode = req.query['hub.mode'];

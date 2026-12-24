@@ -774,7 +774,7 @@ const qrUpload = multer({
 });
 const QR_MIMES = new Set(['image/png', 'image/jpeg', 'image/webp']);
 const publicApiBase = () =>
-  (process.env.APP_ADMIN_URL || process.env.PORTAL_URL || 'https://admin.wordsthatsells.website').replace(/\/$/, '');
+  (process.env.APP_ADMIN_URL || process.env.PORTAL_URL || 'https://admin.wordsthatsells.com').replace(/\/$/, '');
 
 router.post('/products/:id/bcel-qr', qrUpload.single('qr_image'), async (req, res) => {
   const backTo = `/business/products/${req.params.id}/edit`;
@@ -1346,7 +1346,7 @@ router.post('/customers/:id/deliverables', (req, res) => {
 
       // Best-effort notification — the share succeeds even if email doesn't.
       try {
-        const portalUrl = `${(process.env.PORTAL_URL || process.env.APP_ADMIN_URL || 'https://admin.wordsthatsells.website').replace(/\/$/, '')}/portal/files`;
+        const portalUrl = `${(process.env.PORTAL_URL || process.env.APP_ADMIN_URL || 'https://admin.wordsthatsells.com').replace(/\/$/, '')}/portal/files`;
         const locale = customer.rows[0].preferred_language || 'en';
         await sendEmail({
           to: customer.rows[0].email,

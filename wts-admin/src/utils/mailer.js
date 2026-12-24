@@ -3,9 +3,9 @@
 // Configuration (Railway → Variables):
 //   BREVO_API_KEY     required — sending is disabled without it
 //   BREVO_FROM_EMAIL  the verified sender address in Brevo. Until the
-//                     wordsthatsells.website domain is DNS-verified this
+//                     wordsthatsells.com domain is DNS-verified this
 //                     must be the address the Brevo account was created
-//                     with; afterwards switch to no-reply@wordsthatsells.website
+//                     with; afterwards switch to no-reply@wordsthatsells.com
 //   BREVO_FROM_NAME   display name (default: Words That Sells)
 
 const { translate } = require('../lib/i18n');
@@ -52,7 +52,7 @@ async function sendEmail({ to, subject, html, text }) {
 // and mostly block SVG) can load the logo; white PNG reads on the dark
 // header band. Overridable per deployment.
 const LOGO_URL = () => process.env.EMAIL_LOGO_URL ||
-  'https://wordsthatsells.website/images/SEO_AI_Digital_Marketing_Agency_Laos_Thailand_Asia_logo_with_words_white_colour_PNG_900x900.png';
+  'https://wordsthatsells.com/images/SEO_AI_Digital_Marketing_Agency_Laos_Thailand_Asia_logo_with_words_white_colour_PNG_900x900.png';
 
 // Branded shell so every portal email reads as one system.
 function emailShell(title, bodyHtml, locale = 'en') {

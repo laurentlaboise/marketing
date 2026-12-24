@@ -52,7 +52,7 @@ the brief asked for. Running it is reversible and publishes nothing.
 
 ## 2. Steps to publish the first Thai pages
 
-All in the admin UI at <https://admin.wordsthatsells.website/translations>, as SuperAdmin.
+All in the admin UI at <https://admin.wordsthatsells.com/translations>, as SuperAdmin.
 
 1. **Import the English pages.** *Sync pages* → `POST /translations/sync-pages`
    (`translations.js:205`). Reads the `en/` tree (or the live sitemap) into

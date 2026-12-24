@@ -2,7 +2,7 @@
  * Article SEO helpers shared by the sitemap gate, GitHub publish, and tests.
  * Public article URLs are always `/{lang}/articles/{slug}.html`.
  */
-const SITE_ORIGIN = 'https://wordsthatsells.website';
+const SITE_ORIGIN = 'https://wordsthatsells.com';
 
 function articlePublicPath(slug, lang = 'en') {
   const clean = String(slug || '')

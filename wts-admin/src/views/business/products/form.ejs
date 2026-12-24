@@ -411,7 +411,7 @@
           <div class="form-group">
             <label class="form-label" for="image_url">Card Image URL</label>
             <div style="display:flex;gap:0.75rem;align-items:flex-start;flex-wrap:wrap;">
-              <input type="url" id="image_url" name="image_url" class="form-input" style="flex:1;min-width:220px;" value="<%= product ? (product.image_url || '') : '' %>" placeholder="https://wordsthatsells.website/images/products/…">
+              <input type="url" id="image_url" name="image_url" class="form-input" style="flex:1;min-width:220px;" value="<%= product ? (product.image_url || '') : '' %>" placeholder="https://wordsthatsells.com/images/products/…">
               <div id="image_url_preview_wrap" style="flex:none;width:96px;height:96px;border:1px solid #e2e8f0;border-radius:12px;background:#f8fafc;overflow:hidden;display:flex;align-items:center;justify-content:center;">
                 <% if (product && product.image_url) { %>
                 <img id="image_url_preview" src="<%= product.image_url %>" alt="Card image preview" style="width:100%;height:100%;object-fit:cover;">
@@ -421,7 +421,7 @@
                 <% } %>
               </div>
             </div>
-            <small style="color:#666;display:block;margin-top:0.35rem;">From <a href="/images" target="_blank" rel="noopener">Image Library</a> — use first-party <code>wordsthatsells.website/images/…</code> URLs.</small>
+            <small style="color:#666;display:block;margin-top:0.35rem;">From <a href="/images" target="_blank" rel="noopener">Image Library</a> — use first-party <code>wordsthatsells.com/images/…</code> URLs.</small>
           </div>
 
           <div class="form-group">
@@ -463,7 +463,7 @@
             <div class="form-group">
               <label class="form-label" for="slide_in_image">Detail Image URL</label>
               <div style="display:flex;gap:0.75rem;align-items:flex-start;flex-wrap:wrap;">
-                <input type="url" id="slide_in_image" name="slide_in_image" class="form-input" style="flex:1;min-width:220px;" value="<%= product ? (product.slide_in_image || '') : '' %>" placeholder="https://wordsthatsells.website/images/products/…">
+                <input type="url" id="slide_in_image" name="slide_in_image" class="form-input" style="flex:1;min-width:220px;" value="<%= product ? (product.slide_in_image || '') : '' %>" placeholder="https://wordsthatsells.com/images/products/…">
                 <div id="slide_in_image_preview_wrap" style="flex:none;width:96px;height:96px;border:1px solid #e2e8f0;border-radius:12px;background:#f8fafc;overflow:hidden;display:flex;align-items:center;justify-content:center;">
                   <% if (product && product.slide_in_image) { %>
                   <img id="slide_in_image_preview" src="<%= product.slide_in_image %>" alt="Detail image preview" style="width:100%;height:100%;object-fit:cover;">
@@ -494,7 +494,7 @@
                 <label class="form-label" for="article_url">Article URL</label>
                 <input type="url" id="article_url" name="article_url" class="form-input"
                   value="<%= product ? (product.article_url || '') : '' %>"
-                  placeholder="https://wordsthatsells.website/en/articles/logo-design.html">
+                  placeholder="https://wordsthatsells.com/en/articles/logo-design.html">
               </div>
               <div class="form-group">
                 <label class="form-label" for="article_title">Link label / tooltip</label>

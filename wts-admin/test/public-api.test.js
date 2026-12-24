@@ -77,7 +77,7 @@ test('POST /api/public/submissions rejects foreign browser origins', async () =>
 test('POST /api/public/submissions allows allow-listed origins', async () => {
   const res = await fetch(`${server.base}/api/public/submissions`, {
     method: 'POST',
-    headers: { 'content-type': 'application/json', origin: 'https://wordsthatsells.website' },
+    headers: { 'content-type': 'application/json', origin: 'https://wordsthatsells.com' },
     body: JSON.stringify({ form_type: 'newsletter', name: 'Test', email: 'test2@example.com' }),
   });
   assert.equal(res.status, 200);

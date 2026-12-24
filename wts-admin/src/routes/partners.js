@@ -72,7 +72,7 @@ router.post('/:id/decision', logActivity('partner_decision'), async (req, res) =
         program: PROGRAM_LABELS[updated.program] || updated.program,
         brand: translate(locale, 'emails.shell.brand'),
       };
-      const portalUrl = `${(process.env.PORTAL_URL || process.env.APP_ADMIN_URL || 'https://admin.wordsthatsells.website').replace(/\/$/, '')}/portal/programs`;
+      const portalUrl = `${(process.env.PORTAL_URL || process.env.APP_ADMIN_URL || 'https://admin.wordsthatsells.com').replace(/\/$/, '')}/portal/programs`;
       await sendEmail({
         to: updated.email,
         subject: translate(locale, `emails.partner.${emailKind}Subject`, vars),

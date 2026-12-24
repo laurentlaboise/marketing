@@ -1,5 +1,5 @@
 /**
- * jsDelivr CDN URL helper for wordsthatsells.website
+ * jsDelivr CDN URL helper for wordsthatsells.com
  *
  * Generates CDN URLs for images hosted in the laurentlaboise/marketing
  * GitHub repository, served through jsDelivr's global CDN.
@@ -141,12 +141,12 @@ export function imageSchema(options) {
     description,
     creator: {
       '@type': 'Organization',
-      name: 'WordsThatSells.website',
-      url: 'https://wordsthatsells.website',
+      name: 'WordsThatSells.com',
+      url: 'https://wordsthatsells.com',
     },
     copyrightHolder: {
       '@type': 'Organization',
-      name: 'WordsThatSells.website',
+      name: 'WordsThatSells.com',
     },
   };
 
