@@ -25,7 +25,7 @@ const REPO_ROOT = path.join(__dirname, '..');
 // Returns the repo-relative path for URLs served from this repo, else null.
 function repoPathFor(url) {
   const m =
-    url.match(/^https?:\/\/(?:www\.)?wordsthatsells\.website\/(.+)$/) ||
+    url.match(/^https?:\/\/(?:www\.)?wordsthatsells\.(?:com|website)\/(.+)$/) ||
     url.match(/^https?:\/\/cdn\.jsdelivr\.net\/gh\/laurentlaboise\/marketing@[^/]+\/(.+)$/);
   return m ? decodeURIComponent(m[1].split('?')[0]) : null;
 }

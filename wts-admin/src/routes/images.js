@@ -2009,7 +2009,7 @@ router.post('/:id', async (req, res) => {
         const pathPart = rel.startsWith('images/') ? rel : `images/${rel}`;
         firstPartyCdn = `https://wordsthatsells.com/${pathPart}`;
       }
-    } else if (typeof cdn_url === 'string' && /^https:\/\/wordsthatsells\.website\/images\//i.test(cdn_url.trim())) {
+    } else if (typeof cdn_url === 'string' && /^https:\/\/wordsthatsells\.(?:com|website)\/images\//i.test(cdn_url.trim())) {
       firstPartyCdn = cdn_url.trim();
     }
 

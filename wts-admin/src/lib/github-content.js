@@ -107,7 +107,7 @@ async function dispatchWorkflow(workflowFile, inputs) {
  */
 async function upsertArticleSitemap(publicUrl) {
   const loc = String(publicUrl || '').trim();
-  if (!/^https:\/\/wordsthatsells\.website\/[a-z]{2}\/articles\/[a-z0-9-]+\.html$/.test(loc)) {
+  if (!/^https:\/\/wordsthatsells\.(?:com|website)\/[a-z]{2}\/articles\/[a-z0-9-]+\.html$/.test(loc)) {
     return { ok: false, reason: 'bad_url' };
   }
   const today = new Date().toISOString().slice(0, 10);
