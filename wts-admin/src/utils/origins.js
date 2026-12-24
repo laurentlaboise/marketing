@@ -4,8 +4,9 @@ const DEFAULT_ORIGINS = [
   'http://localhost:3000',
   'http://localhost:5500',
   'http://127.0.0.1:5500',
-  'https://wordsthatsells.website',
-  'https://www.wordsthatsells.website'
+  'https://wordsthatsells.com',
+  'https://www.wordsthatsells.com',
+  'https://marketing-production-c961.up.railway.app'
 ];
 
 const getAllowedOrigins = () => {
