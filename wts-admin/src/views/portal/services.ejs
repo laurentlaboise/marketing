@@ -1,0 +1,95 @@
+<%- include('partials/head') %>
+  <style>
+    .svc-filters { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0 0 1.15rem; }
+    .svc-filters a { border: 1px solid var(--wts-border); background: #fff; color: var(--wts-text-2); border-radius: 999px; padding: 0.35rem 0.85rem; font-size: 0.82rem; font-weight: 700; text-decoration: none; }
+    .svc-filters a.active, .svc-filters a:hover { border-color: #f9a8d4; color: var(--wts-magenta); }
+    .svc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0.9rem; }
+    .svc-card { background: #fff; border: 1px solid var(--wts-border); border-radius: var(--wts-radius); box-shadow: var(--wts-shadow); padding: 1.05rem 1.1rem; display: flex; flex-direction: column; gap: 0.45rem; }
+    .svc-card h2 { font-size: 1rem; margin: 0; color: var(--wts-text); }
+    .svc-card .meta { color: var(--wts-muted); font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; }
+    .svc-card p { margin: 0; color: var(--wts-text-3); font-size: 0.86rem; line-height: 1.5; flex: 1; }
+    .svc-card .price { font-weight: 800; color: var(--wts-magenta); font-size: 1.05rem; }
+    .svc-card .mode { font-size: 0.75rem; font-weight: 700; color: var(--wts-text-2); }
+    .svc-card form { margin-top: 0.35rem; }
+    .svc-card button, .svc-card a.in-cart { display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; padding: 0.5rem 1rem; font-weight: 800; font-size: 0.84rem; font-family: inherit; text-decoration: none; }
+    .svc-card button { background: var(--wts-magenta); color: #fff; border: none; cursor: pointer; }
+    .svc-card a.in-cart { background: #fdf2f8; color: var(--wts-magenta); border: 1px solid #fbcfe8; }
+    .starter-note { background: #fdf2f8; border: 1px solid #fbcfe8; border-radius: var(--wts-radius); padding: 0.9rem 1.05rem; margin-bottom: 1.1rem; color: var(--wts-text-2); font-size: 0.9rem; }
+  </style>
+</head>
+<body class="portal-app">
+  <%- include('partials/topbar') %>
+  <div class="app-shell">
+    <%- include('partials/nav', { active: 'services' }) %>
+    <main class="main">
+      <div class="main-inner">
+        <div class="page-head">
+          <p class="page-kicker"><%= t('services.kicker') %></p>
+          <h1><%= t('services.heading') %></h1>
+          <p class="page-sub"><%= t('services.intro') %></p>
+        </div>
+
+        <% if (added) { %><div class="cart-note ok" style="background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;border-radius:12px;padding:0.75rem 1rem;margin-bottom:1rem;font-weight:600;"><%= t('services.added') %></div><% } %>
+
+        <div class="starter-note"><%= t('services.starterNote') %></div>
+
+        <div class="svc-filters">
+          <a class="active" href="/portal/services"><%= t('services.filterAll') %></a>
+          <a href="/portal/services#retainers"><%= t('services.filterRetainers') %></a>
+          <a href="/portal/services#content-creation"><%= t('services.filterContent') %></a>
+          <a href="/portal/services#web-development"><%= t('services.filterWeb') %></a>
+          <a href="/portal/services#social-media-management"><%= t('services.filterSocial') %></a>
+          <a href="/portal/services#business-tools"><%= t('services.filterTools') %></a>
+        </div>
+
+        <%
+          const groups = [
+            { id: 'retainers', label: t('services.filterRetainers'), match: function (p) { return p.slug === 'digital-footprint' || p.slug === 'growth-engine' || p.slug === 'automation-pro'; } },
+            { id: 'starters', label: t('services.starters'), match: function (p) { return p.is_featured && !(p.slug === 'digital-footprint' || p.slug === 'growth-engine' || p.slug === 'automation-pro'); } },
+            { id: 'content-creation', label: t('services.filterContent'), match: function (p) { return p.service_page === 'content-creation'; } },
+            { id: 'web-development', label: t('services.filterWeb'), match: function (p) { return p.service_page === 'web-development'; } },
+            { id: 'social-media-management', label: t('services.filterSocial'), match: function (p) { return p.service_page === 'social-media-management'; } },
+            { id: 'business-tools', label: t('services.filterTools'), match: function (p) { return p.service_page === 'business-tools' && !(p.slug === 'digital-footprint' || p.slug === 'growth-engine' || p.slug === 'automation-pro'); } },
+          ];
+          function priceLabel(p) {
+            if (p.pricing_type === 'subscription' || p.product_type === 'subscription') {
+              if (p.monthly_price != null) return '$' + parseFloat(p.monthly_price).toFixed(0) + t('cart.perMonth');
+              if (p.yearly_price != null) return '$' + parseFloat(p.yearly_price).toFixed(0) + t('cart.perYear');
+            }
+            if (p.price == null) return t('services.priceOnRequest');
+            var n = parseFloat(p.price);
+            var unit = p.price_unit === 'hour' ? t('cart.perHour') : (p.price_unit === 'quantity' ? t('cart.perUnit') : '');
+            return '$' + n.toFixed(n % 1 ? 2 : 0) + unit;
+          }
+        %>
+
+        <% groups.forEach(function (g) {
+             var rows = products.filter(g.match);
+             if (!rows.length) return;
+        %>
+          <section id="<%= g.id %>" style="margin-bottom:1.6rem;">
+            <h2 style="font-size:1.05rem;margin:0 0 0.75rem;"><%= g.label %></h2>
+            <div class="svc-grid">
+              <% rows.forEach(function (p) { %>
+              <article class="svc-card">
+                <div class="meta"><%= p.purchase_mode === 'buy' ? t('services.buyNow') : t('services.quoteFirst') %></div>
+                <h2><%= p.name %></h2>
+                <div class="price"><%= priceLabel(p) %></div>
+                <p><%= (p.description || '').slice(0, 160) %><%= (p.description || '').length > 160 ? '…' : '' %></p>
+                <% if (inCart.has(String(p.id))) { %>
+                  <a class="in-cart" href="/portal/cart"><%= t('services.inCart') %></a>
+                <% } else { %>
+                  <form method="POST" action="/portal/services/<%= p.id %>/add">
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                    <button type="submit"><%= p.purchase_mode === 'buy' ? t('services.addToCart') : t('services.addForQuote') %></button>
+                  </form>
+                <% } %>
+              </article>
+              <% }); %>
+            </div>
+          </section>
+        <% }); %>
+      </div>
+    </main>
+  </div>
+  <%- include('partials/footer') %>
