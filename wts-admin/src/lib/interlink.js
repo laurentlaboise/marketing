@@ -433,4 +433,4 @@ async function interlinkLibrary({ types = Object.keys(LIBRARY_SOURCES), onlyId =
   }
 }
 
-module.exports = { buildTermIndex, injectTermLinks, interlinkLibrary, LIBRARY_SOURCES, localizeLink, aiToolPageSet, aiToolPageUrl, DEFAULT_MAX_LINKS };
+module.exports = { buildTermIndex, injectTermLinks, interlinkLibrary, LIBRARY_SOURCES, localizeLink, aiToolPageSet, aiToolPageUrl, titlePhrase, DEFAULT_MAX_LINKS };

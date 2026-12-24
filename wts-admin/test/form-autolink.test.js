@@ -32,6 +32,14 @@ const TERMS = {
     { term: 'Claude', definition: 'Anthropic assistant', link: '/en/resources/ai-tools/claude/', type: 'ai-tool', caseSensitive: true, properNoun: true },
     { term: 'Type', definition: 'AI docs', link: '/en/resources/ai-tools/type/', type: 'ai-tool', caseSensitive: true, properNoun: true },
   ],
+  articles: [
+    { term: 'Logo Design in Laos: The Data-Backed Guide for 2026', definition: 'Logo guide', link: '/en/articles/logo-design-in-laos-the-data-backed-guide-for-2026.html', type: 'article' },
+  ],
+  pages: [
+    { term: 'content creation', definition: 'SEO content creation services', link: '/en/digital-marketing-services/content-creation/', type: 'page' },
+    { term: 'affiliate program', definition: 'Words That Sells affiliate program', link: '/en/company/affiliate-sales/', type: 'page' },
+    { term: 'AI tools', definition: 'AI tools and automations directory', link: '/en/resources/ai-tools/', type: 'page' },
+  ],
 };
 
 test('form linker: links first mentions, second press is a no-op (no nesting, no duplicates)', () => {
@@ -58,4 +66,18 @@ test('form linker: AI tools are case-sensitive proper nouns', () => {
   assert.match(out.html, />Claude<\/a> drafts/, 'the standalone mention links');
   assert.ok(!out.html.includes('/en/resources/ai-tools/type/'), 'lowercase "type" never matches Type');
   assert.equal(out.details['ai-tool'], 1, 'tool links are counted under their own key');
+});
+
+test('form linker: inserts article and site-page backlinks into the body', () => {
+  const hyperlinkContent = loadLinker();
+  const out = hyperlinkContent(
+    '<p>Content creation and the affiliate program both help. See Logo Design in Laos: The Data-Backed Guide for 2026 and the AI tools directory.</p>',
+    TERMS
+  );
+  assert.match(out.html, /href="\/en\/digital-marketing-services\/content-creation\/"[^>]*>Content creation<\/a>/);
+  assert.match(out.html, /href="\/en\/company\/affiliate-sales\/"[^>]*>affiliate program<\/a>/);
+  assert.match(out.html, /href="\/en\/articles\/logo-design-in-laos-the-data-backed-guide-for-2026.html"[^>]*>Logo Design in Laos: The Data-Backed Guide for 2026<\/a>/);
+  assert.match(out.html, /href="\/en\/resources\/ai-tools\/"[^>]*>AI tools<\/a>/);
+  assert.equal(out.details.page, 3);
+  assert.equal(out.details.article, 1);
 });
