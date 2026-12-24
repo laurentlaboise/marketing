@@ -3,9 +3,9 @@
     "brand": "Words That Sells",
     "myProfile": "โปรไฟล์ของฉัน",
     "signOut": "ออกจากระบบ",
-    "footerHelp": "ต้องการความช่วยเหลือเกี่ยวกับคำสั่งซื้อ? ตอบกลับอีเมลของเราฉบับใดก็ได้ หรือใช้แบบฟอร์มติดต่อบน wordsthatsells.website",
-    "footerBrand": "Words That Sells · wordsthatsells.website",
-    "footerLegalAgree": "การใช้พอร์ทัลนี้ถือว่าคุณยอมรับ <a href=\"https://wordsthatsells.website/en/company/legal/terms-and-conditions.html\" target=\"_blank\" rel=\"noopener noreferrer\">ข้อกำหนด</a> <a href=\"https://wordsthatsells.website/en/company/legal/privacy-policy.html\" target=\"_blank\" rel=\"noopener noreferrer\">นโยบายความเป็นส่วนตัว</a> และ <a href=\"https://wordsthatsells.website/en/company/legal/cookie-policy.html\" target=\"_blank\" rel=\"noopener noreferrer\">นโยบายคุกกี้</a>",
+    "footerHelp": "ต้องการความช่วยเหลือเกี่ยวกับคำสั่งซื้อ? ตอบกลับอีเมลของเราฉบับใดก็ได้ หรือใช้แบบฟอร์มติดต่อบน wordsthatsells.com",
+    "footerBrand": "Words That Sells · wordsthatsells.com",
+    "footerLegalAgree": "การใช้พอร์ทัลนี้ถือว่าคุณยอมรับ <a href=\"https://wordsthatsells.com/en/company/legal/terms-and-conditions.html\" target=\"_blank\" rel=\"noopener noreferrer\">ข้อกำหนด</a> <a href=\"https://wordsthatsells.com/en/company/legal/privacy-policy.html\" target=\"_blank\" rel=\"noopener noreferrer\">นโยบายความเป็นส่วนตัว</a> และ <a href=\"https://wordsthatsells.com/en/company/legal/cookie-policy.html\" target=\"_blank\" rel=\"noopener noreferrer\">นโยบายคุกกี้</a>",
     "open": "เปิด",
     "download": "ดาวน์โหลด"
   },
@@ -23,7 +23,8 @@
     "groupWork": "งาน",
     "groupAccount": "บัญชี",
     "sidebarFoot": "WordsThatSells · พอร์ทัลลูกค้า",
-    "cart": "ตะกร้า"
+    "cart": "ตะกร้า",
+    "services": "บริการ"
   },
   "workspace": {
     "title": "พื้นที่ทำงาน - Words That Sells",
@@ -76,7 +77,7 @@
     "forgotHint": "เว้นรหัสผ่านว่างเพื่อรับลิงก์ครั้งเดียวทางอีเมล หรือกรอกรหัสผ่านที่ตั้งไว้ในโปรไฟล์",
     "signIn": "เข้าสู่ระบบ",
     "autoAccountHint": "ยังไม่มีบัญชี? เพียงกรอกอีเมล — ระบบสร้างบัญชีให้อัตโนมัติ อยู่ในระบบบนอุปกรณ์นี้ 30 วัน",
-    "legalAgree": "การเข้าสู่ระบบถือว่าคุณยอมรับ <a href=\"https://wordsthatsells.website/en/company/legal/terms-and-conditions.html\" target=\"_blank\" rel=\"noopener noreferrer\">ข้อกำหนด</a> และ <a href=\"https://wordsthatsells.website/en/company/legal/privacy-policy.html\" target=\"_blank\" rel=\"noopener noreferrer\">นโยบายความเป็นส่วนตัว</a> ของ Laboise eworker Laos enterprise",
+    "legalAgree": "การเข้าสู่ระบบถือว่าคุณยอมรับ <a href=\"https://wordsthatsells.com/en/company/legal/terms-and-conditions.html\" target=\"_blank\" rel=\"noopener noreferrer\">ข้อกำหนด</a> และ <a href=\"https://wordsthatsells.com/en/company/legal/privacy-policy.html\" target=\"_blank\" rel=\"noopener noreferrer\">นโยบายความเป็นส่วนตัว</a> ของ Laboise eworker Laos enterprise",
     "rateLimited": "มีการพยายามเข้าสู่ระบบมากเกินไป กรุณาลองใหม่ภายหลัง",
     "errorInvalidCreds": "อีเมลหรือรหัสผ่านไม่ถูกต้อง — หรือบัญชีนี้ยังไม่ได้ตั้งรหัสผ่าน เว้นช่องรหัสผ่านว่างไว้ แล้วเราจะส่งลิงก์เข้าสู่ระบบให้ทางอีเมลแทน",
     "errorLinkInvalid": "ลิงก์เข้าสู่ระบบนี้ไม่ถูกต้อง กรุณาขอลิงก์ใหม่ด้านล่าง",
@@ -475,7 +476,7 @@
   "emails": {
     "shell": {
       "brand": "Words That Sells",
-      "footer": "{brand} — wordsthatsells.website"
+      "footer": "{brand} — wordsthatsells.com"
     },
     "magicLink": {
       "subject": "ลิงก์เข้าสู่ระบบของคุณ — {brand}",
@@ -500,7 +501,7 @@
       "subject": "ไฟล์ใหม่พร้อมสำหรับคุณแล้ว — {title}",
       "title": "ไฟล์ใหม่พร้อมสำหรับคุณแล้ว",
       "button": "เปิดพอร์ทัลของคุณ",
-      "footer": "{brand} · wordsthatsells.website",
+      "footer": "{brand} · wordsthatsells.com",
       "text": "ไฟล์ใหม่พร้อมสำหรับคุณแล้ว: {title} เปิดพอร์ทัลของคุณ: {portalUrl}"
     },
     "reviewRequested": {
@@ -604,8 +605,8 @@
     "item": "รายการ",
     "nextTitle": "ขั้นตอนถัดไป",
     "nextStep1": "อีเมลยืนยันกำลังส่งถึงคุณ — เก็บรหัสอ้างอิงไว้",
-    "nextStep2": "แต่ละรายการจะแสดงในหน้าการเรียกเก็บเงิน และไฟล์งานจะส่งถึงคุณในเมนูไฟล์",
-    "nextStep3": "ทีมของเราเริ่มงานทันที และจะส่งอัปเดตแรกภายใน 1 วันทำการ",
+    "nextStep2": "ส่งบรีฟงานเพื่อให้เรารู้ว่าต้องส่งมอบอะไร",
+    "nextStep3": "แต่ละรายการจะแสดงในหน้าการเรียกเก็บเงิน และไฟล์จะส่งถึงในเมนูไฟล์ เราจะส่งอัปเดตแรกภายใน 1 วันทำการ",
     "pendingNote": "กำลังซิงก์การยืนยันการชำระเงิน — หน้านี้จะแสดงว่ายืนยันแล้วภายในไม่กี่นาที",
     "monthly": "รายเดือน",
     "yearly": "รายปี",
@@ -621,5 +622,40 @@
     "payPanelLoading": "กำลังเตรียมการชำระเงินผ่าน Stripe…",
     "payPanelError": "ไม่สามารถเริ่มการชำระเงินได้",
     "payPanelErrorHint": "ยังไม่มีการตัดเงิน ปิดหน้าต่างนี้แล้วลองใหม่ หรือส่งข้อความหาเราได้เลย"
+  },
+  "services": {
+    "title": "บริการ - Words That Sells",
+    "heading": "สั่งซื้อบริการ",
+    "kicker": "แคตตาล็อก",
+    "intro": "เลือกแพ็กเกจรายเดือนหรืองานครั้งเดียว ใส่ในตะกร้า แล้วชำระเงินหรือขอใบเสนอราคา",
+    "loadError": "โหลดแคตตาล็อกไม่สำเร็จ กรุณาลองใหม่",
+    "added": "เพิ่มในตะกร้าแล้ว",
+    "starterNote": "เริ่มต้นด้วยโลโก้ Google Business Profile แลนดิ้งเพจ ข้อความเว็บไซต์ หรือแพ็กเกจ Digital Footprint",
+    "filterAll": "ทั้งหมด",
+    "filterRetainers": "แพ็กเกจรายเดือน",
+    "filterContent": "คอนเทนต์",
+    "filterWeb": "เว็บ",
+    "filterSocial": "โซเชียล",
+    "filterTools": "เครื่องมือธุรกิจ",
+    "starters": "ชุดเริ่มต้น",
+    "buyNow": "ซื้อได้ทันที",
+    "quoteFirst": "ขอใบเสนอราคาก่อน",
+    "addToCart": "ใส่ตะกร้า",
+    "addForQuote": "ใส่เพื่อขอใบเสนอราคา",
+    "inCart": "อยู่ในตะกร้า",
+    "priceOnRequest": "สอบถามราคา"
+  },
+  "brief": {
+    "title": "บรีฟงาน - Words That Sells",
+    "heading": "บอกเราว่าต้องส่งมอบอะไร",
+    "kicker": "หลังชำระเงิน",
+    "intro": "ส่งบรีฟ ลิงก์ และกำหนดส่ง เพื่อให้เริ่มงานได้ คุณส่งภายหลังจากพื้นที่ทำงานก็ได้",
+    "needMessage": "กรุณาเขียนบรีฟสั้นๆ เพื่อให้เรารู้ว่าต้องส่งมอบอะไร",
+    "sent": "ได้รับบรีฟแล้ว เราจะเริ่มจากข้อมูลนี้และอัปเดตในพื้นที่ทำงาน",
+    "recentOrders": "คำสั่งซื้อล่าสุด",
+    "messageLabel": "บรีฟงาน",
+    "messagePlaceholder": "ชื่อธุรกิจ เป้าหมาย หน้าหรือโพสต์ที่ต้องการ กำหนดส่ง และลิงก์หรือไฟล์ที่ควรใช้",
+    "refLabel": "รหัสคำสั่งซื้อ (ถ้ามี)",
+    "submit": "ส่งบรีฟ"
   }
 }
