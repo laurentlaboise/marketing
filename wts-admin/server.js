@@ -517,8 +517,9 @@ async function startServer() {
     // fresh deploy comes up with the full product range. Never runs once the
     // catalog is populated; failures must not block startup.
     try {
-      const { seedCatalogIfSparse } = require('./src/utils/product-seeder');
+      const { seedCatalogIfSparse, ensureRetailerProducts } = require('./src/utils/product-seeder');
       await seedCatalogIfSparse();
+      await ensureRetailerProducts();
     } catch (e) {
       console.error('Catalog seed skipped:', e.message);
     }
