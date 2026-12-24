@@ -73,8 +73,14 @@ https://admin.wordsthatsells.com/api/machine/v1
 | Method | Path | Description |
 |--------|------|-------------|
 | GET | `/health` | Auth + DB check |
+| GET | `/` | Discovery: machine routes plus the `/api/v1` automation surface |
 | GET | `/glossary` | List glossary terms (id, term, slug, image) |
 | POST | `/glossary/bulk-upsert` | Upsert glossary terms from `{ "terms": [ ... ] }` |
+| GET | `/form-submissions` | List website form inbox (`?status=&form_type=&q=&limit=&offset=`) |
+| GET | `/form-submissions/:id` | Fetch one submission |
+| PATCH | `/form-submissions/:id` | Update `status` (`new`/`reviewed`/`contacted`/`closed`) and/or `metadata` |
+| GET | `/notifications` | List dashboard notifications (`?read=&user_id=&type=&limit=&offset=`) |
+| PATCH | `/notifications/:id` | Mark a notification read or unread: `{ "read": true }` |
 | GET | `/pricing` | Packages + feature catalog |
 | POST | `/seed/pricing` | Upsert Drive-backed packages, features, affiliate solutions |
 | PUT | `/pricing/packages/:slug` | Upsert one package |
@@ -190,6 +196,25 @@ curl -sS -X PUT https://admin.wordsthatsells.com/api/machine/v1/pricing/packages
     "badge_text": "Most popular",
     "features": { "paid_social": true, "local_seo": true, "monthly_reporting": true }
   }'
+```
+
+The same `ADMIN_API_TOKEN` also authenticates the broader automation API at
+`https://admin.wordsthatsells.com/api/v1` (Bearer or `x-api-key`). That surface
+covers leads, FAQs, guides, AI tools, articles, images, and read-only orders,
+customers, and users. See `AUTOMATION_API.md`.
+
+### List new form submissions
+```bash
+curl -sS "https://admin.wordsthatsells.com/api/machine/v1/form-submissions?status=new" \
+  -H "Authorization: Bearer $ADMIN_API_TOKEN"
+```
+
+### Mark a submission reviewed
+```bash
+curl -sS -X PATCH https://admin.wordsthatsells.com/api/machine/v1/form-submissions/<uuid> \
+  -H "Authorization: Bearer $ADMIN_API_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"status":"reviewed"}'
 ```
 
 ### Update a footer social URL

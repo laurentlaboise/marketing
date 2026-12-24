@@ -7,6 +7,8 @@
  *
  * Required env vars (Railway → Variables):
  *   AUTOMATION_API_KEY   long random secret (generate: openssl rand -hex 32)
+ *                        Optional when ADMIN_API_TOKEN is already set: that
+ *                        Bearer token is accepted as a master credential.
  *   UPLOAD_DIR           /data/uploads   (Railway Volume mount path)
  *   PUBLIC_BASE_URL      https://wordsthatsells.com
  */
@@ -35,12 +37,27 @@ try {
 // ─── 1. AUTH MIDDLEWARE ──────────────────────────────────────────
 // Every consumer (Make.com, n8n, a partner site's CRM hookup, …) sends:
 //   x-api-key: <key>
-// Two kinds of key are accepted:
+// Three kinds of credential are accepted:
 //   1. The master key from the AUTOMATION_API_KEY env var — full access,
-//      and the only key allowed to manage other keys (/api/v1/keys).
-//   2. Issued keys ('wts_…') minted via POST /api/v1/keys, stored as
+//      and allowed to manage other keys (/api/v1/keys).
+//   2. ADMIN_API_TOKEN (same secret as /api/machine) via x-api-key or
+//      Authorization: Bearer — also treated as master, so the existing
+//      machine token can change CRM/content without a second secret.
+//   3. Issued keys ('wts_…') minted via POST /api/v1/keys, stored as
 //      salted PBKDF2 digests with per-entity scopes, revocable any time.
 const { KEY_PREFIX_LEN, hashApiKey, mintKey } = require('../lib/api-keys');
+const { extractBearerToken, timingSafeEqualString } = require('../middleware/machine-auth');
+
+function providedAutomationCredential(req) {
+  const headerKey = String(req.headers['x-api-key'] || '').trim();
+  if (headerKey) return headerKey;
+  return extractBearerToken(req) || '';
+}
+
+function matchesEnvSecret(provided, expected) {
+  if (!provided || typeof expected !== 'string' || expected.length < 16) return false;
+  return timingSafeEqualString(provided, expected);
+}
 
 // The PBKDF2 cost is paid once per key per process: verified plaintexts
 // cache to their row id, and every request still re-reads the row so
@@ -77,17 +94,19 @@ async function verifyIssuedKey(provided) {
 }
 
 router.use(async (req, res, next) => {
-  const provided = String(req.headers['x-api-key'] || '');
+  const provided = providedAutomationCredential(req);
   const master = process.env.AUTOMATION_API_KEY || '';
-  if (!provided) return res.status(401).json({ error: 'Missing x-api-key header' });
+  const adminToken = process.env.ADMIN_API_TOKEN || '';
+  if (!provided) return res.status(401).json({ error: 'Missing x-api-key or Bearer token' });
 
-  if (master) {
-    const a = Buffer.from(provided);
-    const b = Buffer.from(master);
-    if (a.length === b.length && crypto.timingSafeEqual(a, b)) {
-      req.apiKey = { master: true, name: 'master', scopes: ['*'] };
-      return next();
-    }
+  if (matchesEnvSecret(provided, master)) {
+    req.apiKey = { master: true, name: 'master', scopes: ['*'] };
+    return next();
+  }
+
+  if (matchesEnvSecret(provided, adminToken)) {
+    req.apiKey = { master: true, name: 'ADMIN_API_TOKEN', scopes: ['*'] };
+    return next();
   }
 
   if (provided.startsWith('wts_')) {

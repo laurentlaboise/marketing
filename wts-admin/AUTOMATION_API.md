@@ -14,11 +14,15 @@ x-api-key: <key>
 Content-Type: application/json
 ```
 
-Two kinds of key work:
+Three kinds of credential work:
 
-1. **Master key** — the `AUTOMATION_API_KEY` env var. Full access, and the
-   only key that can manage other keys. Keep this one to yourself.
-2. **Issued keys** (`wts_…`) — minted per integration/partner via the key
+1. **Master key** — the `AUTOMATION_API_KEY` env var. Full access, and
+   able to manage other keys. Keep this one to yourself.
+2. **Machine token** — the existing `ADMIN_API_TOKEN` used by `/api/machine`.
+   Send it as `Authorization: Bearer <token>` or `x-api-key: <token>`.
+   It is treated as a master credential, so the admin dashboard can be
+   changed without a second secret or a browser login.
+3. **Issued keys** (`wts_…`) — minted per integration/partner via the key
    endpoints below, with their own scopes and lifecycle. This is what you
    hand to a third party (another website's CRM, an agency, a Make.com
    scenario) so you can revoke one consumer without rotating everyone.
@@ -75,6 +79,10 @@ Connection test:
 ```bash
 curl https://<host>/api/v1/ping -H "x-api-key: $KEY"
 # → {"ok":true,"service":"wts-automation-api",...}
+
+# Same ping with the machine token already on Railway:
+curl https://admin.wordsthatsells.com/api/v1/ping \
+  -H "Authorization: Bearer $ADMIN_API_TOKEN"
 ```
 
 ## Articles (bespoke routes)
