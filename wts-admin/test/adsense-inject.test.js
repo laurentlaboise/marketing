@@ -26,6 +26,7 @@ test('injects units on a long article with anchors', () => {
   assert.ok(r.injected.includes('article_top'));
   assert.ok(r.injected.includes('article_bottom'));
   assert.ok(r.html.includes('ca-pub-8300153677207733'));
+  assert.ok(r.html.includes('google-adsense-account'));
   assert.ok(r.html.includes('wts-adsense:head:start'));
 });
 
