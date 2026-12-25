@@ -1121,9 +1121,12 @@ ${JSON.stringify(faqSchema, null, 2)}
                 gtag('event', 'internal_link_click', { link_url: el.getAttribute('href') || '', link_type: el.getAttribute('data-type') || '' });
             } else if ((el = e.target.closest('a[href]'))) {
                 var href = el.getAttribute('href') || '';
-                if (/^https?:\\/\\//i.test(href) && href.indexOf('wordsthatsells.com') === -1) {
-                    gtag('event', 'outbound_click', { link_url: href });
-                }
+                try {
+                    var outbound = new URL(href, window.location.origin);
+                    if ((outbound.protocol === 'http:' || outbound.protocol === 'https:') && outbound.hostname !== 'wordsthatsells.com' && outbound.hostname !== 'www.wordsthatsells.com') {
+                        gtag('event', 'outbound_click', { link_url: href });
+                    }
+                } catch (err) {}
             }
         }, true);
     </script>
