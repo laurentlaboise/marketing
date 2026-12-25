@@ -48,8 +48,23 @@
     document.head.appendChild(script);
   }
 
+  function loadShareDock() {
+    if (!document.querySelector('link[href^="/css/share-dock.css"]')) {
+      var css = document.createElement('link');
+      css.rel = 'stylesheet';
+      css.href = '/css/share-dock.css?v=20261225share';
+      document.head.appendChild(css);
+    }
+    if (document.querySelector('script[src^="/js/share-dock.js"]')) return;
+    var script = document.createElement('script');
+    script.src = '/js/share-dock.js?v=20261225share';
+    script.defer = true;
+    document.head.appendChild(script);
+  }
+
   function init() {
     loadJourneyTracker();
+    loadShareDock();
     var footer = document.querySelector('footer.footer');
     if (!footer) return;
 

@@ -1,0 +1,133 @@
+/* Sticky share dock — navy circles, white icons, magenta share action */
+.share-buttons { display: none !important; }
+
+.share-dock {
+  position: fixed !important;
+  z-index: 9999 !important;
+  display: flex !important;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, .98) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, .18) !important;
+  border: 1px solid #e5e7eb !important;
+  margin: 0 !important;
+  list-style: none !important;
+}
+
+.share-dock .share-label { display: none !important; }
+
+a.share-btn,
+button.share-btn,
+.share-dock .share-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  min-height: 36px !important;
+  border-radius: 50% !important;
+  font-size: 0.95rem !important;
+  line-height: 1 !important;
+  color: #ffffff !important;
+  background: #1e3a5f !important;
+  text-decoration: none !important;
+  border: 0 !important;
+  cursor: pointer !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.share-dock .share-btn span {
+  display: none !important;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+.share-dock .share-btn i,
+.share-dock .share-btn .fab,
+.share-dock .share-btn .fas {
+  color: #ffffff !important;
+  font-size: 1rem !important;
+  line-height: 1 !important;
+  width: 1em !important;
+  height: 1em !important;
+  display: inline-block !important;
+}
+
+.share-dock .share-btn:hover,
+.share-dock .share-btn:focus {
+  background: #d62b83 !important;
+  color: #ffffff !important;
+  filter: none !important;
+  outline: 2px solid #1e3a5f !important;
+  outline-offset: 1px !important;
+  text-decoration: none !important;
+}
+
+.share-dock .share-btn.native { background: #d62b83 !important; }
+.share-dock .share-btn.native:hover { background: #1e3a5f !important; }
+
+.share-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 84px;
+  transform: translateX(-50%);
+  z-index: 10000;
+  background: #1e3a5f;
+  color: #fff;
+  font: 600 14px/1.3 Poppins, Segoe UI, Helvetica, Arial, sans-serif;
+  padding: 10px 14px;
+  border-radius: 999px;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, .2);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease;
+}
+
+.share-toast.is-visible { opacity: 1; }
+
+@media (max-width: 899px) {
+  .share-dock {
+    left: 50% !important;
+    right: auto !important;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+    top: auto !important;
+    transform: translateX(-50%) !important;
+    justify-content: center !important;
+    padding: 8px 10px !important;
+    border-radius: 999px !important;
+    gap: 6px !important;
+    max-width: calc(100vw - 24px) !important;
+  }
+  body { padding-bottom: 64px !important; }
+}
+
+@media (min-width: 900px) {
+  .share-dock {
+    left: 14px !important;
+    top: 50% !important;
+    bottom: auto !important;
+    transform: translateY(-50%) !important;
+    flex-direction: column !important;
+    padding: 10px 8px !important;
+    border-radius: 999px !important;
+    gap: 8px !important;
+  }
+  .share-dock .share-btn {
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+    min-height: 38px !important;
+  }
+  .share-toast { bottom: 28px; }
+}

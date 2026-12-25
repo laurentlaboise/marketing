@@ -2622,6 +2622,17 @@ function getArticleSlug(title) {
 // the title is only the fallback. Every generated self-reference — canonical,
 // og:url, JSON-LD @id, breadcrumb, publish path — must use this, or a rename
 // publishes a page whose own metadata points at the old URL.
+function shareImageForSocial(url) {
+  if (!url) return '';
+  var out = String(url).trim();
+  var imagesAt = out.indexOf('/images/');
+  if (imagesAt !== -1) {
+    out = 'https://wordsthatsells.com/images/' + out.slice(imagesAt + '/images/'.length).split('?')[0];
+  }
+  if (/\.webp$/i.test(out)) out = out.replace(/\.webp$/i, '.jpg');
+  return out;
+}
+
 function getCurrentArticleSlug() {
   var slugEl = document.getElementById('slug');
   var explicit = slugEl && slugEl.value ? getArticleSlug(slugEl.value) : '';
@@ -2836,10 +2847,10 @@ function generateOgMetaPreview() {
 
   var resolvedOgTitle = ogTitle || seoTitle || title;
   var resolvedOgDesc = ogDesc || seoDesc || excerpt;
-  var resolvedOgImage = ogImage || featuredImage;
+  var resolvedOgImage = shareImageForSocial(ogImage || featuredImage);
   var resolvedTwTitle = twTitle || ogTitle || seoTitle || title;
   var resolvedTwDesc = twDesc || ogDesc || seoDesc || excerpt;
-  var resolvedTwImage = twImage || ogImage || featuredImage;
+  var resolvedTwImage = shareImageForSocial(twImage || ogImage || featuredImage);
   var resolvedCanonical = canonical || publishedUrl;
 
   var slug = getCurrentArticleSlug();
@@ -4351,12 +4362,12 @@ function generateFullArticleHTML() {
   var robotsMeta = document.getElementById('robots_meta').value || 'index, follow';
   var ogTitle = document.getElementById('og_title').value || seoTitle;
   var ogDesc = document.getElementById('og_description').value || seoDesc;
-  var ogImage = document.getElementById('og_image').value || featuredImage;
+  var ogImage = shareImageForSocial(document.getElementById('og_image').value || featuredImage);
   var ogType = document.getElementById('og_type').value || 'article';
   var twCard = document.getElementById('twitter_card').value || 'summary_large_image';
   var twTitle = document.getElementById('twitter_title').value || ogTitle;
   var twDesc = document.getElementById('twitter_description').value || ogDesc;
-  var twImage = document.getElementById('twitter_image').value || ogImage;
+  var twImage = shareImageForSocial(document.getElementById('twitter_image').value || ogImage);
   var twSite = document.getElementById('twitter_site').value || '';
   var twCreator = document.getElementById('twitter_creator').value || '';
   var publishedAt = document.getElementById('published_at').value || new Date().toISOString();
@@ -4444,7 +4455,7 @@ function generateFullArticleHTML() {
     + '    <meta property="og:type" content="' + ogType + '">\n'
     + '    <meta property="og:title" content="' + escapeHTMLForAttr(ogTitle) + '">\n'
     + '    <meta property="og:description" content="' + escapeHTMLForAttr(ogDesc) + '">\n'
-    + (ogImage ? '    <meta property="og:image" content="' + ogImage + '">\n    <meta property="og:image:width" content="1200">\n    <meta property="og:image:height" content="630">\n' : '')
+    + (ogImage ? '    <meta property="og:image" content="' + ogImage + '">\n    <meta property="og:image:type" content="' + (/\.png(\?|$)/i.test(ogImage) ? 'image/png' : /\.webp(\?|$)/i.test(ogImage) ? 'image/webp' : 'image/jpeg') + '">\n    <meta property="og:image:width" content="1200">\n    <meta property="og:image:height" content="630">\n' : '')
     + '    <meta property="og:url" content="' + articleUrl + '">\n'
     + '    <meta property="article:published_time" content="' + publishedISO + '">\n'
     + (updatedISO ? '    <meta property="article:modified_time" content="' + updatedISO + '">\n' : '')
@@ -4463,7 +4474,8 @@ function generateFullArticleHTML() {
     + '    <script src="https://kit.fontawesome.com/a521ce00f6.js" crossorigin="anonymous"><\/script>\n'
     + '    <link rel="preconnect" href="https://fonts.googleapis.com">\n'
     + '    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
-    + '    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">\n\n'
+    + '    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">\n'
+    + '    <link rel="stylesheet" href="/css/share-dock.css?v=20261225share">\n\n'
     + '    <style>\n'
     + '        :root {\n'
     + '            --color-primary-base: #1f85c9;\n'
@@ -4499,14 +4511,6 @@ function generateFullArticleHTML() {
     + '        .article-content a:hover { color: var(--color-accent-magenta); border-color: var(--color-accent-magenta); }\n'
     + '        .back-link { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--color-primary-base); text-decoration: none; font-weight: 500; margin-bottom: 2rem; transition: color 0.2s; }\n'
     + '        .back-link:hover { color: var(--color-accent-magenta); }\n'
-    + '        .share-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--color-border); justify-content: center; }\n'
-    + '        .share-buttons a { background-color: #e5e7eb; color: #4e555b; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.2s; text-decoration: none; }\n'
-    + '        .share-buttons a:hover { color: var(--color-white); }\n'
-    + '        .share-buttons .share-x:hover { background-color: #000; }\n'
-    + '        .share-buttons .share-linkedin:hover { background-color: #0077b5; }\n'
-    + '        .share-buttons .share-facebook:hover { background-color: #3b5998; }\n'
-    + '        .share-buttons .share-whatsapp:hover { background-color: #25d366; }\n'
-    + '        .share-buttons .share-copy:hover { background-color: var(--color-primary-base); }\n'
     + '        .back-to-top { position: fixed; bottom: 20px; right: 20px; background-color: var(--color-accent-magenta); color: white; width: 50px; height: 50px; border-radius: 50%; cursor: pointer; z-index: 1000; transition: background-color 0.3s, transform 0.3s, opacity 0.3s; display: flex; justify-content: center; align-items: center; font-size: 24px; opacity: 0; transform: translateY(20px); pointer-events: none; text-decoration: none; }\n'
     + '        .back-to-top.show { opacity: 1; transform: translateY(0); pointer-events: auto; }\n'
     + '        .back-to-top:hover { background-color: #f90784; color: white; }\n'
@@ -4537,44 +4541,28 @@ function generateFullArticleHTML() {
     + '            </header>\n\n'
     + (featuredImage ? '            <img src="' + featuredImage + '" alt="' + escapeHTMLForAttr(title) + '" class="featured-image" onerror="this.style.display=\'none\'">\n\n' : '')
     + '            <div class="article-content">\n                ' + articleContent + '\n            </div>\n\n'
-    + '            <div class="share-buttons">\n'
-    + '                <a href="#" class="share-btn share-x" data-platform="x" title="Share on X (Twitter)"><i class="fab fa-twitter"></i></a>\n'
-    + '                <a href="#" class="share-btn share-linkedin" data-platform="linkedin" title="Share on LinkedIn"><i class="fab fa-linkedin-in"></i></a>\n'
-    + '                <a href="#" class="share-btn share-facebook" data-platform="facebook" title="Share on Facebook"><i class="fab fa-facebook-f"></i></a>\n'
-    + '                <a href="#" class="share-btn share-whatsapp" data-platform="whatsapp" title="Share on WhatsApp"><i class="fab fa-whatsapp"></i></a>\n'
-    + '                <a href="#" class="share-btn share-copy" data-platform="copy" title="Copy Link"><i class="fas fa-link"></i></a>\n'
-    + '            </div>\n'
     + '        </article>\n'
     + '    </div>\n\n'
+    + '    <nav class="share-dock" aria-label="Share this article">\n'
+    + '        <span class="share-label">Share</span>\n'
+    + '        <a class="share-btn fb" href="https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(articleUrl) + '" target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook" title="Facebook"><i class="fab fa-facebook-f"></i><span>Facebook</span></a>\n'
+    + '        <a class="share-btn x" href="https://twitter.com/intent/tweet?url=' + encodeURIComponent(articleUrl) + '&amp;text=' + encodeURIComponent(ogTitle || title) + '" target="_blank" rel="noopener noreferrer" aria-label="Share on X" title="X"><i class="fab fa-x-twitter"></i><span>X</span></a>\n'
+    + '        <a class="share-btn li" href="https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(articleUrl) + '" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn" title="LinkedIn"><i class="fab fa-linkedin-in"></i><span>LinkedIn</span></a>\n'
+    + '        <a class="share-btn wa" href="https://api.whatsapp.com/send?text=' + encodeURIComponent((ogTitle || title) + ' ' + articleUrl) + '" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp" title="WhatsApp"><i class="fab fa-whatsapp"></i><span>WhatsApp</span></a>\n'
+    + '        <a class="share-btn tg" href="https://t.me/share/url?url=' + encodeURIComponent(articleUrl) + '&amp;text=' + encodeURIComponent(ogTitle || title) + '" target="_blank" rel="noopener noreferrer" aria-label="Share on Telegram" title="Telegram"><i class="fab fa-telegram-plane"></i><span>Telegram</span></a>\n'
+    + '        <button type="button" class="share-btn copy" id="copy-link-btn" aria-label="Copy link" title="Copy link"><i class="fas fa-link"></i><span>Copy</span></button>\n'
+    + '        <button type="button" class="share-btn native" id="native-share-btn" aria-label="More share options" title="More"><i class="fas fa-share-alt"></i><span>More</span></button>\n'
+    + '    </nav>\n\n'
     + '    <a href="#" class="back-to-top" id="back-to-top"><i class="fas fa-chevron-up"></i></a>\n\n'
     + '    <script>\n'
-    + '        var ARTICLE_URL = \'' + articleUrl + '\';\n'
-    + '        var ARTICLE_TITLE = ' + JSON.stringify(title) + ';\n'
-    + '        var ARTICLE_DESCRIPTION = ' + JSON.stringify(seoDesc) + ';\n'
-    + '        var ARTICLE_IMAGE = \'' + ogImage + '\';\n\n'
-    + '        function sharePost(platform, title, url, description, imageUrl) {\n'
-    + '            var shareUrl = \'\';\n'
-    + '            var encodedUrl = encodeURIComponent(url);\n'
-    + '            var shareText = title + (description ? \' - \' + description : \'\');\n'
-    + '            var encodedShareText = encodeURIComponent(shareText);\n'
-    + '            switch (platform) {\n'
-    + '                case \'x\': shareUrl = \'https://twitter.com/intent/tweet?text=\' + encodedShareText + \'&url=\' + encodedUrl; break;\n'
-    + '                case \'linkedin\': shareUrl = \'https://www.linkedin.com/sharing/share-offsite/?url=\' + encodedUrl; break;\n'
-    + '                case \'facebook\': shareUrl = \'https://www.facebook.com/sharer/sharer.php?u=\' + encodedUrl; break;\n'
-    + '                case \'whatsapp\': shareUrl = \'https://api.whatsapp.com/send?text=\' + encodedShareText + \'%20\' + encodedUrl; break;\n'
-    + '                case \'copy\': navigator.clipboard ? navigator.clipboard.writeText(url).then(function() { alert(\'Link copied!\'); }) : alert(url); return;\n'
-    + '            }\n'
-    + '            if (shareUrl) window.open(shareUrl, \'_blank\', \'width=600,height=400\');\n'
-    + '        }\n'
     + '        document.addEventListener(\'DOMContentLoaded\', function() {\n'
-    + '            document.querySelectorAll(\'.share-btn\').forEach(function(btn) {\n'
-    + '                btn.addEventListener(\'click\', function(e) { e.preventDefault(); sharePost(btn.dataset.platform, ARTICLE_TITLE, ARTICLE_URL, ARTICLE_DESCRIPTION, ARTICLE_IMAGE); });\n'
-    + '            });\n'
     + '            var btt = document.querySelector(\'.back-to-top\');\n'
     + '            window.addEventListener(\'scroll\', function() { if (btt) { if (window.scrollY > 300) btt.classList.add(\'show\'); else btt.classList.remove(\'show\'); } });\n'
     + '            if (btt) btt.addEventListener(\'click\', function(e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: \'smooth\' }); });\n'
     + '        });\n'
     + '    <\/script>\n'
+    + '    <script src="/js/share-dock.js?v=20261225share" defer><\/script>\n'
+    + '    <script src="/js/services/footer-loader.js"><\/script>\n'
     + '    <script src="/js/services/page-sidebar.js"><\/script>\n'
     + '</body>\n</html>';
 

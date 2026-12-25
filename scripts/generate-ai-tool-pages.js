@@ -213,6 +213,8 @@ function renderPage(tool, related) {
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${escAttr(`${name} — AI Tool Guide`)}">
   <meta name="twitter:description" content="${escAttr(metaDesc)}">
+  ${logo ? `<meta name="twitter:image" content="${escAttr(logo)}">` : ''}
+  <link rel="stylesheet" href="/css/share-dock.css?v=20261225share">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
   ${GTAG}
   <link rel="stylesheet" href="/css/main.css">
@@ -350,6 +352,8 @@ function renderPage(tool, related) {
       <div class="footer-bottom"></div>
     </div>
   </footer>
+  <script src="/js/share-dock.js?v=20261225share" defer></script>
+  <script src="/js/services/footer-loader.js"></script>
 </body>
 </html>
 `;
