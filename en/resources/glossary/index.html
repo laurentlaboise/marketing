@@ -1082,6 +1082,12 @@
             margin-bottom: var(--spacing-md);
         }
 
+        #slide-in-content a.auto-linked {
+            color: #d62b83;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
         @media (max-width: 767px) {
             #details-slide-in {
                 width: 100%;
@@ -2149,6 +2155,74 @@ src="https://www.facebook.com/tr?id=870830501505334&ev=PageView&noscript=1"
                 .trim();
         }
 
+        function glossaryEscape(value) {
+            return String(value || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function glossarySafeHref(href) {
+            var next = canonicalGlossaryUrl(href || '');
+            if (!next) return '';
+            if (next.charAt(0) === '/' && next.charAt(1) !== '/') return next;
+            try {
+                var parsed = new URL(next, 'https://wordsthatsells.com');
+                if (parsed.hostname === 'wordsthatsells.com' || parsed.hostname === 'www.wordsthatsells.com') {
+                    return parsed.pathname + parsed.search + parsed.hash;
+                }
+            } catch (e) {}
+            return '';
+        }
+
+        function glossarySafeHtml(value) {
+            var raw = String(value || '');
+            if (!raw) return '';
+            if (raw.indexOf('<') === -1) return glossaryEscape(raw);
+            var doc = new DOMParser().parseFromString('<div>' + raw + '</div>', 'text/html');
+            var root = doc.body && doc.body.firstChild;
+            if (!root) return glossaryEscape(glossaryPlainText(raw));
+            var out = '';
+            Array.prototype.forEach.call(root.childNodes, function walk(node) {
+                if (node.nodeType === 3) {
+                    out += glossaryEscape(node.textContent || '');
+                    return;
+                }
+                if (node.nodeType !== 1) return;
+                if (node.tagName === 'A') {
+                    var href = glossarySafeHref(node.getAttribute('href') || '');
+                    var label = glossaryPlainText(node.textContent || '');
+                    var type = String(node.getAttribute('data-type') || '').replace(/[^a-z0-9_-]/gi, '');
+                    if (href && label) {
+                        out += '<a href="' + glossaryEscape(href) + '" class="auto-linked' + (type ? ' auto-linked-' + type : '') + '"' + (type ? ' data-type="' + glossaryEscape(type) + '"' : '') + '>' + glossaryEscape(label) + '</a>';
+                    } else {
+                        out += glossaryEscape(label);
+                    }
+                    return;
+                }
+                Array.prototype.forEach.call(node.childNodes, walk);
+            });
+            return out;
+        }
+
+        function trackGlossary(eventName, params) {
+            if (typeof gtag === 'function') gtag('event', eventName, params || {});
+        }
+
+        var glossaryPanelOpenedAt = 0;
+        var glossaryPanelTerm = '';
+
+        function findGlossaryTermByHref(href) {
+            var path = '';
+            try { path = new URL(href, window.location.origin).pathname; } catch (e) { path = href || ''; }
+            var slug = path.split('/').pop().replace(/\.html$/i, '');
+            return glossaryTerms.find(function(term) {
+                return (term.slug && term.slug === slug)
+                    || ((term.definition.article_link || '').indexOf('/' + slug + '.html') !== -1);
+            }) || null;
+        }
+
         // Fetch glossary data from backend API
         async function fetchGlossary() {
             try {
@@ -2163,9 +2237,11 @@ src="https://www.facebook.com/tr?id=870830501505334&ev=PageView&noscript=1"
                     slug: item.slug || '',
                     categories: item.categories && item.categories.length > 0 ? item.categories : (item.category ? [item.category] : []),
                     definition: {
-                        paragraph: glossaryPlainText(item.definition || ''),
+                        paragraph: glossaryPlainText(item.definition_text || item.definition || ''),
+                        paragraphHtml: glossarySafeHtml(item.definition || ''),
                         bullets: Array.isArray(item.bullets) ? item.bullets.map(glossaryPlainText) : [],
-                        example: glossaryPlainText(item.example || ''),
+                        example: glossaryPlainText(item.example_text || item.example || ''),
+                        exampleHtml: glossarySafeHtml(item.example || ''),
                         video_url: canonicalGlossaryUrl(item.video_url || ''),
                         featured_image: canonicalGlossaryUrl(item.featured_image || ''),
                         article_link: canonicalArticleLink(item),
@@ -2313,7 +2389,7 @@ src="https://www.facebook.com/tr?id=870830501505334&ev=PageView&noscript=1"
                     cta.textContent = 'Quick definition →';
                     termCard.appendChild(cta);
 
-                    termCard.addEventListener('click', () => openPanel(term));
+                    termCard.addEventListener('click', () => openPanel(term, 'card'));
                     grid.appendChild(termCard);
                 });
                 letterGroup.appendChild(grid);
@@ -2390,7 +2466,20 @@ src="https://www.facebook.com/tr?id=870830501505334&ev=PageView&noscript=1"
             });
         }
 
-        function openPanel(termData) {
+        function openPanel(termData, source) {
+            if (glossaryPanelTerm && glossaryPanelOpenedAt) {
+                trackGlossary('glossary_panel_dwell', {
+                    term: glossaryPanelTerm,
+                    engagement_time_msec: Date.now() - glossaryPanelOpenedAt
+                });
+            }
+            glossaryPanelTerm = termData.term;
+            glossaryPanelOpenedAt = Date.now();
+            trackGlossary('glossary_term_open', {
+                term: termData.term,
+                slug: termData.slug || '',
+                source: source || 'card'
+            });
             slideInTitle.textContent = termData.term;
 
             // Show/hide published URL button
@@ -2421,7 +2510,7 @@ src="https://www.facebook.com/tr?id=870830501505334&ev=PageView&noscript=1"
 
             // Definition paragraph
             const defP = document.createElement('p');
-            defP.textContent = termData.definition.paragraph;
+            defP.innerHTML = termData.definition.paragraphHtml || glossaryEscape(termData.definition.paragraph);
             content.appendChild(defP);
 
             // Key concepts
@@ -2448,7 +2537,7 @@ src="https://www.facebook.com/tr?id=870830501505334&ev=PageView&noscript=1"
                 content.appendChild(exTitle);
 
                 const exP = document.createElement('p');
-                exP.textContent = termData.definition.example;
+                exP.innerHTML = termData.definition.exampleHtml || glossaryEscape(termData.definition.example);
                 content.appendChild(exP);
             }
 
@@ -2489,6 +2578,12 @@ src="https://www.facebook.com/tr?id=870830501505334&ev=PageView&noscript=1"
                 artBtn.target = '_blank';
                 artBtn.style.cssText = 'display:inline-block; margin-top:12px;';
                 artBtn.innerHTML = '<i class="fas fa-newspaper"></i> Read Full Article';
+                artBtn.addEventListener('click', function() {
+                    trackGlossary('glossary_read_full_article', {
+                        term: termData.term,
+                        link_url: termData.definition.article_link
+                    });
+                });
                 content.appendChild(artBtn);
             }
 
@@ -2508,7 +2603,7 @@ src="https://www.facebook.com/tr?id=870830501505334&ev=PageView&noscript=1"
                     span.style.cursor = 'pointer';
                     span.addEventListener('click', () => {
                         const found = glossaryTerms.find(t => t.term.toLowerCase() === rt.toLowerCase());
-                        if (found) openPanel(found);
+                        if (found) openPanel(found, 'related');
                     });
                     rtDiv.appendChild(span);
                 });
@@ -2517,12 +2612,36 @@ src="https://www.facebook.com/tr?id=870830501505334&ev=PageView&noscript=1"
 
             slideInContent.innerHTML = '';
             slideInContent.appendChild(content);
+            slideInContent.querySelectorAll('a.auto-linked').forEach(function(link) {
+                link.addEventListener('click', function(e) {
+                    var href = link.getAttribute('href') || '';
+                    trackGlossary('glossary_link_click', {
+                        term: termData.term,
+                        link_text: (link.textContent || '').trim(),
+                        link_url: href,
+                        link_type: link.getAttribute('data-type') || ''
+                    });
+                    var found = /\/resources\/glossary\//.test(href) ? findGlossaryTermByHref(href) : null;
+                    if (found) {
+                        e.preventDefault();
+                        openPanel(found, 'inline_link');
+                    }
+                });
+            });
             document.body.classList.add('no-scroll');
             overlay.classList.add('is-open');
             slideInPanel.classList.add('is-open');
         }
 
         function closePanel() {
+            if (glossaryPanelTerm && glossaryPanelOpenedAt) {
+                trackGlossary('glossary_panel_dwell', {
+                    term: glossaryPanelTerm,
+                    engagement_time_msec: Date.now() - glossaryPanelOpenedAt
+                });
+            }
+            glossaryPanelTerm = '';
+            glossaryPanelOpenedAt = 0;
             document.body.classList.remove('no-scroll');
             overlay.classList.remove('is-open');
             slideInPanel.classList.remove('is-open');

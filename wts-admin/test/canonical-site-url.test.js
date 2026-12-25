@@ -1,6 +1,6 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { rewriteSiteUrl, rewriteMenuTree, rewriteGlossaryAsset, rewriteGlossaryArticleLink, plainGlossaryText } = require('../src/lib/canonical-site-url');
+const { rewriteSiteUrl, rewriteMenuTree, rewriteGlossaryAsset, rewriteGlossaryArticleLink, plainGlossaryText, sanitizeGlossaryHtml } = require('../src/lib/canonical-site-url');
 
 test('old .website URLs rewrite to the live .com domain', () => {
   assert.equal(
@@ -63,6 +63,17 @@ test('glossary copy drops auto-link markup and keeps the visible words', () => {
   );
   assert.equal(plainGlossaryText('Speed'), 'Speed');
   assert.equal(plainGlossaryText(''), '');
+});
+
+test('glossary API keeps safe auto-links and drops unsafe markup', () => {
+  assert.equal(
+    sanitizeGlossaryHtml('A Laotian eco-tourism <a href="/company/" class="auto-linked auto-linked-page" data-type="page">company</a> optimizes their <a href="https://wordsthatsells.website/en/resources/glossary/website-seo-fundamentals-2026.html" class="auto-linked auto-linked-glossary" data-type="glossary">website</a>.'),
+    'A Laotian eco-tourism <a href="/company/" class="auto-linked auto-linked-page" data-type="page">company</a> optimizes their <a href="/en/resources/glossary/website-seo-fundamentals-2026.html" class="auto-linked auto-linked-glossary" data-type="glossary">website</a>.'
+  );
+  assert.equal(
+    sanitizeGlossaryHtml('See <a href="javascript:alert(1)">this</a> and <script>alert(1)</script> later.'),
+    'See this and alert(1) later.'
+  );
 });
 
 test('menu trees rewrite nested footer links', () => {

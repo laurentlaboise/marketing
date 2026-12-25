@@ -57,8 +57,8 @@ function rewriteGlossaryArticleLink(link, slug) {
   return rewriteGlossaryAsset(link) || '';
 }
 
-// Glossary cards and the definition panel render plain text. Auto-link
-// markup stored on the term would otherwise appear as raw HTML.
+// Glossary cards and search use plain text. The definition panel renders
+// the stored auto-links, so the public API keeps safe anchors.
 function plainGlossaryText(value) {
   if (value == null) return '';
   return String(value)
@@ -75,10 +75,69 @@ function plainGlossaryText(value) {
     .trim();
 }
 
+function escapeGlossaryHtml(value) {
+  return String(value || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function safeGlossaryHref(href) {
+  const rewritten = rewriteSiteUrl(String(href || '').trim());
+  if (!rewritten) return '';
+  if (rewritten.startsWith('/') && !rewritten.startsWith('//')) return rewritten;
+  try {
+    const parsed = new URL(rewritten, 'https://wordsthatsells.com');
+    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return '';
+    if (parsed.hostname === 'wordsthatsells.com' || parsed.hostname === 'www.wordsthatsells.com') {
+      return parsed.pathname + parsed.search + parsed.hash;
+    }
+  } catch (_) {}
+  return '';
+}
+
+function glossaryFragmentText(value) {
+  const str = String(value || '');
+  if (!str) return '';
+  const leading = /^\s/.test(str) ? ' ' : '';
+  const trailing = /\s$/.test(str) ? ' ' : '';
+  const core = plainGlossaryText(str);
+  if (!core) return leading || trailing ? ' ' : '';
+  return leading + core + trailing;
+}
+
+function sanitizeGlossaryHtml(value) {
+  const src = String(value || '');
+  if (!src) return '';
+  const anchorRe = /<a\b([^>]*)>([\s\S]*?)<\/a>/gi;
+  let out = '';
+  let last = 0;
+  let match;
+  while ((match = anchorRe.exec(src))) {
+    out += escapeGlossaryHtml(glossaryFragmentText(src.slice(last, match.index)));
+    const attrs = match[1] || '';
+    const hrefMatch = attrs.match(/\bhref\s*=\s*("([^"]*)"|'([^']*)'|([^\s>]+))/i);
+    const href = safeGlossaryHref(hrefMatch ? (hrefMatch[2] || hrefMatch[3] || hrefMatch[4] || '') : '');
+    const label = plainGlossaryText(match[2]);
+    const typeMatch = attrs.match(/\bdata-type\s*=\s*("([^"]*)"|'([^']*)')/i);
+    const type = typeMatch ? String(typeMatch[2] || typeMatch[3] || '').replace(/[^a-z0-9_-]/gi, '') : '';
+    if (href && label) {
+      out += `<a href="${escapeGlossaryHtml(href)}" class="auto-linked${type ? ` auto-linked-${type}` : ''}"${type ? ` data-type="${escapeGlossaryHtml(type)}"` : ''}>${escapeGlossaryHtml(label)}</a>`;
+    } else {
+      out += escapeGlossaryHtml(label);
+    }
+    last = match.index + match[0].length;
+  }
+  out += escapeGlossaryHtml(glossaryFragmentText(src.slice(last)));
+  return out;
+}
+
 module.exports = {
   rewriteSiteUrl,
   rewriteMenuTree,
   rewriteGlossaryAsset,
   rewriteGlossaryArticleLink,
   plainGlossaryText,
+  sanitizeGlossaryHtml,
 };
