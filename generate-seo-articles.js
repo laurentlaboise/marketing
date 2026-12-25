@@ -215,19 +215,44 @@ function generateAudioWidgetHTML(article) {
 /**
  * Resolve social metadata with fallback chain
  */
+function shareImageUrl(url) {
+  if (!url) return '';
+  let out = String(url).trim();
+  const imagesAt = out.indexOf('/images/');
+  if (imagesAt !== -1) {
+    out = 'https://wordsthatsells.com/images/' + out.slice(imagesAt + '/images/'.length).split('?')[0];
+  }
+  if (/\.webp$/i.test(out)) out = out.replace(/\.webp$/i, '.jpg');
+  return out;
+}
+
+function ensureShareJpeg(url) {
+  const share = shareImageUrl(url);
+  if (!/\.jpg$/i.test(share)) return share || url;
+  const rel = share.replace('https://wordsthatsells.com/', '');
+  const jpgPath = path.join(__dirname, rel);
+  const webpPath = jpgPath.replace(/\.jpg$/i, '.webp');
+  if (!fs.existsSync(jpgPath) && fs.existsSync(webpPath)) {
+    require('child_process').execFileSync('sips', ['-s', 'format', 'jpeg', webpPath, '--out', jpgPath]);
+  }
+  return fs.existsSync(jpgPath) ? share : (url || share);
+}
+
 function resolveSocialMeta(article) {
   const sm = article.social_meta || {};
   const defaultImage = 'https://wordsthatsells.com/images/default-blog.jpg';
+  const sourceImage = sm.og_image || article.featured_image_url || defaultImage;
+  const shareImage = ensureShareJpeg(sourceImage);
 
   return {
     ogTitle: sm.og_title || article.title,
     ogDescription: sm.og_description || article.description || article.title,
-    ogImage: sm.og_image || article.featured_image_url || defaultImage,
+    ogImage: shareImage,
     ogType: sm.og_type || 'article',
     twitterCard: sm.twitter_card || 'summary_large_image',
     twitterTitle: sm.twitter_title || sm.og_title || article.title,
     twitterDescription: sm.twitter_description || sm.og_description || article.description || article.title,
-    twitterImage: sm.twitter_image || sm.og_image || article.featured_image_url || defaultImage,
+    twitterImage: ensureShareJpeg(sm.twitter_image || sm.og_image || article.featured_image_url || defaultImage),
     twitterSite: sm.twitter_site || '',
     twitterCreator: sm.twitter_creator || '',
     canonicalUrl: sm.canonical_url || '',
@@ -567,8 +592,10 @@ function generateArticleHTML(article) {
     <meta property="og:title" content="${escapeHtml(social.ogTitle)}">
     <meta property="og:description" content="${escapeHtml(social.ogDescription)}">
     <meta property="og:image" content="${social.ogImage}">
+    <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
+    <link rel="stylesheet" href="/css/share-dock.css?v=20261225share">
     <meta property="og:url" content="${articleUrl}">
     <meta property="article:published_time" content="${formatSchemaDate(article.published_at || article.created_at)}">
     ${article.updated_at ? `<meta property="article:modified_time" content="${formatSchemaDate(article.updated_at)}">` : ''}
@@ -777,53 +804,6 @@ ${JSON.stringify(faqSchema, null, 2)}
             color: var(--color-accent-magenta);
         }
 
-        .share-buttons {
-            display: flex;
-            flex-wrap: wrap;
-            gap: var(--spacing-sm);
-            margin-top: var(--spacing-2xl);
-            padding-top: var(--spacing-xl);
-            border-top: 1px solid var(--color-border);
-            justify-content: center;
-        }
-
-        .share-buttons a {
-            background-color: #e5e7eb;
-            color: #4e555b;
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.2s;
-            text-decoration: none;
-        }
-
-        .share-buttons a:hover {
-            color: var(--color-white);
-        }
-
-        .share-buttons .share-x:hover {
-            background-color: #000000;
-        }
-
-        .share-buttons .share-linkedin:hover {
-            background-color: #0077b5;
-        }
-
-        .share-buttons .share-facebook:hover {
-            background-color: #3b5998;
-        }
-
-        .share-buttons .share-whatsapp:hover {
-            background-color: #25d366;
-        }
-
-        .share-buttons .share-copy:hover {
-            background-color: var(--color-primary-base);
-        }
-
         .back-to-top {
             position: fixed;
             bottom: 20px;
@@ -1027,23 +1007,6 @@ ${JSON.stringify(faqSchema, null, 2)}
                 ${bodyWithAnchors.html}
             </div>
 
-            <div class="share-buttons">
-                <a href="#" class="share-btn share-x" data-platform="x" title="Share on X (Twitter)">
-                    <i class="fab fa-twitter"></i>
-                </a>
-                <a href="#" class="share-btn share-linkedin" data-platform="linkedin" title="Share on LinkedIn">
-                    <i class="fab fa-linkedin-in"></i>
-                </a>
-                <a href="#" class="share-btn share-facebook" data-platform="facebook" title="Share on Facebook">
-                    <i class="fab fa-facebook-f"></i>
-                </a>
-                <a href="#" class="share-btn share-whatsapp" data-platform="whatsapp" title="Share on WhatsApp">
-                    <i class="fab fa-whatsapp"></i>
-                </a>
-                <a href="#" class="share-btn share-copy" data-platform="copy" title="Copy Link">
-                    <i class="fas fa-link"></i>
-                </a>
-            </div>
         </article>
         ${sidebarHTML}
         </div>
@@ -1055,90 +1018,8 @@ ${JSON.stringify(faqSchema, null, 2)}
     </a>
 
     <script defer src="/js/services/article-sidebar.js"></script>
+    <script src="/js/share-dock.js?v=20261225share" defer></script>
     <script>
-        // Article data for sharing (uses social preview metadata from CMS)
-        const ARTICLE_URL = '${canonicalUrl}';
-        const ARTICLE_TITLE = ${JSON.stringify(social.ogTitle)};
-        const ARTICLE_DESCRIPTION = ${JSON.stringify(social.ogDescription)};
-        const ARTICLE_IMAGE = '${social.ogImage}';
-        const TWITTER_TITLE = ${JSON.stringify(social.twitterTitle)};
-        const TWITTER_DESCRIPTION = ${JSON.stringify(social.twitterDescription)};
-
-        // Share functions
-        function sharePost(platform, title, url, description, imageUrl) {
-            let shareUrl = '';
-            const encodedTitle = encodeURIComponent(title);
-            const encodedUrl = encodeURIComponent(url);
-            const encodedDescription = encodeURIComponent(description || title);
-            const shareText = title + (description ? ' - ' + description : '');
-            const encodedShareText = encodeURIComponent(shareText);
-
-            switch (platform) {
-                case 'x':
-                    shareUrl = 'https://twitter.com/intent/tweet?text=' + encodedShareText + '&url=' + encodedUrl;
-                    break;
-                case 'linkedin':
-                    shareUrl = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodedUrl;
-                    break;
-                case 'facebook':
-                    shareUrl = 'https://www.facebook.com/sharer/sharer.php?u=' + encodedUrl;
-                    break;
-                case 'whatsapp':
-                    shareUrl = 'https://api.whatsapp.com/send?text=' + encodedShareText + '%20' + encodedUrl;
-                    break;
-                case 'copy':
-                    copyLink(url);
-                    return;
-            }
-
-            if (shareUrl) {
-                window.open(shareUrl, '_blank', 'width=600,height=400');
-            }
-        }
-
-        function copyLink(url) {
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(url).then(function() {
-                    alert('Link copied to clipboard!');
-                }).catch(function(err) {
-                    fallbackCopyLink(url);
-                });
-            } else {
-                fallbackCopyLink(url);
-            }
-        }
-
-        function fallbackCopyLink(url) {
-            const tempInput = document.createElement('input');
-            tempInput.value = url;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            try {
-                document.execCommand('copy');
-                alert('Link copied to clipboard!');
-            } catch (err) {
-                alert('Failed to copy link. Please copy it manually: ' + url);
-            }
-            document.body.removeChild(tempInput);
-        }
-
-        // Initialize share buttons with platform-specific social metadata
-        document.addEventListener('DOMContentLoaded', function() {
-            const shareButtons = document.querySelectorAll('.share-btn');
-            shareButtons.forEach(function(btn) {
-                btn.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    const platform = btn.dataset.platform;
-                    if (platform === 'x') {
-                        // Use Twitter-specific title/desc
-                        sharePost(platform, TWITTER_TITLE, ARTICLE_URL, TWITTER_DESCRIPTION, ARTICLE_IMAGE);
-                    } else {
-                        sharePost(platform, ARTICLE_TITLE, ARTICLE_URL, ARTICLE_DESCRIPTION, ARTICLE_IMAGE);
-                    }
-                });
-            });
-        });
-
         // Back to top button
         function initBackToTop() {
             const backToTopButton = document.querySelector('.back-to-top');
@@ -1240,12 +1121,16 @@ ${JSON.stringify(faqSchema, null, 2)}
                 gtag('event', 'internal_link_click', { link_url: el.getAttribute('href') || '', link_type: el.getAttribute('data-type') || '' });
             } else if ((el = e.target.closest('a[href]'))) {
                 var href = el.getAttribute('href') || '';
-                if (/^https?:\\/\\//i.test(href) && href.indexOf('wordsthatsells.com') === -1) {
-                    gtag('event', 'outbound_click', { link_url: href });
-                }
+                try {
+                    var outbound = new URL(href, window.location.origin);
+                    if ((outbound.protocol === 'http:' || outbound.protocol === 'https:') && outbound.hostname !== 'wordsthatsells.com' && outbound.hostname !== 'www.wordsthatsells.com') {
+                        gtag('event', 'outbound_click', { link_url: href });
+                    }
+                } catch (err) {}
             }
         }, true);
     </script>
+    <script src="/js/services/footer-loader.js"></script>
 </body>
 </html>`;
 }
@@ -1277,7 +1162,9 @@ async function generateArticle(article) {
     return null;
   }
 
-  const html = generateArticleHTML(article);
+  const html = generateArticleHTML(article)
+    .replace(/https:\/\/wordsthatsells\.website\//g, 'https://wordsthatsells.com/')
+    .replace(/https:\/\/cdn\.jsdelivr\.net\/gh\/laurentlaboise\/marketing@main\/images\//g, 'https://wordsthatsells.com/images/');
   const filename = `${article.slug}.html`;
   const filepath = path.join(OUTPUT_DIR, filename);
   const rel = path.join('en', 'articles', filename).split(path.sep).join('/');

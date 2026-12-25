@@ -11,7 +11,7 @@ import json
 import re
 from datetime import date
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 SEED = json.loads((ROOT / "wts-admin/database/glossary_seed_data.json").read_text())
@@ -204,10 +204,17 @@ def build_article(t: dict, filename: str) -> str:
     img_w = img_seo.get("width") or 1200
     img_h = img_seo.get("height") or 630
     og_image_tag = ""
+    share_img = img
     if img:
-        og_image_tag = f'''<meta property="og:image" content="{esc(img)}">
+        share_name = img.rsplit("/", 1)[-1]
+        if share_name.lower().endswith(".webp"):
+            share_img = "https://wordsthatsells.com/images/" + share_name[:-5] + ".jpg"
+        elif urlparse(img).hostname == "cdn.jsdelivr.net":
+            share_img = "https://wordsthatsells.com/images/" + share_name
+        og_image_tag = f'''<meta property="og:image" content="{esc(share_img)}">
+    <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:alt" content="{esc(img_alt)}">
-    <meta name="twitter:image" content="{esc(img)}">
+    <meta name="twitter:image" content="{esc(share_img)}">
     <meta name="twitter:image:alt" content="{esc(img_alt)}">'''
     img_block = ""
     if img:
