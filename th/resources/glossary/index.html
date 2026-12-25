@@ -1753,7 +1753,7 @@ src="https://www.facebook.com/tr?id=870830501505334&ev=PageView&noscript=1"
           <li><a href="/th/resources/glossary/page-content-optimization-2026.html">เนื้อหาของหน้า (Page Content)</a></li>
           <li><a href="/th/resources/glossary/page-title-optimization-2026.html">Page Title (ชื่อหน้าเว็บ)</a></li>
           <li><a href="/th/resources/glossary/paid-listings-vs-organic-2026.html">รายการแบบเสียเงิน (Paid Listing)</a></li>
-          <li><a href="/th/resources/glossary/onpage-optimization-checklist-2026.html">Progressive Web Apps (PWA)</a></li>
+          <li><a href="/th/resources/glossary/progressive-web-apps.html">Progressive Web Apps (PWA)</a></li>
           <li><a href="/th/resources/glossary/seo-ranking-factors-2026.html">ปัจจัยการจัดอันดับ (Ranking Factor)</a></li>
           <li><a href="/th/resources/glossary/finding-seo-ranking-opportunities-2026.html">โอกาสในการจัดอันดับ (Ranking Opportunities)</a></li>
           <li><a href="/th/resources/glossary/tracking-seo-rankings-2026.html">อันดับ (Rankings)</a></li>
@@ -1772,7 +1772,7 @@ src="https://www.facebook.com/tr?id=870830501505334&ev=PageView&noscript=1"
           <li><a href="/th/resources/glossary/seo-visibility-metrics-2026.html">การมองเห็น SEO (SEO Visibility)</a></li>
           <li><a href="/th/resources/glossary/sitemap-xml-best-practices-2026.html">Sitemap.xml</a></li>
           <li><a href="/th/resources/glossary/ssl-encryption-for-seo-2026.html">การเข้ารหัส SSL (SSL Encryption)</a></li>
-          <li><a href="/th/resources/glossary/rich-snippets-with-structured-data-2026.html">ข้อมูลที่มีโครงสร้าง (Structured Data)</a></li>
+          <li><a href="/th/resources/glossary/structured-data-implementation-2026.html">ข้อมูลที่มีโครงสร้าง (Structured Data)</a></li>
           <li><a href="/th/resources/glossary/topic-explorer-tools-for-seo-2026.html">เครื่องมือสำรวจหัวข้อ (Topic Explorer)</a></li>
           <li><a href="/th/resources/glossary/topical-relevance-and-authority-2026.html">ความเกี่ยวข้องเชิงเนื้อหา (Topical Relevance)</a></li>
           <li><a href="/th/resources/glossary/universal-search-optimization-2026.html">Universal Search (การค้นหาแบบสากล)</a></li>
@@ -2121,6 +2121,24 @@ src="https://www.facebook.com/tr?id=870830501505334&ev=PageView&noscript=1"
         let groupedTerms = {};
 
         // Fetch glossary data from backend API
+        function canonicalGlossaryUrl(value) {
+            if (!value) return '';
+            var next = String(value).replace(/^https?:\/\/(?:www\.)?wordsthatsells\.website/i, 'https://wordsthatsells.com');
+            var hosted = next.match(/^https:\/\/cdn\.jsdelivr\.net\/gh\/laurentlaboise\/marketing@[^/]+\/(images\/[^?#]+)/i);
+            return hosted ? ('https://wordsthatsells.com/' + hosted[1]) : next;
+        }
+
+        function canonicalArticleLink(item) {
+            if (item.slug === 'progressive-web-apps' || item.term === 'Progressive Web Apps (PWA)') {
+                return 'https://wordsthatsells.com/th/resources/glossary/progressive-web-apps.html';
+            }
+            if (item.slug === 'structured-data-implementation-2026' || item.slug === 'structured-data' || item.term === 'Structured Data') {
+                return 'https://wordsthatsells.com/th/resources/glossary/structured-data-implementation-2026.html';
+            }
+            var link = canonicalGlossaryUrl(item.article_link || '');
+            return link.replace('/en/resources/glossary/', '/th/resources/glossary/');
+        }
+
         async function fetchอภิธานศัพท์() {
             try {
                 const response = await fetch(`${API_BASE_URL}/glossary`);
@@ -2137,11 +2155,11 @@ src="https://www.facebook.com/tr?id=870830501505334&ev=PageView&noscript=1"
                         paragraph: item.definition || '',
                         bullets: Array.isArray(item.bullets) ? item.bullets : [],
                         example: item.example || '',
-                        video_url: item.video_url || '',
-                        featured_image: item.featured_image || '',
-                        article_link: item.article_link || '',
+                        video_url: canonicalGlossaryUrl(item.video_url || ''),
+                        featured_image: canonicalGlossaryUrl(item.featured_image || ''),
+                        article_link: canonicalArticleLink(item),
                         // Image Library SEO (alt/title/dimensions) from admin gallery
-                        image_seo: item.image_seo || null
+                        image_seo: item.image_seo ? Object.assign({}, item.image_seo, { url: canonicalGlossaryUrl(item.image_seo.url || item.featured_image || '') }) : null
                     },
                     related_terms: item.related_terms || [],
                     letter: item.letter || item.term.charAt(0).toUpperCase()

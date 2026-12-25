@@ -1750,7 +1750,7 @@ src="https://www.facebook.com/tr?id=870830501505334&ev=PageView&noscript=1"
           <li><a href="/en/resources/glossary/page-content-optimization-2026.html">Page Content</a></li>
           <li><a href="/en/resources/glossary/page-title-optimization-2026.html">Page Title</a></li>
           <li><a href="/en/resources/glossary/paid-listings-vs-organic-2026.html">Paid Listing</a></li>
-          <li><a href="/en/resources/glossary/onpage-optimization-checklist-2026.html">Progressive Web Apps (PWA)</a></li>
+          <li><a href="/en/resources/glossary/progressive-web-apps.html">Progressive Web Apps (PWA)</a></li>
           <li><a href="/en/resources/glossary/seo-ranking-factors-2026.html">Ranking Factor</a></li>
           <li><a href="/en/resources/glossary/finding-seo-ranking-opportunities-2026.html">Ranking Opportunities</a></li>
           <li><a href="/en/resources/glossary/tracking-seo-rankings-2026.html">Rankings</a></li>
@@ -1769,7 +1769,7 @@ src="https://www.facebook.com/tr?id=870830501505334&ev=PageView&noscript=1"
           <li><a href="/en/resources/glossary/seo-visibility-metrics-2026.html">SEO Visibility</a></li>
           <li><a href="/en/resources/glossary/sitemap-xml-best-practices-2026.html">Sitemap.xml</a></li>
           <li><a href="/en/resources/glossary/ssl-encryption-for-seo-2026.html">SSL Encryption</a></li>
-          <li><a href="/en/resources/glossary/rich-snippets-with-structured-data-2026.html">Structured Data</a></li>
+          <li><a href="/en/resources/glossary/structured-data-implementation-2026.html">Structured Data</a></li>
           <li><a href="/en/resources/glossary/topic-explorer-tools-for-seo-2026.html">Topic Explorer</a></li>
           <li><a href="/en/resources/glossary/topical-relevance-and-authority-2026.html">Topical Relevance</a></li>
           <li><a href="/en/resources/glossary/universal-search-optimization-2026.html">Universal Search</a></li>
@@ -2117,6 +2117,23 @@ src="https://www.facebook.com/tr?id=870830501505334&ev=PageView&noscript=1"
         let categories = [];
         let groupedTerms = {};
 
+        function canonicalGlossaryUrl(value) {
+            if (!value) return '';
+            var next = String(value).replace(/^https?:\/\/(?:www\.)?wordsthatsells\.website/i, 'https://wordsthatsells.com');
+            var hosted = next.match(/^https:\/\/cdn\.jsdelivr\.net\/gh\/laurentlaboise\/marketing@[^/]+\/(images\/[^?#]+)/i);
+            return hosted ? ('https://wordsthatsells.com/' + hosted[1]) : next;
+        }
+
+        function canonicalArticleLink(item) {
+            if (item.slug === 'progressive-web-apps' || item.term === 'Progressive Web Apps (PWA)') {
+                return 'https://wordsthatsells.com/en/resources/glossary/progressive-web-apps.html';
+            }
+            if (item.slug === 'structured-data-implementation-2026' || item.slug === 'structured-data' || item.term === 'Structured Data') {
+                return 'https://wordsthatsells.com/en/resources/glossary/structured-data-implementation-2026.html';
+            }
+            return canonicalGlossaryUrl(item.article_link || '');
+        }
+
         // Fetch glossary data from backend API
         async function fetchGlossary() {
             try {
@@ -2134,11 +2151,11 @@ src="https://www.facebook.com/tr?id=870830501505334&ev=PageView&noscript=1"
                         paragraph: item.definition || '',
                         bullets: Array.isArray(item.bullets) ? item.bullets : [],
                         example: item.example || '',
-                        video_url: item.video_url || '',
-                        featured_image: item.featured_image || '',
-                        article_link: item.article_link || '',
+                        video_url: canonicalGlossaryUrl(item.video_url || ''),
+                        featured_image: canonicalGlossaryUrl(item.featured_image || ''),
+                        article_link: canonicalArticleLink(item),
                         // Image Library SEO (alt/title/dimensions) from admin gallery
-                        image_seo: item.image_seo || null
+                        image_seo: item.image_seo ? Object.assign({}, item.image_seo, { url: canonicalGlossaryUrl(item.image_seo.url || item.featured_image || '') }) : null
                     },
                     related_terms: item.related_terms || [],
                     letter: item.letter || item.term.charAt(0).toUpperCase()

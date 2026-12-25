@@ -448,9 +448,9 @@
   <url>
     <loc>https://wordsthatsells.com/en/resources/glossary/onpage-optimization-checklist-2026.html</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/progressive-web-apps.webp</image:loc>
-      <image:title>Progressive Web Apps (PWA)</image:title>
-      <image:caption>Progressive Web Apps (PWA) — SEO glossary illustration for Southeast Asia marketers</image:caption>
+      <image:loc>https://wordsthatsells.com/images/onpage-optimization.webp</image:loc>
+      <image:title>Onpage Optimization</image:title>
+      <image:caption>Onpage Optimization — SEO glossary illustration for Southeast Asia marketers</image:caption>
     </image:image>
   </url>
   <url>
@@ -486,11 +486,19 @@
     </image:image>
   </url>
   <url>
+    <loc>https://wordsthatsells.com/en/resources/glossary/progressive-web-apps.html</loc>
+    <image:image>
+      <image:loc>https://wordsthatsells.com/images/progressive-web-apps.webp</image:loc>
+      <image:title>Progressive Web Apps (PWA)</image:title>
+      <image:caption>Progressive Web Apps (PWA) — SEO glossary illustration for Southeast Asia marketers</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://wordsthatsells.com/en/resources/glossary/rich-snippets-with-structured-data-2026.html</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/structured-data.webp</image:loc>
-      <image:title>Structured Data</image:title>
-      <image:caption>Structured Data — SEO glossary illustration for Southeast Asia marketers</image:caption>
+      <image:loc>https://wordsthatsells.com/images/rich-snippets.webp</image:loc>
+      <image:title>Rich Snippets</image:title>
+      <image:caption>Rich Snippets — SEO glossary illustration for Southeast Asia marketers</image:caption>
     </image:image>
   </url>
   <url>
@@ -651,6 +659,14 @@
       <image:loc>https://wordsthatsells.com/images/ssl-encryption.webp</image:loc>
       <image:title>SSL Encryption</image:title>
       <image:caption>SSL Encryption — SEO glossary illustration for Southeast Asia marketers</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://wordsthatsells.com/en/resources/glossary/structured-data-implementation-2026.html</loc>
+    <image:image>
+      <image:loc>https://wordsthatsells.com/images/structured-data.webp</image:loc>
+      <image:title>Structured Data</image:title>
+      <image:caption>Structured Data — SEO glossary illustration for Southeast Asia marketers</image:caption>
     </image:image>
   </url>
   <url>

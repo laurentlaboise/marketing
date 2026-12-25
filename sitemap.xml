@@ -8172,9 +8172,9 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://wordsthatsells.com/fr/resources/glossary/onpage-optimization-checklist-2026.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://wordsthatsells.com/en/resources/glossary/onpage-optimization-checklist-2026.html" />
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/progressive-web-apps.webp</image:loc>
-      <image:title>Progressive Web Apps (PWA)</image:title>
-      <image:caption>Progressive Web Apps (PWA) — SEO glossary illustration for Southeast Asia marketers</image:caption>
+      <image:loc>https://wordsthatsells.com/images/onpage-optimization.webp</image:loc>
+      <image:title>Onpage Optimization</image:title>
+      <image:caption>Onpage Optimization — SEO glossary illustration for Southeast Asia marketers</image:caption>
     </image:image>
   </url>
   <url>
@@ -8338,6 +8338,41 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://wordsthatsells.com/en/resources/glossary/paid-listings-vs-organic-2026.html" />
   </url>
   <url>
+    <loc>https://wordsthatsells.com/en/resources/glossary/progressive-web-apps.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wordsthatsells.com/en/resources/glossary/progressive-web-apps.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://wordsthatsells.com/th/resources/glossary/progressive-web-apps.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://wordsthatsells.com/fr/resources/glossary/progressive-web-apps.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wordsthatsells.com/en/resources/glossary/progressive-web-apps.html" />
+    <image:image>
+      <image:loc>https://wordsthatsells.com/images/progressive-web-apps.webp</image:loc>
+      <image:title>Progressive Web Apps (PWA)</image:title>
+      <image:caption>Progressive Web Apps (PWA) — SEO glossary illustration for Southeast Asia marketers</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://wordsthatsells.com/th/resources/glossary/progressive-web-apps.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wordsthatsells.com/en/resources/glossary/progressive-web-apps.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://wordsthatsells.com/th/resources/glossary/progressive-web-apps.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://wordsthatsells.com/fr/resources/glossary/progressive-web-apps.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wordsthatsells.com/en/resources/glossary/progressive-web-apps.html" />
+  </url>
+  <url>
+    <loc>https://wordsthatsells.com/fr/resources/glossary/progressive-web-apps.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wordsthatsells.com/en/resources/glossary/progressive-web-apps.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://wordsthatsells.com/th/resources/glossary/progressive-web-apps.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://wordsthatsells.com/fr/resources/glossary/progressive-web-apps.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wordsthatsells.com/en/resources/glossary/progressive-web-apps.html" />
+  </url>
+  <url>
     <loc>https://wordsthatsells.com/en/resources/glossary/rich-snippets-with-structured-data-2026.html</loc>
     <lastmod>2026-09-09</lastmod>
     <changefreq>monthly</changefreq>
@@ -8347,9 +8382,9 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://wordsthatsells.com/fr/resources/glossary/rich-snippets-with-structured-data-2026.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://wordsthatsells.com/en/resources/glossary/rich-snippets-with-structured-data-2026.html" />
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/structured-data.webp</image:loc>
-      <image:title>Structured Data</image:title>
-      <image:caption>Structured Data — SEO glossary illustration for Southeast Asia marketers</image:caption>
+      <image:loc>https://wordsthatsells.com/images/rich-snippets.webp</image:loc>
+      <image:title>Rich Snippets</image:title>
+      <image:caption>Rich Snippets — SEO glossary illustration for Southeast Asia marketers</image:caption>
     </image:image>
   </url>
   <url>
@@ -9071,6 +9106,41 @@
     <xhtml:link rel="alternate" hreflang="th" href="https://wordsthatsells.com/th/resources/glossary/ssl-encryption-for-seo-2026.html" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://wordsthatsells.com/fr/resources/glossary/ssl-encryption-for-seo-2026.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://wordsthatsells.com/en/resources/glossary/ssl-encryption-for-seo-2026.html" />
+  </url>
+  <url>
+    <loc>https://wordsthatsells.com/en/resources/glossary/structured-data-implementation-2026.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wordsthatsells.com/en/resources/glossary/structured-data-implementation-2026.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://wordsthatsells.com/th/resources/glossary/structured-data-implementation-2026.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://wordsthatsells.com/fr/resources/glossary/structured-data-implementation-2026.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wordsthatsells.com/en/resources/glossary/structured-data-implementation-2026.html" />
+    <image:image>
+      <image:loc>https://wordsthatsells.com/images/structured-data.webp</image:loc>
+      <image:title>Structured Data</image:title>
+      <image:caption>Structured Data — SEO glossary illustration for Southeast Asia marketers</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://wordsthatsells.com/th/resources/glossary/structured-data-implementation-2026.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wordsthatsells.com/en/resources/glossary/structured-data-implementation-2026.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://wordsthatsells.com/th/resources/glossary/structured-data-implementation-2026.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://wordsthatsells.com/fr/resources/glossary/structured-data-implementation-2026.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wordsthatsells.com/en/resources/glossary/structured-data-implementation-2026.html" />
+  </url>
+  <url>
+    <loc>https://wordsthatsells.com/fr/resources/glossary/structured-data-implementation-2026.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wordsthatsells.com/en/resources/glossary/structured-data-implementation-2026.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://wordsthatsells.com/th/resources/glossary/structured-data-implementation-2026.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://wordsthatsells.com/fr/resources/glossary/structured-data-implementation-2026.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wordsthatsells.com/en/resources/glossary/structured-data-implementation-2026.html" />
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/glossary/topic-explorer-tools-for-seo-2026.html</loc>
