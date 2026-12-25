@@ -1,6 +1,6 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { rewriteSiteUrl, rewriteMenuTree, rewriteGlossaryAsset, rewriteGlossaryArticleLink } = require('../src/lib/canonical-site-url');
+const { rewriteSiteUrl, rewriteMenuTree, rewriteGlossaryAsset, rewriteGlossaryArticleLink, plainGlossaryText } = require('../src/lib/canonical-site-url');
 
 test('old .website URLs rewrite to the live .com domain', () => {
   assert.equal(
@@ -54,6 +54,15 @@ test('glossary article links leave .website and land on the term page', () => {
     rewriteGlossaryAsset('https://wordsthatsells.website/images/backlinks-seo-link-building-guide.webp'),
     'https://wordsthatsells.com/images/backlinks-seo-link-building-guide.webp'
   );
+});
+
+test('glossary copy drops auto-link markup and keeps the visible words', () => {
+  assert.equal(
+    plainGlossaryText('fast-loading mobile <a href="/en/resources/glossary/optimizing-web-pages-for-seo-2026.html" class="auto-linked auto-linked-glossary">web pages</a>, enhancing mobile SEO'),
+    'fast-loading mobile web pages, enhancing mobile SEO'
+  );
+  assert.equal(plainGlossaryText('Speed'), 'Speed');
+  assert.equal(plainGlossaryText(''), '');
 });
 
 test('menu trees rewrite nested footer links', () => {
