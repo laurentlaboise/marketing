@@ -2179,7 +2179,6 @@ src="https://www.facebook.com/tr?id=870830501505334&ev=PageView&noscript=1"
         function glossarySafeHtml(value) {
             var raw = String(value || '');
             if (!raw) return '';
-            if (raw.indexOf('<') === -1) return glossaryEscape(raw);
             var doc = new DOMParser().parseFromString('<div>' + raw + '</div>', 'text/html');
             var root = doc.body && doc.body.firstChild;
             if (!root) return glossaryEscape(glossaryPlainText(raw));
