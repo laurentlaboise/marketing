@@ -186,6 +186,32 @@ transition: var(--transition-medium);
 a:hover {
 color: var(--color-accent-magenta);
 }
+.cta-box {
+background: var(--color-accent-magenta) !important;
+color: #fff !important;
+}
+.cta-box h2,
+.cta-box h3,
+.cta-box p,
+.cta-box li {
+color: #fff !important;
+}
+.cta-box a,
+.cta-box a:hover {
+color: #fff !important;
+}
+.cta-box a[style*="background:#fff"],
+.cta-box a[style*="background: #fff"],
+.cta-box a[style*="background:#ffffff"],
+.cta-box a[style*="background: #ffffff"] {
+background: #fff !important;
+color: #122a3f !important;
+}
+.cta-box a[style*="background:#d62b83"],
+.cta-box a[style*="background: #d62b83"] {
+background: #fff !important;
+color: #d62b83 !important;
+}
 ul {
 list-style-position: inside;
 }
