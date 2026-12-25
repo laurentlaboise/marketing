@@ -57,9 +57,28 @@ function rewriteGlossaryArticleLink(link, slug) {
   return rewriteGlossaryAsset(link) || '';
 }
 
+// Glossary cards and the definition panel render plain text. Auto-link
+// markup stored on the term would otherwise appear as raw HTML.
+function plainGlossaryText(value) {
+  if (value == null) return '';
+  return String(value)
+    .replace(/<a\b[^>]*>/gi, '')
+    .replace(/<\/a>/gi, '')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;/gi, "'")
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 module.exports = {
   rewriteSiteUrl,
   rewriteMenuTree,
   rewriteGlossaryAsset,
   rewriteGlossaryArticleLink,
+  plainGlossaryText,
 };

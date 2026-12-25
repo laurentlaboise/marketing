@@ -3,7 +3,7 @@ const db = require('../../database/db');
 const rateLimit = require('express-rate-limit');
 const { isOriginAllowed } = require('../utils/origins');
 const { notifyFormSubmission } = require('../utils/mailer');
-const { rewriteSiteUrl, rewriteMenuTree, rewriteGlossaryAsset, rewriteGlossaryArticleLink } = require('../lib/canonical-site-url');
+const { rewriteSiteUrl, rewriteMenuTree, rewriteGlossaryAsset, rewriteGlossaryArticleLink, plainGlossaryText } = require('../lib/canonical-site-url');
 const { importSubmissionAsLead } = require('../lib/lead-import');
 const { normalizeTiers, normalizePriceOptions } = require('../utils/pricing');
 // Teasers saved before the CTA button was dropped still carry it in the
@@ -304,13 +304,13 @@ router.get('/glossary', async (req, res) => {
         id: item.id,
         term: item.term,
         slug: item.slug || '',
-        definition: item.definition,
+        definition: plainGlossaryText(item.definition),
         category: item.category,
         categories: item.categories || [],
         related_terms: item.related_terms || [],
         letter: item.letter,
-        bullets: item.bullets || [],
-        example: item.example || '',
+        bullets: (item.bullets || []).map((bullet) => plainGlossaryText(bullet)),
+        example: plainGlossaryText(item.example || ''),
         video_url: rewriteGlossaryAsset(item.video_url || '') || '',
         featured_image: featured,
         article_link: rewriteGlossaryArticleLink(item.article_link || '', item.slug),
@@ -344,13 +344,13 @@ router.get('/glossary', async (req, res) => {
         id: item.id,
         term: item.term,
         slug: item.slug || '',
-        definition: item.definition,
+        definition: plainGlossaryText(item.definition),
         category: item.category,
         categories: item.categories || [],
         related_terms: item.related_terms || [],
         letter: item.letter,
-        bullets: item.bullets || [],
-        example: item.example || '',
+        bullets: (item.bullets || []).map((bullet) => plainGlossaryText(bullet)),
+        example: plainGlossaryText(item.example || ''),
         video_url: rewriteGlossaryAsset(item.video_url || '') || '',
         featured_image: rewriteGlossaryAsset(item.featured_image || '') || '',
         article_link: rewriteGlossaryArticleLink(item.article_link || '', item.slug),

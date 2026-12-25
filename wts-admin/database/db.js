@@ -2140,7 +2140,7 @@ const db = {
         const seedTerms = require('./glossary_seed_data.json');
         const seedByTerm = new Map(seedTerms.map((term) => [term.term, term]));
         const contentRows = await client.query(
-          `SELECT id, term, bullets, example, video_url, featured_image FROM glossary`
+          `SELECT id, term, bullets, example, video_url, featured_image, categories FROM glossary`
         );
         for (const row of contentRows.rows) {
           const seed = seedByTerm.get(row.term);
@@ -2148,16 +2148,18 @@ const db = {
           const bulletsEmpty = !Array.isArray(row.bullets) || row.bullets.length === 0;
           const exampleEmpty = !row.example;
           const videoEmpty = !row.video_url;
+          const categoriesEmpty = !Array.isArray(row.categories) || row.categories.length === 0;
           const image = rewriteGlossaryAsset(row.featured_image || seed.featured_image) || seed.featured_image || '';
-          if (!bulletsEmpty && !exampleEmpty && !videoEmpty && image === (row.featured_image || '')) continue;
+          if (!bulletsEmpty && !exampleEmpty && !videoEmpty && !categoriesEmpty && image === (row.featured_image || '')) continue;
           await client.query(
             `UPDATE glossary SET
                bullets = CASE WHEN $1 THEN $2::jsonb ELSE bullets END,
                example = CASE WHEN $3 THEN $4 ELSE example END,
                video_url = CASE WHEN $5 THEN $6 ELSE video_url END,
                featured_image = $7,
+               categories = CASE WHEN $8 THEN $9::text[] ELSE categories END,
                updated_at = CURRENT_TIMESTAMP
-             WHERE id = $8`,
+             WHERE id = $10`,
             [
               bulletsEmpty,
               JSON.stringify(seed.bullets || []),
@@ -2166,6 +2168,8 @@ const db = {
               videoEmpty,
               rewriteGlossaryAsset(seed.video_url || '') || seed.video_url || '',
               image || null,
+              categoriesEmpty,
+              seed.categories || [],
               row.id,
             ]
           );
