@@ -41,9 +41,9 @@
   }
 
   function loadJourneyTracker() {
-    if (document.querySelector('script[src="/js/journey-tracker.js"]')) return;
+    if (document.querySelector('script[src^="/js/journey-tracker.js"]')) return;
     var script = document.createElement('script');
-    script.src = '/js/journey-tracker.js';
+    script.src = '/js/journey-tracker.js?v=20261225';
     script.defer = true;
     document.head.appendChild(script);
   }
