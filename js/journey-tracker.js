@@ -76,7 +76,6 @@
   function safeHtml(value) {
     var raw = String(value || '');
     if (!raw) return '';
-    if (raw.indexOf('<') === -1) return escapeHtml(raw);
     var doc = new DOMParser().parseFromString('<div>' + raw + '</div>', 'text/html');
     var root = doc.body && doc.body.firstChild;
     if (!root) return escapeHtml(plainText(raw));
