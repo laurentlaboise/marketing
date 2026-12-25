@@ -52,16 +52,11 @@
   }
 
   function plainText(value) {
-    return String(value || '')
-      .replace(/<[^>]+>/g, '')
-      .replace(/&nbsp;/gi, ' ')
-      .replace(/&amp;/gi, '&')
-      .replace(/&lt;/gi, '<')
-      .replace(/&gt;/gi, '>')
-      .replace(/&quot;/gi, '"')
-      .replace(/&#39;/gi, "'")
-      .replace(/\s+/g, ' ')
-      .trim();
+    var raw = String(value || '');
+    if (!raw) return '';
+    if (raw.indexOf('<') === -1) return raw.replace(/\s+/g, ' ').trim();
+    var parsed = new DOMParser().parseFromString('<div>' + raw + '</div>', 'text/html');
+    return String((parsed.body && parsed.body.textContent) || '').replace(/\s+/g, ' ').trim();
   }
 
   function safeHref(href) {
