@@ -1176,7 +1176,7 @@
     "example": "A leading Indonesian news portal transitioned its mobile website into a Progressive Web App (PWA) to dramatically improve user experience and indirect SEO metrics. The PWA allows users to install a shortcut on their home screen, providing an app-like experience directly through the browser. It features lightning-fast load times, push notifications, and the ability to read articles offline—crucial for users in areas with unstable internet connections. This superior performance significantly reduces bounce rates and increases session duration, sending strong positive user signals to Google, which indirectly boosts their mobile search rankings.",
     "video_url": "https://www.youtube.com/watch?v=Iq3Zl1jMkhk",
     "featured_image": "https://wordsthatsells.com/images/progressive-web-apps.webp",
-    "article_link": "https://wordsthatsells.com/en/resources/glossary/onpage-optimization-checklist-2026.html"
+    "article_link": "https://wordsthatsells.com/en/resources/glossary/progressive-web-apps.html"
   },
   {
     "term": "Ranking Factor",
@@ -1632,7 +1632,7 @@
     "example": "A popular Malaysian cinema chain implements schema markup, a form of structured data, directly into their website's HTML. They tag specific information on their movie pages, such as the film's title, genre, user ratings, and most importantly, the local showtimes. This standardized code helps search engines understand the context of the content perfectly. Consequently, when a user searches for \"movies showing in Kuala Lumpur,\" Google can extract this structured data and display the exact showtimes and ticket links directly in a rich snippet on the search results page, driving immediate ticket sales.",
     "video_url": "https://www.youtube.com/watch?v=jqb29bZIxp0",
     "featured_image": "https://wordsthatsells.com/images/structured-data.webp",
-    "article_link": "https://wordsthatsells.com/en/resources/glossary/rich-snippets-with-structured-data-2026.html"
+    "article_link": "https://wordsthatsells.com/en/resources/glossary/structured-data-implementation-2026.html"
   },
   {
     "term": "Topical Relevance",

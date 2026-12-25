@@ -3,7 +3,7 @@ const db = require('../../database/db');
 const rateLimit = require('express-rate-limit');
 const { isOriginAllowed } = require('../utils/origins');
 const { notifyFormSubmission } = require('../utils/mailer');
-const { rewriteSiteUrl, rewriteMenuTree } = require('../lib/canonical-site-url');
+const { rewriteSiteUrl, rewriteMenuTree, rewriteGlossaryAsset, rewriteGlossaryArticleLink } = require('../lib/canonical-site-url');
 const { importSubmissionAsLead } = require('../lib/lead-import');
 const { normalizeTiers, normalizePriceOptions } = require('../utils/pricing');
 // Teasers saved before the CTA button was dropped still carry it in the
@@ -296,7 +296,7 @@ router.get('/glossary', async (req, res) => {
 
     // Transform for frontend
     const terms = result.rows.map(item => {
-      const featured = item.featured_image || item.image_cdn_url || '';
+      const featured = rewriteGlossaryAsset(item.featured_image || item.image_cdn_url || '') || '';
       const fallbackAlt = item.term
         ? `${item.term} — SEO glossary illustration for Southeast Asia marketers`
         : 'SEO glossary illustration';
@@ -311,9 +311,9 @@ router.get('/glossary', async (req, res) => {
         letter: item.letter,
         bullets: item.bullets || [],
         example: item.example || '',
-        video_url: item.video_url || '',
+        video_url: rewriteGlossaryAsset(item.video_url || '') || '',
         featured_image: featured,
-        article_link: item.article_link || '',
+        article_link: rewriteGlossaryArticleLink(item.article_link || '', item.slug),
         // Connected Image Library SEO (bots + UI)
         image_seo: featured ? {
           url: featured,
@@ -351,11 +351,11 @@ router.get('/glossary', async (req, res) => {
         letter: item.letter,
         bullets: item.bullets || [],
         example: item.example || '',
-        video_url: item.video_url || '',
-        featured_image: item.featured_image || '',
-        article_link: item.article_link || '',
+        video_url: rewriteGlossaryAsset(item.video_url || '') || '',
+        featured_image: rewriteGlossaryAsset(item.featured_image || '') || '',
+        article_link: rewriteGlossaryArticleLink(item.article_link || '', item.slug),
         image_seo: item.featured_image ? {
-          url: item.featured_image,
+          url: rewriteGlossaryAsset(item.featured_image),
           alt: `${item.term} — SEO glossary illustration for Southeast Asia marketers`,
           title: item.term || '',
           description: '',
@@ -665,10 +665,10 @@ router.get('/seo-terms', async (req, res) => {
       related_terms: item.related_terms || [],
       examples: item.examples || '',
       bullets: item.bullets || [],
-      video_url: item.video_url || '',
-      featured_image: item.featured_image || '',
-      article_link: item.article_link || '',
-      glossary_link: item.glossary_link || ''
+      video_url: rewriteGlossaryAsset(item.video_url || '') || '',
+      featured_image: rewriteGlossaryAsset(item.featured_image || '') || '',
+      article_link: rewriteGlossaryArticleLink(item.article_link || '', item.slug),
+      glossary_link: rewriteGlossaryArticleLink(item.glossary_link || '', '')
     }));
     respond(res, terms);
   } catch (error) {

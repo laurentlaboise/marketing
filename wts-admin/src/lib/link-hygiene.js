@@ -13,8 +13,7 @@
 //      /en/resources/glossary/alt-attributes.html 404'd — the real page is
 //      alt-attributes-seo-and-accessibility-2026.html. GLOSSARY_SLUG_MAP is
 //      the reviewed one-to-one reconciliation (every static page claimed
-//      exactly once; only 'progressive-web-apps' has no page and is left
-//      alone). rewriteGlossaryHrefs() repairs already-injected links in any
+//      exactly once). rewriteGlossaryHrefs() repairs already-injected links in any
 //      language mirror; the DB migration applies the same map to
 //      glossary.slug so future links are born correct.
 //

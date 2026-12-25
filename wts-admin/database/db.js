@@ -2102,7 +2102,7 @@ const db = {
       // Idempotent: Instagram handles that contain ".website" are left alone
       // because rewriteSiteUrl only changes the site hostname.
       try {
-        const { rewriteSiteUrl } = require('../src/lib/canonical-site-url');
+        const { rewriteSiteUrl, rewriteGlossaryAsset, rewriteGlossaryArticleLink } = require('../src/lib/canonical-site-url');
         const menuRows = await client.query(`SELECT id, url FROM menu_items WHERE url ILIKE '%wordsthatsells.website%'`);
         for (const row of menuRows.rows) {
           const next = rewriteSiteUrl(row.url);
@@ -2119,6 +2119,76 @@ const db = {
             `UPDATE articles SET published_url = $1, canonical_url = $2, updated_at = CURRENT_TIMESTAMP WHERE id = $3`,
             [rewriteSiteUrl(row.published_url), rewriteSiteUrl(row.canonical_url), row.id]
           );
+        }
+        const glossaryRows = await client.query(
+          `SELECT id, slug, article_link, featured_image, video_url FROM glossary
+           WHERE COALESCE(article_link, '') <> ''
+              OR COALESCE(featured_image, '') <> ''
+              OR COALESCE(video_url, '') <> ''`
+        );
+        for (const row of glossaryRows.rows) {
+          const articleLink = rewriteGlossaryArticleLink(row.article_link, row.slug);
+          const image = rewriteGlossaryAsset(row.featured_image) || '';
+          const video = rewriteGlossaryAsset(row.video_url) || '';
+          if (articleLink !== (row.article_link || '') || image !== (row.featured_image || '') || video !== (row.video_url || '')) {
+            await client.query(
+              `UPDATE glossary SET article_link = $1, featured_image = $2, video_url = $3, updated_at = CURRENT_TIMESTAMP WHERE id = $4`,
+              [articleLink || null, image || null, video || null, row.id]
+            );
+          }
+        }
+        const seedTerms = require('./glossary_seed_data.json');
+        const seedByTerm = new Map(seedTerms.map((term) => [term.term, term]));
+        const contentRows = await client.query(
+          `SELECT id, term, bullets, example, video_url, featured_image FROM glossary`
+        );
+        for (const row of contentRows.rows) {
+          const seed = seedByTerm.get(row.term);
+          if (!seed) continue;
+          const bulletsEmpty = !Array.isArray(row.bullets) || row.bullets.length === 0;
+          const exampleEmpty = !row.example;
+          const videoEmpty = !row.video_url;
+          const image = rewriteGlossaryAsset(row.featured_image || seed.featured_image) || seed.featured_image || '';
+          if (!bulletsEmpty && !exampleEmpty && !videoEmpty && image === (row.featured_image || '')) continue;
+          await client.query(
+            `UPDATE glossary SET
+               bullets = CASE WHEN $1 THEN $2::jsonb ELSE bullets END,
+               example = CASE WHEN $3 THEN $4 ELSE example END,
+               video_url = CASE WHEN $5 THEN $6 ELSE video_url END,
+               featured_image = $7,
+               updated_at = CURRENT_TIMESTAMP
+             WHERE id = $8`,
+            [
+              bulletsEmpty,
+              JSON.stringify(seed.bullets || []),
+              exampleEmpty,
+              seed.example || '',
+              videoEmpty,
+              rewriteGlossaryAsset(seed.video_url || '') || seed.video_url || '',
+              image || null,
+              row.id,
+            ]
+          );
+        }
+        const seoRows = await client.query(
+          `SELECT id, slug, article_link, glossary_link, featured_image, video_url FROM seo_terms`
+        );
+        for (const row of seoRows.rows) {
+          const articleLink = rewriteGlossaryArticleLink(row.article_link, row.slug);
+          const glossaryLink = rewriteGlossaryAsset(row.glossary_link) || '';
+          const image = rewriteGlossaryAsset(row.featured_image) || '';
+          const video = rewriteGlossaryAsset(row.video_url) || '';
+          if (
+            articleLink !== (row.article_link || '')
+            || glossaryLink !== (row.glossary_link || '')
+            || image !== (row.featured_image || '')
+            || video !== (row.video_url || '')
+          ) {
+            await client.query(
+              `UPDATE seo_terms SET article_link = $1, glossary_link = $2, featured_image = $3, video_url = $4, updated_at = CURRENT_TIMESTAMP WHERE id = $5`,
+              [articleLink || null, glossaryLink || null, image || null, video || null, row.id]
+            );
+          }
         }
         const settingRows = await client.query(`SELECT key, value FROM site_settings WHERE value ILIKE '%wordsthatsells.website%'`);
         for (const row of settingRows.rows) {
