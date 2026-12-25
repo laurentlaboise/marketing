@@ -40,7 +40,16 @@
     return { href: 'https://wa.me/' + digits, label: value };
   }
 
+  function loadJourneyTracker() {
+    if (document.querySelector('script[src="/js/journey-tracker.js"]')) return;
+    var script = document.createElement('script');
+    script.src = '/js/journey-tracker.js';
+    script.defer = true;
+    document.head.appendChild(script);
+  }
+
   function init() {
+    loadJourneyTracker();
     var footer = document.querySelector('footer.footer');
     if (!footer) return;
 

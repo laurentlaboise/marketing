@@ -1259,7 +1259,10 @@
             // Definition
             const def = document.createElement('p');
             def.className = 'seo-term-tooltip-def';
-            def.textContent = termData.short_definition || termData.definition || '';
+            def.textContent = String(termData.short_definition_text || termData.definition_text || termData.short_definition || termData.definition || '')
+                .replace(/<[^>]+>/g, '')
+                .replace(/\s+/g, ' ')
+                .trim();
             tooltip.appendChild(def);
 
             // Links
