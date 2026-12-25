@@ -32,6 +32,12 @@
       "Frequently Asked Questions",
       "Build your SEA content ecosystem (internal links)",
       "📚 Sources & References"
+    ],
+    "sources": [
+      { "name": "AI Basic Act Hub", "url": "https://aibasicact.kr/" },
+      { "name": "Korea Herald", "url": "https://www.koreaherald.com/article/10659711" },
+      { "name": "Georgetown CSET", "url": "https://cset.georgetown.edu/publication/south-korea-ai-law-2025/" },
+      { "name": "Venture Square", "url": "https://www.venturesquare.net/en/1031286/" }
     ]
   }
 }

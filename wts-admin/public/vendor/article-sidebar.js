@@ -175,25 +175,33 @@
     var cl = article.content_labels || {};
     var chapters = chapterEntries || [];
     var facts = Array.isArray(cl.facts) ? cl.facts.filter(Boolean).slice(0, 4) : [];
-    var sources = Array.isArray(cl.sources) ? cl.sources.slice(0, 4) : [];
+    var previewRoot = typeof self !== 'undefined' ? self : (typeof global !== 'undefined' ? global : null);
+    var preview = previewRoot && previewRoot.WTSArticlePreview ? previewRoot.WTSArticlePreview : null;
+    var sources = preview
+      ? preview.normalizeArticleSources(cl.sources, article.slug, article.title)
+      : (Array.isArray(cl.sources) ? cl.sources.slice(0, 4) : []);
     var description = (cl.description || '').trim();
     var hasChapters = chapters.length > 0;
 
     if (!description && !hasChapters && !facts.length && !sources.length) return '';
 
     var category = article.categories && article.categories.length ? article.categories[0] : (article.category || '');
+    if (preview) category = preview.normalizeCategoryLabel(category);
     // Numeric fields arrive from JSON blobs/API payloads — coerce hard so a
     // non-numeric value can never reach the HTML string unescaped.
     var readingTime = Number(article.time_to_read) || calcReadingTime(article.full_article_content || article.text_article || '');
     var wordCount = Number(article.word_count) || null;
     var publishedDate = formatDate(article.published_at || article.created_at);
-    var sourcesCount = (cl.sources || []).length || (article.citations || []).length;
+    var sourcesCount = sources.length || (article.citations || []).length;
     var faqsCount = Number(cl.faqs_count) || 0;
 
     var html = '<div class="sidebar-card">';
 
-    if (article.featured_image_url) {
-      html += '<img src="' + escapeHtml(article.featured_image_url) + '" alt="' + escapeHtml(article.title || '') + '" class="sidebar-card-image" onerror="this.style.display=\'none\'">';
+    var featuredImage = preview
+      ? preview.normalizeArticleImage(article.featured_image_url, article.slug, article.title)
+      : article.featured_image_url;
+    if (featuredImage) {
+      html += '<img src="' + escapeHtml(featuredImage) + '" alt="' + escapeHtml(article.title || '') + '" class="sidebar-card-image" onerror="this.style.display=\'none\'">';
     }
 
     html += '<div class="sidebar-card-body">';
@@ -237,6 +245,7 @@
       sources.forEach(function (src) {
         var name = typeof src === 'string' ? src : (src && src.name) || 'Source';
         var url = (typeof src === 'object' && src && src.url) ? src.url : '';
+        if (preview) url = preview.rewritePublicUrl(url);
         if (url && isSafeHttpUrl(url)) {
           html += '<a href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer" class="sidebar-source-badge">' + escapeHtml(name) + '</a>';
         } else {

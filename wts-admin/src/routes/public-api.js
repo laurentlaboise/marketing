@@ -4,6 +4,7 @@ const rateLimit = require('express-rate-limit');
 const { isOriginAllowed } = require('../utils/origins');
 const { notifyFormSubmission } = require('../utils/mailer');
 const { rewriteSiteUrl, rewriteMenuTree, rewriteGlossaryAsset, rewriteGlossaryArticleLink, plainGlossaryText, sanitizeGlossaryHtml } = require('../lib/canonical-site-url');
+const { normalizePublicArticle } = require('../lib/public-article');
 const { importSubmissionAsLead } = require('../lib/lead-import');
 const { normalizeTiers, normalizePriceOptions } = require('../utils/pricing');
 // Teasers saved before the CTA button was dropped still carry it in the
@@ -117,7 +118,7 @@ router.get('/articles', async (req, res) => {
     result.rows.forEach((row) => { row.content = stripTeaserCtaButtons(row.content); });
 
     // Transform data for frontend compatibility
-    const articles = result.rows.map(article => ({
+    const articles = result.rows.map(article => normalizePublicArticle({
       id: article.id,
       title: article.title,
       slug: article.slug,
@@ -199,7 +200,7 @@ router.get('/articles/:slug', async (req, res) => {
     // Same CTA-button strip as the list endpoint (see above).
     article.content = stripTeaserCtaButtons(article.content);
     await refreshArticleImages([article]);
-    respond(res, {
+    respond(res, normalizePublicArticle({
       id: article.id,
       title: article.title,
       slug: article.slug,
@@ -226,6 +227,7 @@ router.get('/articles/:slug', async (req, res) => {
       author_name: article.author_name || null,
       author_job_title: article.author_job_title || null,
       author_url: article.author_url || null,
+      category: article.category || null,
       created_at: article.created_at,
       updated_at: article.updated_at,
       published_at: article.published_at,
@@ -244,7 +246,7 @@ router.get('/articles/:slug', async (req, res) => {
         robots_meta: article.robots_meta || 'index, follow',
         schema_markup: article.schema_markup || null
       }
-    });
+    }));
   } catch (error) {
     console.error('Public API - Single article error:', error);
     respond(res, { error: 'Failed to load article' }, 500);
