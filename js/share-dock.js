@@ -40,9 +40,13 @@
     return /\/resources\/ai-tools\/[^/]+\/?$/i.test(pathName());
   }
 
+  function isAutomationIndex() {
+    return /\/resources\/ai-tools\/?$/i.test(pathName());
+  }
+
   function contentType() {
     if (isGlossaryArticle()) return 'glossary';
-    if (isAutomationPage()) return 'automation';
+    if (isAutomationPage() || isAutomationIndex()) return 'automation';
     return 'article';
   }
 
@@ -203,7 +207,7 @@
     if (document.querySelector('link[href^="/css/share-dock.css"]')) return;
     var link = document.createElement('link');
     link.rel = 'stylesheet';
-    link.href = '/css/share-dock.css?v=20261225share5';
+    link.href = '/css/share-dock.css?v=20261225share6';
     document.head.appendChild(link);
   }
 
@@ -408,7 +412,7 @@
   }
 
   function init() {
-    if (!isGlossaryArticle() && !isArticlePage() && !isAutomationPage()) return;
+    if (!isGlossaryArticle() && !isArticlePage() && !isAutomationPage() && !isAutomationIndex()) return;
     ensureStyles();
     ensureIcons();
     syncShareImage();

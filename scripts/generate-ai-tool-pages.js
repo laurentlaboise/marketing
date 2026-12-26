@@ -298,8 +298,16 @@ function renderPage(tool, related) {
   const cons = seedSpecific(tool.cons || []);
   const whoShouldUse = seedSpecific(tool.who_should_use || tool.whoShouldUse || []);
   const description = tool.description || '';
-  const metaDesc = clipMeta(description);
   const shareDesc = shareDescription(tool);
+  const pageCopy = shareDesc.replace(/\s*Full review on WordsThatSells\.?$/i, '').trim() || firstSentence(description) || `${name} is an AI tool.`;
+  const metaDesc = clipMeta(pageCopy);
+  const fit = SHARE_FIT[category] || {
+    need: 'you need practical help with marketing or operations',
+    skip: 'you already have a tool that covers this job'
+  };
+  const whoLines = whoShouldUse.length
+    ? whoShouldUse
+    : [`Use it if ${fit.need}.`, `Skip it if ${fit.skip}.`];
   const shareImage = `https://wordsthatsells.com/images/ai-tools/share/${slug}.png`;
   const canonical = `${SITE}/en/resources/ai-tools/${slug}/`;
   const title = `${name}: AI Tool Review, Features & Pricing | WordsThatSells`;
@@ -308,7 +316,7 @@ function renderPage(tool, related) {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
     name,
-    description: metaDesc,
+    description: pageCopy,
     applicationCategory: category,
     operatingSystem: 'Web',
     url: canonical,
@@ -387,7 +395,7 @@ function renderPage(tool, related) {
   <meta name="twitter:title" content="${escAttr(`${name} — AI Tool Guide | WordsThatSells`)}">
   <meta name="twitter:description" content="${escAttr(shareDesc)}">
   <meta name="twitter:image" content="${escAttr(shareImage)}">
-  <link rel="stylesheet" href="/css/share-dock.css?v=20261225share5">
+  <link rel="stylesheet" href="/css/share-dock.css?v=20261225share6">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
   ${GTAG}
   <link rel="stylesheet" href="/css/main.css">
@@ -451,7 +459,7 @@ function renderPage(tool, related) {
           ${rating ? `<span class="badge neutral"><i class="fas fa-star" style="color:#f59e0b"></i> ${esc(rating)} / 5</span>` : ''}
         </div>
         <h1>${esc(name)}</h1>
-        <p class="lead">${esc(String(description).split(/\n/)[0] || `${name} is an AI tool for ${category}.`)}</p>
+        <p class="lead">${esc(pageCopy)}</p>
       </div>
     </header>
 
@@ -465,7 +473,7 @@ function renderPage(tool, related) {
     <section>
       <h2>What is ${esc(name)}?</h2>
       <div class="card">
-        ${paragraphs(description)}
+        ${paragraphs(pageCopy)}
       </div>
     </section>
 
@@ -485,10 +493,10 @@ function renderPage(tool, related) {
       </div>` : ''}
     </section>` : ''}
 
-    ${whoShouldUse.length ? `<section>
+    <section>
       <h2>Who should use ${esc(name)}?</h2>
-      <div class="card">${listHtml(whoShouldUse)}</div>
-    </section>` : ''}
+      <div class="card">${listHtml(whoLines)}</div>
+    </section>
 
     <section>
       <h2>Pricing</h2>
@@ -525,7 +533,7 @@ function renderPage(tool, related) {
       <div class="footer-bottom"></div>
     </div>
   </footer>
-  <script src="/js/share-dock.js?v=20261225share5" defer></script>
+  <script src="/js/share-dock.js?v=20261225share6" defer></script>
   <script src="/js/services/footer-loader.js"></script>
 </body>
 </html>
