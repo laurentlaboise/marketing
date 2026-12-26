@@ -1,6 +1,31 @@
 <!DOCTYPE html>
 <html lang="th" id="top">
 <head>
+<!-- wts-consent:start -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+    functionality_storage: 'granted',
+    security_storage: 'granted',
+    wait_for_update: 500
+  });
+  gtag('set', 'ads_data_redaction', true);
+  gtag('set', 'url_passthrough', true);
+</script>
+<!-- wts-consent:end -->
+<!-- wts-gtm:head:start -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-MHF9BQ5D');</script>
+<!-- wts-gtm:head:end -->
+
     <meta charset="UTF-8">
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -18,14 +43,14 @@
     
         <link rel="preload" fetchpriority="high" as="image" type="image/webp"
         href="/images/wts-team-collaboration-hero-1280.webp"
-        imagesrcset="/images/wts-team-collaboration-hero-960.webp 960w, /images/wts-team-collaboration-hero-1280.webp 1280w, /images/wts-team-collaboration-hero-1920.webp 1920w"
+        imagesrcset="/images/wts-team-collaboration-hero-960.webp 960w, /images/wts-team-collaboration-hero-1280.webp 1280w"
         imagesizes="100vw">
     <link rel="preconnect" href="https://cdnjs.cloudflare.com"> 
   
     <meta name="description" content="เกี่ยวกับ WordsThatSells — เอเจนซี่การตลาดดิจิทัลที่ใช้ AI ในเวียงจันทน์ ลาว ผสมผสานความคิดสร้างสรรค์ของมนุษย์กับ AI สำหรับ SEO เนื้อหา โซเชียล เว็บไซต์ และระบบอัตโนมัติทั่วเอเชียตะวันออกเฉียงใต้">
-    <meta name="keywords" content="AI Digital Marketing, SEO Laos, Digital Marketing Laos, Business Automation, AI Marketing Agency, Vientiane SEO, Google My Business, Content Creation Laos, Social Media Management Thailand, พัฒนาเว็บไซต์ Laos">
+    <meta name="keywords" content="เกี่ยวกับ WordsThatSells, เอเจนซี่การตลาด AI เวียงจันทน์, Laurent Laboise">
     <meta name="robots" content="index, follow">
-    <meta name="language" content="English">
+    <meta name="language" content="Thai">
 
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://wordsthatsells.com/th/company/about-us/">
@@ -65,35 +90,58 @@
   "@graph": [
     {
       "@type": "Organization",
+      "@id": "https://wordsthatsells.com/#organization",
       "name": "WordsThatSells",
+      "legalName": "Laboise eworker Laos enterprise",
       "alternateName": "AI การตลาดดิจิทัล Agency Laos",
       "url": "https://wordsthatsells.com",
+      "email": "info@wordsthatsells.com",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://cdn.jsdelivr.net/gh/laurentlaboise/marketing@main/images/SEO_AI_Digital_Marketing_Agency_Laos_Thailand_Asia_logo_full-colour_PNG_1080X1080.png",
+        "url": "https://wordsthatsells.com/images/SEO_AI_Digital_Marketing_Agency_Laos_Thailand_Asia_logo_full-colour_PNG_1080X1080.png",
         "width": 1080,
         "height": 1080
       },
       "contactPoint": {
         "@type": "ContactPoint",
         "telephone": "+8562055528034",
+        "email": "info@wordsthatsells.com",
         "contactType": "Customer Service"
       },
       "sameAs": [
         "https://www.facebook.com/wordsthatsells/",
         "https://x.com/wordsthatsells/",
         "https://www.instagram.com/wordsthatsells.website.laos/",
-        "https://www.linkedin.com/company/wordsthatsells"
-      ]
+        "https://www.linkedin.com/company/wordsthatsells",
+        "https://www.youtube.com/@wordsthatsells928",
+        "https://maps.app.goo.gl/X8ywZsgKEcSzZrwR6"
+      ],
+      "founder": {
+        "@type": "Person",
+        "@id": "https://wordsthatsells.com/#laurent-laboise",
+        "name": "Laurent Laboise",
+        "jobTitle": "Founder"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://wordsthatsells.com/#laurent-laboise",
+      "name": "Laurent Laboise",
+      "jobTitle": "Founder",
+      "worksFor": {
+        "@id": "https://wordsthatsells.com/#organization"
+      },
+      "url": "https://wordsthatsells.com/th/company/about-us/"
     },
     {
       "@type": "LocalBusiness",
+      "@id": "https://wordsthatsells.com/#localbusiness",
       "name": "WordsThatSells",
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "20 Rue Samsenthai",
         "addressLocality": "Vientiane",
-        "addressRegion": "VT",
+        "addressRegion": "Vientiane",
         "postalCode": "01300",
         "addressCountry": "LA"
       },
@@ -102,9 +150,13 @@
         "latitude": 17.9700946,
         "longitude": 102.5969311
       },
-      "priceRange": "$$$",
+      "priceRange": "$$",
       "telephone": "+8562055528034",
-      "image": "https://cdn.jsdelivr.net/gh/laurentlaboise/marketing@main/images/AIDigitalMarketingthailandlaossoutheastasia.webp"
+      "email": "info@wordsthatsells.com",
+      "image": "https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia.webp",
+      "parentOrganization": {
+        "@id": "https://wordsthatsells.com/#organization"
+      }
     },
     {
       "@type": "BreadcrumbList",
@@ -132,28 +184,72 @@
   ]
 }
     </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "th",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "WordsThatSells ตั้งอยู่ที่ไหน",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "เวียงจันทน์, ลาว — 20 ถนนสามเสนไทย เราทำงานร่วมกับลูกค้าทั่วเอเชียตะวันออกเฉียงใต้ทั้งแบบระยะไกลและในสถานที่เมื่อจำเป็น"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "“AI + มนุษย์” จริงๆ แล้วหมายถึงอะไร?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "AI ช่วยเร่งการวิจัยและการผลิต มนุษย์กำหนดกลยุทธ์ ปรับแต่งให้สอดคล้องกับแบรนด์และวัฒนธรรม และรับผิดชอบคุณภาพขั้นสุดท้าย โดยเฉพาะอย่างยิ่งในเรื่องความละเอียดอ่อนของตลาดลาวและไทย"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "คุณทำงานเฉพาะกับบริษัทในลาวเท่านั้นหรือ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ไม่ใช่ครับ ลาวคือฐานที่ตั้งของเรา เรายังให้การสนับสนุนตลาดไทยและตลาดในเอเชียตะวันออกเฉียงใต้อื่นๆ รวมถึงพันธมิตรและเอเจนซี่ที่ขายสินค้าในตลาดเหล่านั้นด้วย"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ฉันจะเริ่มต้นอย่างไร?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "เริ่มการสนทนาที่หน้าติดต่อเราของเรา ตรวจสอบแผนราคา หรือสำรวจโปรแกรมพันธมิตรสำหรับผู้ร่วมโปรโมทและเอเจนซี่"
+      }
+    }
+  ]
+}
+    </script>
 
 <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon/android-chrome-192x192.png"><link rel="icon" type="image/png" sizes="512x512" href="/favicon/android-chrome-512x512.png"><link rel="shortcut icon" href="/favicon/favicon.ico"><link rel="manifest" href="/favicon/site.webmanifest">    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&display=swap" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&display=swap"></noscript>
     <link rel="stylesheet" href="/css/i18n.css">
 </head>
 <body>
+<!-- wts-gtm:body:start -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MHF9BQ5D"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- wts-gtm:body:end -->
 
     <header class="hero-section">
         <div class="hero-background">
     <img
         src="/images/wts-team-collaboration-hero-1280.webp"
         srcset="/images/wts-team-collaboration-hero-960.webp 960w,
-                /images/wts-team-collaboration-hero-1280.webp 1280w,
-                /images/wts-team-collaboration-hero-1920.webp 1920w"
+                /images/wts-team-collaboration-hero-1280.webp 1280w"
         sizes="100vw"
-        width="1920"
-        height="1080"
+        width="1280"
+        height="720"
         alt="ทีม WordsThatSells ร่วมมือกันวางกลยุทธ์การตลาดดิจิทัลด้วย AI ในเวียงจันทน์ สปป.ลาว"
         title="WordsThatSells ทีมการตลาดดิจิทัล AI"
         fetchpriority="high"
         decoding="async"
-        onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/122a3f/ffffff?text=WordsThatSells';">
+        onerror="this.onerror=null;this.src='https://placehold.co/1280x720/122a3f/ffffff?text=WordsThatSells';">
 </div>
     <div class="hero-overlay"></div>
     <div class="container hero-content">
@@ -182,6 +278,7 @@
 
         <div class="about-intro reveal" style="max-width:800px;margin:0 auto 2.5rem;text-align:center;">
             <p style="font-size:1.125rem;line-height:1.7;">WordsThatSells คือเอเจนซี่การตลาดดิจิทัลที่ขับเคลื่อนด้วย AI ตั้งอยู่ใน <strong>เวียงจันทน์, ลาว</strong> (วิสาหกิจ Laboise eworker ลาว) เราผสาน <strong>ความคิดสร้างสรรค์ของมนุษย์</strong> เข้ากับ <strong>ปัญญาประดิษฐ์</strong> เพื่อให้ SMEs, พันธมิตร และเอเจนซี่ทั่วเอเชียตะวันออกเฉียงใต้ได้รับบริการ SEO, คอนเทนต์, โซเชียล, เว็บไซต์ และระบบอัตโนมัติระดับมืออาชีพ—โดยไม่ต้องยุ่งยากซับซ้อนแบบองค์กรใหญ่</p>
+            <p style="font-size:1.05rem;line-height:1.7;margin-top:1rem;"><strong>ผู้ก่อตั้ง:</strong> Laurent Laboise นำ WordsThatSells จาก 20 Rue Samsenthai, เวียงจันทน์ ติดต่อ: <a href="mailto:info@wordsthatsells.com">info@wordsthatsells.com</a> · <a href="/th/company/contact-us/">หน้าติดต่อ</a></p>
         </div>
 
         <div class="services-grid" style="margin-bottom:3rem;">
@@ -351,5 +448,6 @@
     <script src="/js/services/page-sidebar.js" defer></script>
 
     <script src="/js/services/footer-loader.js"></script>
+<script src="/js/google-consent.js" defer></script>
 </body>
 </html>

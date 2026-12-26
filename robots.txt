@@ -6,10 +6,17 @@ Allow: /
 Disallow: /wts-admin/
 Disallow: /forms/
 Disallow: /en/checkout/
+Disallow: /th/checkout/
+Disallow: /fr/checkout/
+Disallow: /checkout/
 Disallow: /search
 Disallow: /search/
 Disallow: /*.bak$
 Disallow: /*.old$
+Disallow: /images/index.html
+Disallow: /workboard.html
+Disallow: /dashboards_marketing_content.html
+Disallow: /cdn/
 
 # Allow assets
 Allow: /css/
@@ -20,8 +27,54 @@ Allow: /favicon/
 
 User-agent: Googlebot
 Allow: /
+Disallow: /wts-admin/
+Disallow: /forms/
+Disallow: /en/checkout/
+Disallow: /th/checkout/
+Disallow: /fr/checkout/
+Disallow: /checkout/
+Disallow: /search
+Disallow: /search/
+Disallow: /*.bak$
+Disallow: /*.old$
+Disallow: /images/index.html
+Disallow: /workboard.html
+Disallow: /dashboards_marketing_content.html
+Disallow: /cdn/
 
 User-agent: Bingbot
+Allow: /
+Disallow: /wts-admin/
+Disallow: /forms/
+Disallow: /en/checkout/
+Disallow: /th/checkout/
+Disallow: /fr/checkout/
+Disallow: /checkout/
+Disallow: /search
+Disallow: /search/
+Disallow: /*.bak$
+Disallow: /*.old$
+Disallow: /images/index.html
+Disallow: /workboard.html
+Disallow: /dashboards_marketing_content.html
+Disallow: /cdn/
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: CCBot
 Allow: /
 
 # Prefer the sitemap index (clean Google fetch). Children are also listed
@@ -33,3 +86,4 @@ Sitemap: https://wordsthatsells.com/sitemap-images.xml
 
 # LLM guidance
 Allow: /llms.txt
+Allow: /llms-full.txt

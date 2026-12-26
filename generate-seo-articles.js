@@ -240,7 +240,7 @@ function ensureShareJpeg(url) {
 
 function resolveSocialMeta(article) {
   const sm = article.social_meta || {};
-  const defaultImage = 'https://wordsthatsells.com/images/default-blog.jpg';
+  const defaultImage = 'https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.webp';
   const sourceImage = sm.og_image || article.featured_image_url || defaultImage;
   const shareImage = ensureShareJpeg(sourceImage);
 
@@ -359,7 +359,7 @@ function generateSchemaMarkup(article) {
   const imageObjects = [];
 
   // Add primary image first (og/featured image)
-  if (primaryImage && primaryImage !== 'https://wordsthatsells.com/images/default-blog.jpg') {
+  if (primaryImage && primaryImage !== 'https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.webp') {
     imageObjects.push({
       "@type": "ImageObject",
       "url": primaryImage,
@@ -414,7 +414,7 @@ function generateSchemaMarkup(article) {
   } else {
     articleObj.author = {
       "@type": "Organization",
-      "name": "Words That Sells",
+      "name": "WordsThatSells",
       "url": "https://wordsthatsells.com",
       "sameAs": SOCIAL_LINKS
     };
@@ -422,10 +422,10 @@ function generateSchemaMarkup(article) {
 
   articleObj.publisher = {
     "@type": "Organization",
-    "name": "Words That Sells",
+    "name": "WordsThatSells",
     "logo": {
       "@type": "ImageObject",
-      "url": "https://wordsthatsells.com/assets/images/logo.png"
+      "url": "https://wordsthatsells.com/images/SEO_AI_Digital_Marketing_Agency_Laos_Thailand_Asia_logo_full-colour_PNG_1080X1080.png"
     },
     "sameAs": SOCIAL_LINKS
   };

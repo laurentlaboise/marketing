@@ -27,6 +27,12 @@ const EXACT = {
   '/digital-business-services-lao-asia': '/en/',
   '/digitizing-business-services-lao-asia': '/en/',
   '/seo-digital-marketing': '/en/digital-marketing-services/',
+  '/digital-marketing-agency-laos': '/en/digital-marketing-agency-laos/',
+  '/seo-agency-laos': '/en/seo-agency-laos/',
+  '/digital-marketing-vientiane': '/en/digital-marketing-vientiane/',
+  '/seo-vientiane': '/en/seo-vientiane/',
+  '/digital-marketing-laos': '/en/digital-marketing-agency-laos/',
+  '/seo-laos': '/en/seo-agency-laos/',
 
   // Unprefixed mirrors of current /en trees
   '/digital-marketing-services': '/en/digital-marketing-services/',

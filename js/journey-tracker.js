@@ -18,7 +18,38 @@
   var panelTerm = '';
 
   function track(name, params) {
-    if (typeof gtag === 'function') gtag('event', name, params || {});
+    var payload = params || {};
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push(Object.assign({ event: name }, payload));
+    if (typeof gtag === 'function') gtag('event', name, payload);
+  }
+
+  function trackViaManager(name, params) {
+    var payload = params || {};
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push(Object.assign({ event: name }, payload));
+  }
+
+  function labelOf(el) {
+    return String(
+      (el.textContent || '').trim() ||
+      (el.getAttribute && (el.getAttribute('aria-label') || el.getAttribute('data-plan') || el.getAttribute('name'))) ||
+      el.value ||
+      ''
+    ).replace(/\s+/g, ' ').trim().slice(0, 100);
+  }
+
+  function contactKind(href) {
+    var value = String(href || '').toLowerCase();
+    if (value.indexOf('mailto:') === 0) return 'email';
+    if (value.indexOf('tel:') === 0) return 'phone';
+    if (value.indexOf('wa.me/') !== -1 || value.indexOf('whatsapp.com') !== -1) return 'whatsapp';
+    if (value.indexOf('facebook.com') !== -1) return 'facebook';
+    if (value.indexOf('instagram.com') !== -1) return 'instagram';
+    if (value.indexOf('linkedin.com') !== -1) return 'linkedin';
+    if (value.indexOf('x.com/') !== -1 || value.indexOf('twitter.com') !== -1) return 'x';
+    if (value.indexOf('youtube.com') !== -1) return 'youtube';
+    return '';
   }
 
   function pathLang() {
@@ -118,10 +149,35 @@
 
   document.addEventListener('click', function (e) {
     if (!e.target || !e.target.closest) return;
+    var button = e.target.closest('button, [role="button"], input[type="submit"], input[type="button"]');
     var link = e.target.closest('a[href]');
+    if (button) {
+      var buttonText = labelOf(button);
+      trackViaManager('button_click', {
+        button_text: buttonText,
+        button_id: button.id || '',
+        button_class: String(button.className || '').slice(0, 80),
+        page_path: location.pathname
+      });
+      if (/get started|see plans|talk to us|contact|consult|apply|portal|pricing|book/i.test(buttonText)) {
+        trackViaManager('cta_click', {
+          cta_text: buttonText,
+          page_path: location.pathname
+        });
+      }
+    }
     if (!link) return;
     var href = link.getAttribute('href') || '';
     var text = (link.textContent || '').trim().slice(0, 100);
+    var contact = contactKind(href);
+    if (contact) {
+      trackViaManager('contact_click', {
+        contact_method: contact,
+        link_url: href,
+        link_text: text,
+        page_path: location.pathname
+      });
+    }
     if (link.classList.contains('wts-read-full')) {
       track('glossary_read_full_article', {
         term: panelTerm || '',
@@ -145,6 +201,23 @@
     track('journey_click', {
       link_url: href,
       link_text: text,
+      page_path: location.pathname
+    });
+    if (/get started|see plans|talk to us|contact|consult|apply|portal|pricing|book/i.test(text)) {
+      trackViaManager('cta_click', {
+        cta_text: text,
+        link_url: href,
+        page_path: location.pathname
+      });
+    }
+  }, true);
+
+  document.addEventListener('submit', function (e) {
+    var form = e.target;
+    if (!form || !form.tagName || form.tagName.toLowerCase() !== 'form') return;
+    trackViaManager('form_submit_click', {
+      form_id: form.id || '',
+      form_action: form.getAttribute('action') || '',
       page_path: location.pathname
     });
   }, true);

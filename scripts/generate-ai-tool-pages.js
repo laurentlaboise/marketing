@@ -328,15 +328,6 @@ function renderPage(tool, related) {
       description: pricing,
       url: website || canonical
     },
-    aggregateRating: rating
-      ? {
-          '@type': 'AggregateRating',
-          ratingValue: rating,
-          bestRating: '5',
-          worstRating: '1',
-          ratingCount: '1'
-        }
-      : undefined
   };
 
   const relatedHtml = related.length
@@ -402,6 +393,15 @@ function renderPage(tool, related) {
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <script type="application/ld+json">${JSON.stringify(schema)}</script>
+  <script type="application/ld+json">${JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+      { '@type': 'ListItem', position: 2, name: 'AI Tools', item: `${SITE}/en/resources/ai-tools/` },
+      { '@type': 'ListItem', position: 3, name }
+    ]
+  })}</script>
   <style>
     :root { --navy:#122a3f; --magenta:#d62b83; --muted:#64748b; --border:#e2e8f0; --surface:#f8fafc; }
     body { font-family: Poppins, system-ui, sans-serif; color:#0f172a; background:#fff; margin:0; line-height:1.7; }
