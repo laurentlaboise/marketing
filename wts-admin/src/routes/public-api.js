@@ -482,6 +482,7 @@ function transformAiTool(tool) {
     description: tool.description,
     pricing: tool.pricing_model || 'Unknown',
     logo: tool.logo_url,
+    featured_image: rewriteGlossaryAsset(tool.featured_image || '') || '',
     website_link: tool.website_url,
     website_url: tool.website_url,
     app_store_link: tool.app_store_url || null,

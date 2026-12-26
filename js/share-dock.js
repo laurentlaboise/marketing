@@ -77,6 +77,8 @@
     try {
       var parsed = new URL(value, 'https://wordsthatsells.com');
       if (parsed.hostname === 'cdn.jsdelivr.net') {
+        var hosted = parsed.pathname.match(/\/gh\/[^/]+\/[^@]+@[^/]+\/(images\/.+)$/i);
+        if (hosted) return 'https://wordsthatsells.com/' + hosted[1];
         var file = parsed.pathname.split('/').pop();
         if (file) return 'https://wordsthatsells.com/images/' + file;
       }
@@ -102,10 +104,22 @@
     return 'https://wordsthatsells.com/images/ai-tools/share/' + match[1] + '.png';
   }
 
-  function shareImageUrl() {
-    if (isAutomationPage()) return toolShareImage();
+  function featuredImageSrc() {
     var featured = document.querySelector('img.featured-image');
-    var featuredSrc = featured ? (featured.currentSrc || featured.getAttribute('src') || '') : '';
+    if (!featured || featured.hidden) return '';
+    return featured.currentSrc || featured.getAttribute('src') || '';
+  }
+
+  function shareImageUrl() {
+    var featuredSrc = featuredImageSrc();
+    if (isAutomationPage()) {
+      if (featuredSrc) return absoluteUrl(featuredSrc);
+      var toolOg = metaContent('meta[property="og:image"]');
+      if (toolOg && !/\/images\/ai-tools\/share\//i.test(toolOg) && !isWeakShareImage(toolOg)) {
+        return absoluteUrl(toolOg);
+      }
+      return toolShareImage();
+    }
     var og = metaContent('meta[property="og:image"]');
     var chosen = absoluteUrl(og || featuredSrc);
     if (isWeakShareImage(chosen)) {
@@ -134,12 +148,15 @@
     setMeta('meta[property="og:image"]', 'property', 'og:image', image);
     setMeta('meta[property="og:image:secure_url"]', 'property', 'og:image:secure_url', image);
     setMeta('meta[name="twitter:image"]', 'name', 'twitter:image', image);
-    setMeta('meta[property="og:image:type"]', 'property', 'og:image:type', /\.png($|\?)/i.test(image) ? 'image/png' : 'image/jpeg');
-    setMeta('meta[property="og:image:width"]', 'property', 'og:image:width', isAutomationPage() ? '1200' : '1280');
-    setMeta('meta[property="og:image:height"]', 'property', 'og:image:height', isAutomationPage() ? '1200' : '853');
+    var imageType = /\.png($|\?)/i.test(image) ? 'image/png' : (/\.webp($|\?)/i.test(image) ? 'image/webp' : 'image/jpeg');
+    setMeta('meta[property="og:image:type"]', 'property', 'og:image:type', imageType);
+    var featured = document.querySelector('img.featured-image');
+    var featuredReady = isAutomationPage() && featured && !featured.hidden && featured.getAttribute('src');
+    setMeta('meta[property="og:image:width"]', 'property', 'og:image:width', featuredReady ? String(featured.getAttribute('width') || '1200') : (isAutomationPage() ? '1200' : '1280'));
+    setMeta('meta[property="og:image:height"]', 'property', 'og:image:height', featuredReady ? String(featured.getAttribute('height') || '630') : (isAutomationPage() ? '1200' : '853'));
     if (isAutomationPage()) {
       var toolName = pageTitle().split('—')[0].trim() || 'AI tool';
-      setMeta('meta[property="og:image:alt"]', 'property', 'og:image:alt', toolName + ' logo');
+      setMeta('meta[property="og:image:alt"]', 'property', 'og:image:alt', featuredReady ? toolName : toolName + ' logo');
     }
   }
 

@@ -109,6 +109,27 @@
               </div>
             </div>
 
+            <div class="form-group">
+              <label class="form-label" for="featured_image"><i class="fas fa-image"></i> Featured Image</label>
+              <div class="featured-image-picker" id="featuredImagePicker">
+                <div id="featuredImagePreview" class="featured-image-preview" style="<%= tool && tool.featured_image ? '' : 'display:none;' %>">
+                  <img id="featuredImageThumb" src="<%= tool && tool.featured_image ? tool.featured_image : '' %>" alt="Featured image preview">
+                  <button type="button" class="featured-image-remove" id="removeFeaturedImageBtn" title="Remove image">&times;</button>
+                </div>
+                <div id="featuredImageEmpty" class="featured-image-empty" style="<%= tool && tool.featured_image ? 'display:none;' : '' %>">
+                  <i class="fas fa-image"></i>
+                  <span>No featured image selected</span>
+                </div>
+                <div class="image-url-row" style="margin-top: 8px; display:flex; gap:8px; align-items:center;">
+                  <button type="button" class="btn btn-secondary btn-sm" id="openFeaturedImageBtn">
+                    <i class="fas fa-photo-video"></i> Choose from Library
+                  </button>
+                  <input type="url" id="featured_image" name="featured_image" class="form-input" placeholder="Optimized Image Library URL" value="<%= tool && tool.featured_image ? tool.featured_image : '' %>" style="font-size: 13px;">
+                </div>
+                <p class="form-help">Upload and optimize the picture in the Image Library first, then choose it here. Saving publishes it to the public tool page and share card.</p>
+              </div>
+            </div>
+
             <div class="form-row">
               <div class="form-group">
                 <label class="form-label" for="rating">Rating (0–5)</label>
@@ -128,5 +149,210 @@
     </div>
   </div>
 </main>
+
+<div id="imageSelectorModal" class="modal">
+  <div class="modal-content" style="max-width: 900px;">
+    <div class="modal-header">
+      <h2>Select Image from Library</h2>
+      <button type="button" class="modal-close" id="imageModalCloseX">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="image-modal-search">
+        <input type="text" id="imageSearchInput" class="form-input" placeholder="Search images...">
+        <select id="imageCategoryFilter" class="form-input">
+          <option value="">All Categories</option>
+          <option value="og">Open Graph</option>
+          <option value="articles">Articles</option>
+          <option value="hero">Hero</option>
+          <option value="logos">Logos</option>
+          <option value="general">General</option>
+        </select>
+        <button type="button" class="btn btn-secondary" id="imageSearchBtn">
+          <i class="fas fa-search"></i> Search
+        </button>
+      </div>
+      <p class="form-help"><a href="/images/upload">Upload and optimize a new image</a> in the Image Library, then come back and choose it.</p>
+      <div id="imageGridContainer" class="image-modal-grid"></div>
+      <div id="imageModalPagination" style="margin-top: 16px; text-align: center;"></div>
+    </div>
+  </div>
+</div>
+
+<style>
+.featured-image-picker {
+  border: 1px dashed var(--gray-300);
+  border-radius: 8px;
+  padding: 12px;
+  background: var(--gray-50);
+}
+.featured-image-preview {
+  position: relative;
+  display: inline-block;
+  max-width: 360px;
+  margin-bottom: 4px;
+}
+.featured-image-preview img {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  border: 1px solid var(--gray-200);
+}
+.featured-image-remove {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+}
+.featured-image-empty {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--gray-400);
+  font-size: 14px;
+  padding: 12px 0;
+}
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.6);
+}
+.modal-content {
+  background: #fff;
+  margin: 4% auto;
+  border-radius: 10px;
+  width: 92%;
+}
+.modal-header, .modal-body { padding: 16px 20px; }
+.modal-header { display:flex; justify-content:space-between; align-items:center; border-bottom: 1px solid var(--gray-200); }
+.modal-close { background:none; border:none; font-size: 24px; cursor:pointer; }
+.image-modal-search { display:flex; gap:8px; margin-bottom: 12px; }
+.image-modal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+}
+.image-selector-item {
+  border: 1px solid var(--gray-200);
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  background: #fff;
+}
+.image-selector-item img { width: 100%; height: 90px; object-fit: cover; display:block; }
+</style>
+
+<script>
+(function () {
+  var currentPage = 1;
+
+  function updateFeaturedPreview() {
+    var url = document.getElementById('featured_image').value;
+    var preview = document.getElementById('featuredImagePreview');
+    var thumb = document.getElementById('featuredImageThumb');
+    var empty = document.getElementById('featuredImageEmpty');
+    if (url) {
+      thumb.src = url;
+      preview.style.display = 'inline-block';
+      empty.style.display = 'none';
+    } else {
+      preview.style.display = 'none';
+      empty.style.display = 'flex';
+    }
+  }
+
+  function openImageSelector() {
+    document.getElementById('imageSelectorModal').style.display = 'block';
+    loadImages(1);
+  }
+
+  function closeImageSelector() {
+    document.getElementById('imageSelectorModal').style.display = 'none';
+  }
+
+  async function loadImages(page) {
+    currentPage = page;
+    var search = document.getElementById('imageSearchInput').value;
+    var category = document.getElementById('imageCategoryFilter').value;
+    var url = '/images/api/list?page=' + page + '&search=' + encodeURIComponent(search) + '&category=' + encodeURIComponent(category);
+    var container = document.getElementById('imageGridContainer');
+    try {
+      var response = await fetch(url);
+      var data = await response.json();
+      container.innerHTML = '';
+      if (data.images && data.images.length) {
+        data.images.forEach(function (image) {
+          var div = document.createElement('div');
+          div.className = 'image-selector-item';
+          div.onclick = function () {
+            document.getElementById('featured_image').value = image.cdn_url || '';
+            updateFeaturedPreview();
+            closeImageSelector();
+          };
+          var img = document.createElement('img');
+          img.src = image.cdn_url || '';
+          img.alt = image.alt_text || image.filename;
+          img.loading = 'lazy';
+          div.appendChild(img);
+          container.appendChild(div);
+        });
+        renderPagination(data.pagination);
+      } else {
+        container.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--gray-500);">No images found</p>';
+        document.getElementById('imageModalPagination').innerHTML = '';
+      }
+    } catch (error) {
+      container.innerHTML = '<p style="color: var(--danger);">Error loading images</p>';
+    }
+  }
+
+  function renderPagination(pagination) {
+    var container = document.getElementById('imageModalPagination');
+    container.innerHTML = '';
+    if (!pagination || pagination.totalPages <= 1) return;
+    if (pagination.page > 1) {
+      var prev = document.createElement('button');
+      prev.type = 'button';
+      prev.className = 'btn btn-sm btn-secondary';
+      prev.textContent = 'Previous';
+      prev.onclick = function () { loadImages(pagination.page - 1); };
+      container.appendChild(prev);
+    }
+    if (pagination.page < pagination.totalPages) {
+      var next = document.createElement('button');
+      next.type = 'button';
+      next.className = 'btn btn-sm btn-secondary';
+      next.textContent = 'Next';
+      next.style.marginLeft = '8px';
+      next.onclick = function () { loadImages(pagination.page + 1); };
+      container.appendChild(next);
+    }
+  }
+
+  document.getElementById('openFeaturedImageBtn').addEventListener('click', openImageSelector);
+  document.getElementById('removeFeaturedImageBtn').addEventListener('click', function () {
+    document.getElementById('featured_image').value = '';
+    updateFeaturedPreview();
+  });
+  document.getElementById('featured_image').addEventListener('input', updateFeaturedPreview);
+  document.getElementById('imageModalCloseX').addEventListener('click', closeImageSelector);
+  document.getElementById('imageSearchBtn').addEventListener('click', function () { loadImages(1); });
+  document.getElementById('imageSelectorModal').addEventListener('click', function (event) {
+    if (event.target === this) closeImageSelector();
+  });
+})();
+</script>
 
 <%- include('../../partials/footer') %>

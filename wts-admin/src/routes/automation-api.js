@@ -21,6 +21,7 @@ const net = require('net');
 const dns = require('dns').promises;
 const db = require('../../database/db');
 const { publishBlockedReason } = require('../lib/article-adsense-gate');
+const { sanitizeFeaturedImage, publishAiToolFeaturedImage } = require('../lib/ai-tool-featured');
 
 const router = express.Router();
 
@@ -563,7 +564,7 @@ const ENTITIES = {
     table: 'ai_tools',
     required: ['name'],
     writable: ['name', 'description', 'category', 'website_url', 'pricing_model',
-      'features', 'pros', 'cons', 'rating', 'logo_url', 'status', 'app_store_url',
+      'features', 'pros', 'cons', 'rating', 'logo_url', 'featured_image', 'status', 'app_store_url',
       'play_store_url', 'source', 'slug'],
     autoSlug: 'name',
     listCols: ['id', 'name', 'slug', 'category', 'status', 'rating', 'updated_at'],
@@ -811,11 +812,24 @@ router.patch('/:entity/:id', async (req, res) => {
     if (cfg.touchUpdatedAt !== false) sets.push(`updated_at = NOW()`);
     vals.push(req.params.id);
 
+    const returning = req.params.entity === 'ai-tools' ? 'id, name, slug, featured_image' : 'id';
     const { rows, rowCount } = await db.query(
-      `UPDATE ${cfg.table} SET ${sets.join(', ')} WHERE id = $${i} RETURNING id`,
+      `UPDATE ${cfg.table} SET ${sets.join(', ')} WHERE id = $${i} RETURNING ${returning}`,
       vals
     );
     if (!rowCount) return res.status(404).json({ error: 'Not found' });
+    if (req.params.entity === 'ai-tools' && req.body.featured_image !== undefined) {
+      const featured = sanitizeFeaturedImage(rows[0].featured_image);
+      if (featured !== (rows[0].featured_image || '')) {
+        await db.query('UPDATE ai_tools SET featured_image = $1 WHERE id = $2', [featured || null, rows[0].id]);
+        rows[0].featured_image = featured;
+      }
+      try {
+        await publishAiToolFeaturedImage(rows[0]);
+      } catch (pubErr) {
+        console.warn('[ai-tool-featured] API publish failed:', pubErr.message);
+      }
+    }
     res.json({ id: rows[0].id, updated: true });
   } catch (err) {
     if (err.code === '22P02') return res.status(404).json({ error: 'Not found' });

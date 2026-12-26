@@ -95,6 +95,7 @@
     .related-card span { font-size:.8rem; color:var(--muted); font-weight:600; }
     .muted { color:var(--muted); }
     .back { display:inline-flex; gap:.4rem; align-items:center; color:var(--magenta); font-weight:700; text-decoration:none; margin-bottom:1rem; }
+      .featured-image { display:block; width:100%; height:auto; border-radius:16px; margin:0 0 1.5rem; border:1px solid var(--border); }
   </style>
 </head>
 <body>
@@ -118,6 +119,8 @@
         <p class="lead">Tiangong : Kunlun Tech assistant for search, writing, and multimodal Chinese-language work. Utilisez-le si vous avez besoin d’un assistant quotidien pour écrire, chercher ou planifier. Ignorez-le si vous n’avez besoin que d’un outil spécialisé comme le SEO, la vidéo ou le design. Tarif : Freemium.</p>
       </div>
     </header>
+
+    <img class="featured-image" alt="" width="1200" height="630" hidden>
 
     <div class="cta-bar" id="get-tool">
       <a class="btn btn-primary" href="https://www.tiangong.cn" target="_blank" rel="noopener noreferrer"><i class="fas fa-globe"></i> Visit website</a>
@@ -198,7 +201,8 @@
       <div class="footer-bottom"></div>
     </div>
   </footer>
-  <script src="/js/share-dock.js?v=20261225share6" defer></script>
+  <script src="/js/ai-tool-featured.js?v=20261226lib" defer></script>
+  <script src="/js/share-dock.js?v=20261226lib" defer></script>
   <script src="/js/services/footer-loader.js"></script>
 </body>
 </html>
