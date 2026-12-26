@@ -50,10 +50,20 @@
     .btn-primary { background:var(--magenta); color:#fff; }
     .btn-primary:hover { background:#b91c6f; }
     .btn-primary:active { background:#a1185f; }
-    .btn-store { color:#fff; background:#111827; }
-    .btn-store:hover { background:#000000; }
+    .btn-store,
+    .btn-store:link,
+    .btn-store:visited,
+    .btn-store:hover,
+    .btn-store:focus,
+    .btn-store:active { color:#fff; }
+    .btn-store { background:#111827; }
+    .btn-store:hover,
+    .btn-store:focus,
+    .btn-store:active { background:#000000; color:#fff; }
     .btn-store.google { background:#0b57d0; }
-    .btn-store.google:hover { background:#0842a0; }
+    .btn-store.google:hover,
+    .btn-store.google:focus,
+    .btn-store.google:active { background:#0842a0; color:#fff; }
     .store-note { font-size:.85rem; color:var(--muted); margin:.25rem 0 0; width:100%; }
     section { margin: 1.75rem 0; }
     h2 { font-size:1.25rem; color:var(--navy); margin:0 0 .75rem; padding-bottom:.4rem; border-bottom:3px solid var(--magenta); }

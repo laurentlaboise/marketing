@@ -219,6 +219,18 @@
     }
 }
 
+/* App Store and Google Play sit on dark fills. The global link hover
+   color would otherwise repaint the label and icon magenta. */
+a.btn-store,
+a.btn-store:link,
+a.btn-store:visited,
+a.btn-store:hover,
+a.btn-store:focus,
+a.btn-store:focus-visible,
+a.btn-store:active {
+    color: #fff;
+}
+
 /* Focus: two-tone ring, visible on any fill or background */
 .btn:focus-visible {
     outline: 2px solid transparent;

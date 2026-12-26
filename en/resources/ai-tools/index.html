@@ -1339,13 +1339,21 @@
             font-size: 0.9rem;
             transition: transform 0.15s, background 0.15s;
         }
+        .tool-action-buttons .btn-store:hover,
+        .tool-action-buttons .btn-store:focus,
+        .tool-action-buttons .btn-store:active,
+        .tool-action-buttons .btn-store:visited {
+            color: #fff;
+        }
         .tool-action-buttons .btn-store:hover {
             background: #1e293b;
             transform: translateY(-1px);
         }
         .tool-action-buttons .btn-store.apple { background: #111827; }
         .tool-action-buttons .btn-store.google { background: #0b57d0; border-color: #0b57d0; }
-        .tool-action-buttons .btn-store.google:hover { background: #0842a0; }
+        .tool-action-buttons .btn-store.google:hover,
+        .tool-action-buttons .btn-store.google:focus,
+        .tool-action-buttons .btn-store.google:active { background: #0842a0; color: #fff; }
         .tool-action-buttons .store-note {
             font-size: 0.8rem;
             color: var(--color-slate-500);
