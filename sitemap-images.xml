@@ -221,12 +221,12 @@
       <image:caption>Anthropic API logo</image:caption>
     </image:image>
   </url>
-  <url>
+    <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/anyscale/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Anyscale logo</image:title>
-      <image:caption>Anyscale logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/anyscale-featured.webp</image:loc>
+      <image:title>Anyscale AI Workload Platform Dashboard</image:title>
+      <image:caption>Anyscale platform dashboard showing distributed jobs, cluster utilization, and resource distribution on a laptop next to crystal molecular models and sticky notes.</image:caption>
     </image:image>
   </url>
   <url>
