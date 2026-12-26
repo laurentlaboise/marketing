@@ -107,7 +107,7 @@
           <div class="form-section">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
               <h3 class="form-section-title" style="margin-bottom: 0;">SEO Metadata</h3>
-              <button type="button" id="aiAnalyzeUploadBtn" class="btn btn-sm btn-primary" onclick="analyzeUploadWithAI()" disabled>
+              <button type="button" id="aiAnalyzeUploadBtn" class="btn btn-sm btn-primary" disabled>
                 <i class="fas fa-robot"></i> AI: Write SEO Text
               </button>
             </div>
@@ -239,14 +239,34 @@ function aiDetailHtml(detail) {
 // the change is visible. Returns 'filled' | 'skipped' | 'none'.
 function aiFillField(id, value) {
   const el = document.getElementById(id);
-  if (!el || !value) return 'none';
+  if (!el || value == null || String(value).trim() === '') return 'none';
   const overwrite = document.getElementById('aiOverwrite');
-  if (el.value.trim() && !(overwrite && overwrite.checked)) return 'skipped';
-  el.value = value;
+  const current = el.value.trim();
+  const isDefaultCategory = id === 'category' && current === 'general';
+  if (current && !isDefaultCategory && !(overwrite && overwrite.checked)) return 'skipped';
+  el.value = String(value);
   el.style.transition = 'background-color 0.4s';
   el.style.backgroundColor = '#fff3bf';
   setTimeout(() => { el.style.backgroundColor = ''; }, 1400);
   return 'filled';
+}
+
+function aiFillFolder(folderId, folderName) {
+  const el = document.getElementById('folder_id');
+  if (!el || !folderId) return 'none';
+  const exists = Array.prototype.some.call(el.options, (option) => option.value === folderId);
+  if (!exists) {
+    const option = document.createElement('option');
+    option.value = folderId;
+    option.textContent = folderName || 'New folder';
+    el.appendChild(option);
+  }
+  return aiFillField('folder_id', folderId);
+}
+
+function commaTags(value) {
+  if (Array.isArray(value)) return value.map((tag) => String(tag || '').trim()).filter(Boolean).join(', ');
+  return String(value || '').split(',').map((tag) => tag.trim()).filter(Boolean).join(', ');
 }
 
 function analyzeUploadWithAI() {
@@ -282,7 +302,9 @@ function analyzeUploadWithAI() {
       aiFillField('alt_text', data.alt_text),
       aiFillField('title', data.title),
       aiFillField('description', data.description),
-      aiFillField('tags', data.tags),
+      aiFillField('tags', commaTags(data.tags)),
+      aiFillField('category', data.category),
+      aiFillFolder(data.folder_id, data.folder),
     ];
     const filled = outcomes.filter(o => o === 'filled').length;
     const skipped = outcomes.filter(o => o === 'skipped').length;
@@ -307,6 +329,8 @@ function analyzeUploadWithAI() {
     btn.innerHTML = '<i class="fas fa-robot"></i> AI: Write SEO Text';
   });
 }
+
+document.getElementById('aiAnalyzeUploadBtn').addEventListener('click', analyzeUploadWithAI);
 </script>
 
 <%- include('../partials/footer') %>
