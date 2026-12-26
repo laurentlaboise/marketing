@@ -429,7 +429,7 @@
   }
 
   function init() {
-    if (!isGlossaryArticle() && !isArticlePage() && !isAutomationPage() && !isAutomationIndex()) return;
+    if (!isGlossaryArticle() && !isArticlePage() && !isAutomationPage()) return;
     ensureStyles();
     ensureIcons();
     syncShareImage();

@@ -47,7 +47,8 @@ test('applyFeaturedImageToHtml publishes the library image into the tool page', 
   assert.match(next, /src="https:\/\/wordsthatsells.com\/images\/og\/notebooklm-featured.webp"/);
   assert.match(next, /og:image" content="https:\/\/wordsthatsells.com\/images\/og\/notebooklm-featured.webp"/);
   assert.match(next, /ai-tool-featured\.js/);
-  assert.match(next, /"image":"https:\/\/wordsthatsells.com\/images\/og\/notebooklm-featured.webp"/);
+  assert.match(next, /"contentUrl":"https:\/\/wordsthatsells.com\/images\/og\/notebooklm-featured.webp"/);
+  assert.match(next, /"@type":"ImageObject"/);
   assert.doesNotMatch(next, /share\/notebooklm\.png\?v=20261226featured/);
 });
 
