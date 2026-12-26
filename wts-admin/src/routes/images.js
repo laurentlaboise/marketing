@@ -1852,7 +1852,11 @@ async function analyzeImageWithGemini(imageBuffer, mimeType, filename, context =
       return await requestGeminiSeo(imageBuffer, mimeType, filename, apiKey, model, context);
     } catch (err) {
       lastErr = err;
-      if (!/was not found/i.test(err.message || '')) throw err;
+      const tryNext = /was not found|timed out|temporarily unavailable|high demand|rate-limited/i.test(
+        `${err.message || ''} ${err.detail || ''}`
+      );
+      if (!tryNext) throw err;
+      console.error(`Image SEO Gemini ${model} failed, trying next model:`, err.message);
     }
   }
   throw lastErr;
