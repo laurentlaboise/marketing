@@ -595,7 +595,7 @@ function generateArticleHTML(article) {
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <link rel="stylesheet" href="/css/share-dock.css?v=20261225share">
+    <link rel="stylesheet" href="/css/share-dock.css?v=20261225share6">
     <meta property="og:url" content="${articleUrl}">
     <meta property="article:published_time" content="${formatSchemaDate(article.published_at || article.created_at)}">
     ${article.updated_at ? `<meta property="article:modified_time" content="${formatSchemaDate(article.updated_at)}">` : ''}
@@ -1018,7 +1018,7 @@ ${JSON.stringify(faqSchema, null, 2)}
     </a>
 
     <script defer src="/js/services/article-sidebar.js"></script>
-    <script src="/js/share-dock.js?v=20261225share" defer></script>
+    <script src="/js/share-dock.js?v=20261225share6" defer></script>
     <script>
         // Back to top button
         function initBackToTop() {

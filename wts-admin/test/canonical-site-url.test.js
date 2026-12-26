@@ -11,6 +11,14 @@ test('old .website URLs rewrite to the live .com domain', () => {
     rewriteSiteUrl('https://www.wordsthatsells.website/en/'),
     'https://wordsthatsells.com/en/'
   );
+  assert.equal(
+    rewriteSiteUrl('https://admin.wordsthatsells.website/images/2203c36e-49f6-481a-8c4f-db875a3c98e0'),
+    'https://admin.wordsthatsells.com/images/2203c36e-49f6-481a-8c4f-db875a3c98e0'
+  );
+  assert.equal(
+    rewriteSiteUrl('<a href="https://admin.wordsthatsells.website/images/x">Choose an</a>'),
+    '<a href="https://admin.wordsthatsells.com/images/x">Choose an</a>'
+  );
 });
 
 test('old .website emails rewrite to the live .com mailbox', () => {

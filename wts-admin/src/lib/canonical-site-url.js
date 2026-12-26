@@ -3,25 +3,45 @@
  * wordsthatsells.website links from the previous domain.
  */
 
+function canonicalHostname(hostname) {
+  const host = String(hostname || '').toLowerCase();
+  if (host === 'wordsthatsells.website' || host === 'www.wordsthatsells.website') {
+    return 'wordsthatsells.com';
+  }
+  if (host.endsWith('.wordsthatsells.website')) {
+    return host.slice(0, -'.wordsthatsells.website'.length) + '.wordsthatsells.com';
+  }
+  return host;
+}
+
+function rewriteEmbeddedSiteHosts(value) {
+  return String(value)
+    .replace(/(^|[^a-z0-9.-])((?:[a-z0-9-]+\.)*)wordsthatsells\.website(?![a-z0-9.-])/gi, (full, prefix, subdomain) => {
+      const sub = String(subdomain || '').toLowerCase();
+      if (!sub || sub === 'www.') return `${prefix}wordsthatsells.com`;
+      return `${prefix}${sub}wordsthatsells.com`;
+    })
+    .replace(/@wordsthatsells\.website\b/gi, '@wordsthatsells.com');
+}
+
 function rewriteSiteUrl(value) {
   if (value == null) return value;
   const str = String(value);
   if (/^https?:\/\//i.test(str)) {
     try {
       const parsed = new URL(str);
-      if (parsed.hostname === 'wordsthatsells.website' || parsed.hostname === 'www.wordsthatsells.website') {
+      const nextHost = canonicalHostname(parsed.hostname);
+      if (nextHost !== parsed.hostname.toLowerCase()) {
         parsed.protocol = 'https:';
-        parsed.hostname = 'wordsthatsells.com';
+        parsed.hostname = nextHost;
         return parsed.toString();
       }
       return str;
     } catch (_) {
-      return str;
+      return rewriteEmbeddedSiteHosts(str);
     }
   }
-  return str
-    .replace(/(^|[\s"'<(])(?:www\.)?wordsthatsells\.website(?=\/|$)/gi, '$1wordsthatsells.com')
-    .replace(/@wordsthatsells\.website\b/gi, '@wordsthatsells.com');
+  return rewriteEmbeddedSiteHosts(str);
 }
 
 function rewriteMenuTree(nodes) {

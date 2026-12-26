@@ -10,6 +10,9 @@
  * so legacy rows lose it without waiting for a re-save.
  */
 
+const { rewriteSiteUrl } = require('./canonical-site-url');
+const { normalizeArticleSources, normalizeCategoryLabel, normalizeArticleImage } = require('./public-article');
+
 function escapeHtmlLite(s) {
   return String(s == null ? '' : s)
     .replace(/&/g, '&amp;')
@@ -24,6 +27,7 @@ function buildArticleListingTeaserHtml({
   author_name,
   time_to_read,
   category,
+  slug,
   content_labels,
 }) {
   const cl = content_labels && typeof content_labels === 'object' ? content_labels : {};
@@ -33,19 +37,20 @@ function buildArticleListingTeaserHtml({
       ? cl.key_points.map((kp) => (typeof kp === 'string' ? kp : (kp && kp.title) || '')).filter(Boolean)
       : []);
   const facts = Array.isArray(cl.facts) ? cl.facts.map(String).filter(Boolean).slice(0, 6) : [];
-  const sources = Array.isArray(cl.sources) ? cl.sources.slice(0, 4) : [];
+  const sources = normalizeArticleSources(cl.sources, slug, title);
   const desc = (cl.description || '').trim();
   const faqs = cl.faqs_count || 0;
   const read = time_to_read ? `${time_to_read} min read` : '';
   const author = author_name || 'Words That Sells';
-  const cat = category || '';
+  const cat = normalizeCategoryLabel(category || '');
+  const image = normalizeArticleImage(featured_image, slug, title);
   const metaBits = [author, read, faqs ? `${faqs} FAQs` : ''].filter(Boolean).join(' · ');
 
   const chapterLis = chapters.map((c) => `<li>${escapeHtmlLite(c)}</li>`).join('');
   const factLis = facts.map((f) => `<li>${escapeHtmlLite(f)}</li>`).join('');
   const sourceBadges = sources.map((src) => {
-    const name = typeof src === 'string' ? src : (src && src.name) || 'Source';
-    const href = typeof src === 'object' && src && src.url ? src.url : '';
+    const name = src.name || 'Source';
+    const href = src.url ? rewriteSiteUrl(src.url) : '';
     if (href) {
       return `<a href="${escapeHtmlLite(href)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#eef2ff;color:#1e3a8a;padding:4px 10px;border-radius:999px;font-size:12px;text-decoration:none;margin:0 6px 6px 0;">${escapeHtmlLite(name)}</a>`;
     }
@@ -56,7 +61,7 @@ function buildArticleListingTeaserHtml({
   if (!desc && !chapters.length && !facts.length) return null;
 
   return `<article class="preview-card" data-teaser-source="content_labels" style="font-family:Poppins,system-ui,sans-serif;max-width:520px;margin:0 auto;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;background:#fff;">
-  ${featured_image ? `<img src="${escapeHtmlLite(featured_image)}" alt="${escapeHtmlLite(title || '')}" style="width:100%;height:auto;display:block;" onerror="this.style.display='none'">` : ''}
+  ${image ? `<img src="${escapeHtmlLite(image)}" alt="${escapeHtmlLite(title || '')}" style="width:100%;height:auto;display:block;" onerror="this.style.display='none'">` : ''}
   <div style="padding:1.25rem 1.4rem 1.5rem;">
     ${cat ? `<span style="display:inline-block;background:#1f85c9;color:#fff;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:600;margin-bottom:10px;">${escapeHtmlLite(cat)}</span>` : ''}
     <h2 style="margin:0 0 8px;font-size:1.25rem;line-height:1.3;color:#122a3f;">${escapeHtmlLite(title || '')}</h2>

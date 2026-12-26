@@ -114,6 +114,166 @@ function loadTools() {
   });
 }
 
+function clipMeta(text, limit = 158) {
+  const clean = String(text || '').replace(/\s+/g, ' ').trim();
+  if (clean.length <= limit) return clean;
+  const cut = clean.slice(0, limit);
+  const space = cut.lastIndexOf(' ');
+  return `${(space > 80 ? cut.slice(0, space) : cut).replace(/[.,;:]+$/, '')}…`;
+}
+
+const SHARE_USE = {
+  'Conversational AI': 'drafting, research, and day-to-day assistant work',
+  'Research AI': 'source-backed research and briefings',
+  'SEO AI': 'keyword, backlink, and content research',
+  'Writing AI': 'clearer marketing and website copy',
+  'Video AI': 'explainers, ads, and social video',
+  'Image Generation': 'original images for campaigns and content',
+  'Image Tools': 'cleaning up and preparing marketing images',
+  'Design AI': 'layouts, mockups, and visual drafts',
+  'Coding AI': 'writing, reviewing, and shipping code',
+  'Automation': 'connecting apps and removing repetitive work',
+  'Marketing Automation': 'campaign workflows and follow-up',
+  'Sales AI': 'prospecting, outreach, and pipeline work',
+  'Customer Service': 'support replies and customer conversations',
+  'Voice AI': 'voiceovers, narration, and spoken content',
+  'Transcription': 'turning calls and videos into searchable notes',
+  'Analytics AI': 'reading performance data and finding patterns',
+  'Email Marketing': 'email campaigns and audience follow-up',
+  'Email AI': 'inbox triage and faster email replies',
+  'Presentations': 'decks and client presentations',
+  'Productivity': 'notes, planning, and everyday team work',
+  'No-Code': 'building pages and apps without a developer',
+  'AI Platform': 'running models and AI apps in production',
+  'AI Frameworks': 'building custom AI apps and agents',
+  'Vector DB': 'search and retrieval over your own content',
+  'Backend': 'the data and auth layer behind an app'
+};
+
+function firstSentence(text) {
+  const clean = String(text || '')
+    .replace(/\s+/g, ' ')
+    .replace(/\.\s+[^.]+ sits in the .+$/i, '')
+    .trim();
+  const match = clean.match(/^(.+?[.!?])(?:\s|$)/);
+  return (match ? match[1] : clean).replace(/[.…]+$/, '').trim();
+}
+
+const SHARE_FIT = {
+  'Conversational AI': {
+    need: 'you need a daily assistant for writing, research, or planning',
+    skip: 'you only need one specialist tool such as SEO, video, or design'
+  },
+  'Research AI': {
+    need: 'you need answers tied to sources or your own documents',
+    skip: 'you only need image, video, or design generation'
+  },
+  'SEO AI': {
+    need: 'you work on keywords, backlinks, or search content',
+    skip: 'search visibility is not part of your work'
+  },
+  'Writing AI': {
+    need: 'you publish marketing, website, or client copy',
+    skip: 'you do not write or edit public-facing text'
+  },
+  'Video AI': {
+    need: 'you need explainers, ads, or social video',
+    skip: 'you do not produce video'
+  },
+  'Image Generation': {
+    need: 'you need original campaign or content images',
+    skip: 'you only need photo cleanup or layout tools'
+  },
+  'Image Tools': {
+    need: 'you need to clean up or prepare marketing images',
+    skip: 'you need a full image generator or design suite'
+  },
+  'Design AI': {
+    need: 'you need layouts, mockups, or visual drafts quickly',
+    skip: 'you already have a designer and a finished brand system'
+  },
+  'Coding AI': {
+    need: 'you write, review, or ship code',
+    skip: 'you do not work in a codebase'
+  },
+  'Automation': {
+    need: 'you want apps connected and repetitive work removed',
+    skip: 'your workflow is already simple and manual'
+  },
+  'Marketing Automation': {
+    need: 'you run campaign follow-up and nurture sequences',
+    skip: 'you do not send ongoing marketing campaigns'
+  },
+  'Sales AI': {
+    need: 'you prospect, outreach, or manage a pipeline',
+    skip: 'you do not sell or follow up with leads'
+  },
+  'Customer Service': {
+    need: 'you handle support replies and customer conversations',
+    skip: 'you do not run a support inbox'
+  },
+  'Voice AI': {
+    need: 'you need voiceovers, narration, or spoken content',
+    skip: 'you do not publish audio or video with voice'
+  },
+  'Transcription': {
+    need: 'you need calls or videos turned into searchable notes',
+    skip: 'you do not record meetings, interviews, or videos'
+  },
+  'Analytics AI': {
+    need: 'you need to read performance data and spot patterns',
+    skip: 'you do not track campaign or product metrics'
+  },
+  'Email Marketing': {
+    need: 'you send campaigns and follow up with an audience',
+    skip: 'you do not run email marketing'
+  },
+  'Email AI': {
+    need: 'you want faster inbox triage and replies',
+    skip: 'email is not a daily workload for you'
+  },
+  'Presentations': {
+    need: 'you build decks for clients or internal reviews',
+    skip: 'you rarely present slides'
+  },
+  'Productivity': {
+    need: 'you need notes, planning, and everyday team work in one place',
+    skip: 'your current notes and planning tools already cover this'
+  },
+  'No-Code': {
+    need: 'you need pages or apps without hiring a developer',
+    skip: 'you already have a developer and a finished site'
+  },
+  'AI Platform': {
+    need: 'you run models or AI apps in production',
+    skip: 'you only need a ready-made chat or marketing tool'
+  },
+  'AI Frameworks': {
+    need: 'you are building custom AI apps or agents',
+    skip: 'you want a finished tool rather than a developer kit'
+  },
+  'Vector DB': {
+    need: 'you need search over your own documents or product content',
+    skip: 'you do not store content that an app must retrieve'
+  },
+  'Backend': {
+    need: 'you need the data and login layer behind an app',
+    skip: 'you are choosing a marketing tool rather than building software'
+  }
+};
+
+function shareDescription(tool) {
+  const name = tool.name || 'This tool';
+  const first = firstSentence(tool.description) || `${name} is an AI tool`;
+  const fit = SHARE_FIT[tool.category] || {
+    need: 'you need practical help with marketing or operations',
+    skip: 'you already have a tool that covers this job'
+  };
+  const pricing = tool.pricing_model || tool.pricing || '';
+  const priceBit = pricing ? ` Pricing: ${pricing}.` : '';
+  return `${name}: ${first}. Use it if ${fit.need}. Skip it if ${fit.skip}.${priceBit} Full review on WordsThatSells.`;
+}
+
 function relatedTools(tool, all, limit = 6) {
   return all
     .filter((t) => t.slug !== tool.slug && t.category === tool.category)
@@ -127,6 +287,9 @@ function renderPage(tool, related) {
   const pricing = tool.pricing_model || tool.pricing || 'Unknown';
   const rating = tool.rating != null ? String(tool.rating) : null;
   const logo = tool.logo_url || tool.logo || '';
+  const logoSrc = logo.startsWith('https://wordsthatsells.com/images/')
+    ? logo.replace('https://wordsthatsells.com', '')
+    : logo;
   const website = tool.website_url || tool.website_link || '';
   const appStore = tool.app_store_url || tool.app_store_link || '';
   const playStore = tool.play_store_url || tool.play_store_link || '';
@@ -135,7 +298,17 @@ function renderPage(tool, related) {
   const cons = seedSpecific(tool.cons || []);
   const whoShouldUse = seedSpecific(tool.who_should_use || tool.whoShouldUse || []);
   const description = tool.description || '';
-  const metaDesc = String(description).replace(/\s+/g, ' ').trim().slice(0, 158);
+  const shareDesc = shareDescription(tool);
+  const pageCopy = shareDesc.replace(/\s*Full review on WordsThatSells\.?$/i, '').trim() || firstSentence(description) || `${name} is an AI tool.`;
+  const metaDesc = clipMeta(pageCopy);
+  const fit = SHARE_FIT[category] || {
+    need: 'you need practical help with marketing or operations',
+    skip: 'you already have a tool that covers this job'
+  };
+  const whoLines = whoShouldUse.length
+    ? whoShouldUse
+    : [`Use it if ${fit.need}.`, `Skip it if ${fit.skip}.`];
+  const shareImage = `https://wordsthatsells.com/images/ai-tools/share/${slug}.png`;
   const canonical = `${SITE}/en/resources/ai-tools/${slug}/`;
   const title = `${name}: AI Tool Review, Features & Pricing | WordsThatSells`;
 
@@ -143,7 +316,7 @@ function renderPage(tool, related) {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
     name,
-    description: metaDesc,
+    description: pageCopy,
     applicationCategory: category,
     operatingSystem: 'Web',
     url: canonical,
@@ -203,18 +376,26 @@ function renderPage(tool, related) {
   <meta name="keywords" content="${escAttr(`${name}, ${category}, AI tool, ${name} review, ${name} pricing, digital marketing AI`)}">
   <link rel="canonical" href="${escAttr(canonical)}">
   <link rel="alternate" hreflang="en" href="${escAttr(canonical)}">
-  <link rel="alternate" hreflang="x-default" href="${SITE}/en/resources/ai-tools/">
+  <link rel="alternate" hreflang="th" href="${SITE}/th/resources/ai-tools/${escAttr(slug)}/">
+  <link rel="alternate" hreflang="fr" href="${SITE}/fr/resources/ai-tools/${escAttr(slug)}/">
+  <link rel="alternate" hreflang="x-default" href="${escAttr(canonical)}">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="${escAttr(`${name} — AI Tool Guide`)}">
-  <meta property="og:description" content="${escAttr(metaDesc)}">
+  <meta property="og:title" content="${escAttr(`${name} — AI Tool Guide | WordsThatSells`)}">
+  <meta property="og:description" content="${escAttr(shareDesc)}">
   <meta property="og:url" content="${escAttr(canonical)}">
   <meta property="og:site_name" content="WordsThatSells">
-  ${logo ? `<meta property="og:image" content="${escAttr(logo)}">` : ''}
+  <meta property="og:image" content="${escAttr(shareImage)}">
+  <meta property="og:image:secure_url" content="${escAttr(shareImage)}">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="1200">
+  <meta property="og:image:alt" content="${escAttr(`${name} logo`)}">
+  <link rel="image_src" href="${escAttr(shareImage)}">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="${escAttr(`${name} — AI Tool Guide`)}">
-  <meta name="twitter:description" content="${escAttr(metaDesc)}">
-  ${logo ? `<meta name="twitter:image" content="${escAttr(logo)}">` : ''}
-  <link rel="stylesheet" href="/css/share-dock.css?v=20261225share">
+  <meta name="twitter:title" content="${escAttr(`${name} — AI Tool Guide | WordsThatSells`)}">
+  <meta name="twitter:description" content="${escAttr(shareDesc)}">
+  <meta name="twitter:image" content="${escAttr(shareImage)}">
+  <link rel="stylesheet" href="/css/share-dock.css?v=20261225share6">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
   ${GTAG}
   <link rel="stylesheet" href="/css/main.css">
@@ -270,7 +451,7 @@ function renderPage(tool, related) {
     <a class="back" href="/en/resources/ai-tools/"><i class="fas fa-arrow-left"></i> All AI tools</a>
 
     <header class="hero">
-      ${logo ? `<img src="${escAttr(logo)}" alt="${escAttr(name)} logo" width="96" height="96" loading="eager">` : '<div></div>'}
+      ${logo ? `<img src="${escAttr(logoSrc)}" alt="${escAttr(name)} logo" width="96" height="96" loading="eager">` : '<div></div>'}
       <div>
         <div>
           <span class="badge neutral"><i class="fas fa-folder-open"></i> ${esc(category)}</span>
@@ -278,7 +459,7 @@ function renderPage(tool, related) {
           ${rating ? `<span class="badge neutral"><i class="fas fa-star" style="color:#f59e0b"></i> ${esc(rating)} / 5</span>` : ''}
         </div>
         <h1>${esc(name)}</h1>
-        <p class="lead">${esc(String(description).split(/\n/)[0] || `${name} is an AI tool for ${category}.`)}</p>
+        <p class="lead">${esc(pageCopy)}</p>
       </div>
     </header>
 
@@ -292,7 +473,7 @@ function renderPage(tool, related) {
     <section>
       <h2>What is ${esc(name)}?</h2>
       <div class="card">
-        ${paragraphs(description)}
+        ${paragraphs(pageCopy)}
       </div>
     </section>
 
@@ -312,10 +493,10 @@ function renderPage(tool, related) {
       </div>` : ''}
     </section>` : ''}
 
-    ${whoShouldUse.length ? `<section>
+    <section>
       <h2>Who should use ${esc(name)}?</h2>
-      <div class="card">${listHtml(whoShouldUse)}</div>
-    </section>` : ''}
+      <div class="card">${listHtml(whoLines)}</div>
+    </section>
 
     <section>
       <h2>Pricing</h2>
@@ -352,7 +533,7 @@ function renderPage(tool, related) {
       <div class="footer-bottom"></div>
     </div>
   </footer>
-  <script src="/js/share-dock.js?v=20261225share" defer></script>
+  <script src="/js/share-dock.js?v=20261225share6" defer></script>
   <script src="/js/services/footer-loader.js"></script>
 </body>
 </html>

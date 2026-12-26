@@ -40,9 +40,13 @@
     return /\/resources\/ai-tools\/[^/]+\/?$/i.test(pathName());
   }
 
+  function isAutomationIndex() {
+    return /\/resources\/ai-tools\/?$/i.test(pathName());
+  }
+
   function contentType() {
     if (isGlossaryArticle()) return 'glossary';
-    if (isAutomationPage()) return 'automation';
+    if (isAutomationPage() || isAutomationIndex()) return 'automation';
     return 'article';
   }
 
@@ -86,13 +90,26 @@
     }
   }
 
+  function isWeakShareImage(url) {
+    return !url
+      || /google\.com\/s2\/favicons/i.test(url)
+      || /\.svg($|\?)/i.test(url);
+  }
+
+  function toolShareImage() {
+    var match = pathName().match(/\/resources\/ai-tools\/([^/]+)\/?$/i);
+    if (!match) return '';
+    return 'https://wordsthatsells.com/images/ai-tools/share/' + match[1] + '.png';
+  }
+
   function shareImageUrl() {
+    if (isAutomationPage()) return toolShareImage();
     var featured = document.querySelector('img.featured-image');
     var featuredSrc = featured ? (featured.currentSrc || featured.getAttribute('src') || '') : '';
     var og = metaContent('meta[property="og:image"]');
     var chosen = absoluteUrl(og || featuredSrc);
-    if (!chosen || /google\.com\/s2\/favicons/i.test(chosen)) {
-      chosen = absoluteUrl(featuredSrc || og);
+    if (isWeakShareImage(chosen)) {
+      chosen = absoluteUrl(featuredSrc);
     }
     if (/\.webp($|\?)/i.test(chosen)) {
       chosen = chosen.replace(/\.webp($|\?)/i, '.jpg$1');
@@ -113,10 +130,17 @@
 
   function syncShareImage() {
     var image = shareImageUrl();
-    if (!image || /google\.com\/s2\/favicons/i.test(image)) return;
+    if (!image || isWeakShareImage(image)) return;
     setMeta('meta[property="og:image"]', 'property', 'og:image', image);
+    setMeta('meta[property="og:image:secure_url"]', 'property', 'og:image:secure_url', image);
     setMeta('meta[name="twitter:image"]', 'name', 'twitter:image', image);
     setMeta('meta[property="og:image:type"]', 'property', 'og:image:type', /\.png($|\?)/i.test(image) ? 'image/png' : 'image/jpeg');
+    setMeta('meta[property="og:image:width"]', 'property', 'og:image:width', isAutomationPage() ? '1200' : '1280');
+    setMeta('meta[property="og:image:height"]', 'property', 'og:image:height', isAutomationPage() ? '1200' : '853');
+    if (isAutomationPage()) {
+      var toolName = pageTitle().split('—')[0].trim() || 'AI tool';
+      setMeta('meta[property="og:image:alt"]', 'property', 'og:image:alt', toolName + ' logo');
+    }
   }
 
   function pageTitle() {
@@ -124,6 +148,23 @@
       || metaContent('meta[name="twitter:title"]')
       || (document.title || '').replace(/\s*\|\s*WordsThatSells.*$/i, '').trim()
       || 'WordsThatSells';
+  }
+
+  function pageDescription() {
+    return metaContent('meta[property="og:description"]')
+      || metaContent('meta[name="description"]')
+      || '';
+  }
+
+  function shareText(url) {
+    var title = pageTitle();
+    var desc = pageDescription();
+    var link = url || canonicalUrl();
+    var parts = [title];
+    if (desc && desc !== title) parts.push(desc);
+    var text = parts.join('\n\n');
+    if (text.indexOf(link) === -1) text += '\n\n' + link;
+    return text;
   }
 
   function trackedUrl(platform) {
@@ -139,14 +180,17 @@
   }
 
   function shareHref(platform) {
-    var url = encodeURIComponent(trackedUrl(platform));
-    var text = encodeURIComponent(pageTitle());
-    if (platform === 'facebook') return 'https://www.facebook.com/sharer/sharer.php?u=' + url;
+    var rawUrl = trackedUrl(platform);
+    var url = encodeURIComponent(rawUrl);
+    var text = encodeURIComponent(shareText(rawUrl));
+    if (platform === 'facebook') {
+      return 'https://www.facebook.com/sharer/sharer.php?u=' + url + '&quote=' + text;
+    }
     if (platform === 'x') return 'https://twitter.com/intent/tweet?url=' + url + '&text=' + text;
     if (platform === 'linkedin') return 'https://www.linkedin.com/sharing/share-offsite/?url=' + url;
-    if (platform === 'whatsapp') return 'https://api.whatsapp.com/send?text=' + text + '%20' + url;
+    if (platform === 'whatsapp') return 'https://api.whatsapp.com/send?text=' + text;
     if (platform === 'telegram') return 'https://t.me/share/url?url=' + url + '&text=' + text;
-    return trackedUrl(platform);
+    return rawUrl;
   }
 
   function trackShare(platform) {
@@ -163,7 +207,7 @@
     if (document.querySelector('link[href^="/css/share-dock.css"]')) return;
     var link = document.createElement('link');
     link.rel = 'stylesheet';
-    link.href = '/css/share-dock.css?v=20261225share';
+    link.href = '/css/share-dock.css?v=20261225share6';
     document.head.appendChild(link);
   }
 
@@ -253,8 +297,9 @@
       event.preventDefault();
       var url = trackedUrl('native');
       var title = pageTitle();
+      var text = shareText(url);
       if (navigator.share) {
-        var payload = { title: title, text: title, url: url };
+        var payload = { title: title, text: text, url: url };
         var image = shareImageUrl();
         var shareNow = function (data) {
           navigator.share(data).then(function () {
@@ -367,7 +412,7 @@
   }
 
   function init() {
-    if (!isGlossaryArticle() && !isArticlePage() && !isAutomationPage()) return;
+    if (!isGlossaryArticle() && !isArticlePage() && !isAutomationPage() && !isAutomationIndex()) return;
     ensureStyles();
     ensureIcons();
     syncShareImage();

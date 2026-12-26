@@ -960,6 +960,7 @@ src="https://www.facebook.com/tr?id=870830501505334&ev=PageView&noscript=1"
 
     <!-- Quote Tab -->
 
+    <script src="/js/article-preview-pills.js"></script>
     <script>
         // API Configuration - WTS Admin Backend
         const API_BASE_URL = 'https://admin.wordsthatsells.com/api/public';
@@ -987,7 +988,7 @@ src="https://www.facebook.com/tr?id=870830501505334&ev=PageView&noscript=1"
                 short_description: 'South Korea’s AI Basic Act is live. Practical compliance steps for marketers and SEA teams targeting Korean markets.',
                 date: '2026-01-27',
                 featured: true,
-                published_url: 'https://wordsthatsells.com/th/articles/south-korea-ai-law-compliance-what-marketers-need-to-know-in-2026.html',
+                published_url: 'https://wordsthatsells.com/en/articles/south-korea-ai-law-compliance-what-marketers-need-to-know-in-2026.html',
                 sidebar_content: '<p>ระดับความเสี่ยง การติดฉลาก ค่าปรับ และแนวทางปฏิบัติสำหรับนักการตลาด</p>',
                 full_article_content: ''
             },
@@ -1000,7 +1001,7 @@ src="https://www.facebook.com/tr?id=870830501505334&ev=PageView&noscript=1"
                 short_description: 'Where AI creates real ROI for SMEs across Laos, Thailand, Vietnam, Indonesia, and Singapore—and a 90-day playbook.',
                 date: '2026-01-26',
                 featured: true,
-                published_url: 'https://wordsthatsells.com/th/articles/ai-in-southeast-asia-market-opportunities-and-business-transformation-in-2026.html',
+                published_url: 'https://wordsthatsells.com/en/articles/ai-in-southeast-asia-market-opportunities-and-business-transformation-in-2026.html',
                 sidebar_content: '<p>โอกาส ความเสี่ยง กรณีการใช้งาน SEO/เนื้อหา และแผนการนำไปปฏิบัติจริง</p>',
                 full_article_content: ''
             }
@@ -1134,7 +1135,7 @@ src="https://www.facebook.com/tr?id=870830501505334&ev=PageView&noscript=1"
 
                 // Transform API data to match expected format
                 // Note: API already returns only published articles
-                blogPosts = mergeStaticบทความ(list.map(article => transformArticle(article)));
+                blogPosts = mergeStaticบทความ(list.map(article => transformArticle(article))).map(post => window.WTSArticlePreview.normalizeListingArticle(post));
 
                 // Extract unique categories from all articles
                 categories = [...new Set(blogPosts.flatMap(post => post.categories))].filter(cat => cat && cat.trim()).sort();
@@ -1147,7 +1148,7 @@ src="https://www.facebook.com/tr?id=870830501505334&ev=PageView&noscript=1"
             } catch (error) {
                 console.error('Error fetching data:', error);
                 // Fallback: still show static articles so the blog is never empty
-                blogPosts = mergeStaticบทความ([]);
+                blogPosts = mergeStaticบทความ([]).map(post => window.WTSArticlePreview.normalizeListingArticle(post));
                 categories = [...new Set(blogPosts.flatMap(post => post.categories))].filter(Boolean).sort();
                 featuredPosts = blogPosts.filter(post => post.featured);
                 isLoading = false;
@@ -1175,6 +1176,7 @@ src="https://www.facebook.com/tr?id=870830501505334&ev=PageView&noscript=1"
                 // now carries the real article body (used for reading time)
                 teaser_content: article.teaser_content || '',
                 full_article_content: article.full_article_content || '',
+                content_labels: article.content_labels || {},
                 published_url: normalizeArticleUrl(article.published_url || '', slug),
                 // Social metadata from admin backend
                 social_meta: {
@@ -1191,7 +1193,7 @@ src="https://www.facebook.com/tr?id=870830501505334&ev=PageView&noscript=1"
                     canonical_url: sm.canonical_url || ''
                 },
                 // Link opens in slide panel - no external page needed
-                read_more_link: '#'
+                read_more_link: normalizeArticleUrl(article.published_url || '', slug)
             };
         }
 

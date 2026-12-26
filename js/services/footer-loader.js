@@ -52,12 +52,12 @@
     if (!document.querySelector('link[href^="/css/share-dock.css"]')) {
       var css = document.createElement('link');
       css.rel = 'stylesheet';
-      css.href = '/css/share-dock.css?v=20261225share';
+      css.href = '/css/share-dock.css?v=20261225share6';
       document.head.appendChild(css);
     }
     if (document.querySelector('script[src^="/js/share-dock.js"]')) return;
     var script = document.createElement('script');
-    script.src = '/js/share-dock.js?v=20261225share';
+    script.src = '/js/share-dock.js?v=20261225share6';
     script.defer = true;
     document.head.appendChild(script);
   }

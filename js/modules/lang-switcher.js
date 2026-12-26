@@ -13,8 +13,9 @@
 //    covers SPA-style article URLs (/en/articles/slug) where the address
 //    bar differs from the shell file the page was served from.
 //  - keeps aria-current on the active language in sync with the address.
-//  - stores the long-lived `wts_lang` cookie on click so the root router
-//    (/index.html) honours the explicit choice on the next visit.
+//  - stores the long-lived `wts_lang` cookie on click. The domain root
+//    now shows the main homepage; language choice is applied only when
+//    the visitor uses this switcher.
 
 export const LANGUAGES = [
   { dir: 'en', hreflang: 'en', label: 'EN', name: 'English' },
