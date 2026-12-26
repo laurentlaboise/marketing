@@ -30,6 +30,7 @@ test('applyFeaturedImageToHtml publishes the library image into the tool page', 
   <style>
     .hero img { width:96px; }
   </style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"NotebookLM","image":"https://wordsthatsells.com/images/ai-tools/notebooklm.png"}</script>
 </head><body>
     <header class="hero"><h1>NotebookLM</h1></header>
     <img class="featured-image" src="/images/ai-tools/share/notebooklm.png?v=20261226featured" alt="NotebookLM">
@@ -44,5 +45,6 @@ test('applyFeaturedImageToHtml publishes the library image into the tool page', 
   assert.match(next, /src="https:\/\/wordsthatsells.com\/images\/og\/notebooklm-featured.webp"/);
   assert.match(next, /og:image" content="https:\/\/wordsthatsells.com\/images\/og\/notebooklm-featured.webp"/);
   assert.match(next, /ai-tool-featured\.js/);
+  assert.match(next, /"image":"https:\/\/wordsthatsells.com\/images\/og\/notebooklm-featured.webp"/);
   assert.doesNotMatch(next, /share\/notebooklm\.png\?v=20261226featured/);
 });

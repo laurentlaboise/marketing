@@ -65,6 +65,15 @@
     }
     link.setAttribute('href', url);
 
+    var schema = document.querySelector('script[type="application/ld+json"]');
+    if (schema) {
+      try {
+        var data = JSON.parse(schema.textContent);
+        data.image = url;
+        schema.textContent = JSON.stringify(data);
+      } catch (e) { /* keep the published schema if it is not valid JSON */ }
+    }
+
     if (window.wtsRefreshShareDock) window.wtsRefreshShareDock();
   }
 

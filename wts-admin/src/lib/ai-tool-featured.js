@@ -81,7 +81,23 @@ function featuredImgTag({ url, alt, width, height }) {
   if (!url) {
     return '    <img class="featured-image" alt="" width="1200" height="630" hidden>';
   }
-  return `    <img class="featured-image" src="${escapeAttr(url)}" alt="${escapeAttr(alt)}" width="${width || 1200}" height="${height || 630}" loading="eager">`;
+  return `    <img class="featured-image" src="${escapeAttr(url)}" alt="${escapeAttr(alt)}" width="${width || 1200}" height="${height || 630}" loading="eager" decoding="async">`;
+}
+
+function setSchemaImage(html, url) {
+  if (!url) return html;
+  return html.replace(
+    /(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/i,
+    (full, open, json, close) => {
+      try {
+        const data = JSON.parse(json);
+        data.image = url;
+        return `${open}${JSON.stringify(data)}${close}`;
+      } catch (_) {
+        return full;
+      }
+    }
+  );
 }
 
 function applyFeaturedImageToHtml(html, options = {}) {
@@ -108,6 +124,7 @@ function applyFeaturedImageToHtml(html, options = {}) {
     next = setMeta(next, 'property', 'og:image:alt', alt);
     next = setMeta(next, 'name', 'twitter:image', url);
     next = setLink(next, 'image_src', url);
+    next = setSchemaImage(next, url);
   } else if (options.slug) {
     const fallback = `https://wordsthatsells.com/images/ai-tools/share/${options.slug}.png`;
     next = setMeta(next, 'property', 'og:image', fallback);
