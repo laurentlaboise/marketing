@@ -82,6 +82,7 @@ module.exports = {
         { from: 'sitemap-google.xml', to: 'sitemap-google.xml', noErrorOnMissing: true },
         { from: 'sitemap-index.xml', to: 'sitemap-index.xml', noErrorOnMissing: true },
         { from: 'llms.txt', to: 'llms.txt', noErrorOnMissing: true },
+        { from: 'llms-full.txt', to: 'llms-full.txt', noErrorOnMissing: true },
         { from: 'llm.txt', to: 'llm.txt', noErrorOnMissing: true },
         { from: '_headers', to: '[name]', noErrorOnMissing: true },
         { from: '_redirects', to: '[name]', noErrorOnMissing: true },

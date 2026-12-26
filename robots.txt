@@ -33,3 +33,5 @@ Sitemap: https://wordsthatsells.com/sitemap-images.xml
 
 # LLM guidance
 Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /llm.txt

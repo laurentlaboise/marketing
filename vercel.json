@@ -4,6 +4,126 @@
       "source": "/",
       "destination": "/en/",
       "permanent": true
+    },
+    {
+      "source": "/en/resources/ai-tools/v0",
+      "destination": "/en/resources/ai-tools/v0-by-vercel/",
+      "permanent": true
+    },
+    {
+      "source": "/en/resources/ai-tools/v0/",
+      "destination": "/en/resources/ai-tools/v0-by-vercel/",
+      "permanent": true
+    },
+    {
+      "source": "/en/resources/ai-tools/bardeen-ai",
+      "destination": "/en/resources/ai-tools/bardeen/",
+      "permanent": true
+    },
+    {
+      "source": "/en/resources/ai-tools/bardeen-ai/",
+      "destination": "/en/resources/ai-tools/bardeen/",
+      "permanent": true
+    },
+    {
+      "source": "/en/resources/ai-tools/aider-cli",
+      "destination": "/en/resources/ai-tools/aider/",
+      "permanent": true
+    },
+    {
+      "source": "/en/resources/ai-tools/aider-cli/",
+      "destination": "/en/resources/ai-tools/aider/",
+      "permanent": true
+    },
+    {
+      "source": "/en/resources/ai-tools/frase-ai",
+      "destination": "/en/resources/ai-tools/frase/",
+      "permanent": true
+    },
+    {
+      "source": "/en/resources/ai-tools/frase-ai/",
+      "destination": "/en/resources/ai-tools/frase/",
+      "permanent": true
+    },
+    {
+      "source": "/th/resources/ai-tools/v0",
+      "destination": "/th/resources/ai-tools/v0-by-vercel/",
+      "permanent": true
+    },
+    {
+      "source": "/th/resources/ai-tools/v0/",
+      "destination": "/th/resources/ai-tools/v0-by-vercel/",
+      "permanent": true
+    },
+    {
+      "source": "/th/resources/ai-tools/bardeen-ai",
+      "destination": "/th/resources/ai-tools/bardeen/",
+      "permanent": true
+    },
+    {
+      "source": "/th/resources/ai-tools/bardeen-ai/",
+      "destination": "/th/resources/ai-tools/bardeen/",
+      "permanent": true
+    },
+    {
+      "source": "/th/resources/ai-tools/aider-cli",
+      "destination": "/th/resources/ai-tools/aider/",
+      "permanent": true
+    },
+    {
+      "source": "/th/resources/ai-tools/aider-cli/",
+      "destination": "/th/resources/ai-tools/aider/",
+      "permanent": true
+    },
+    {
+      "source": "/th/resources/ai-tools/frase-ai",
+      "destination": "/th/resources/ai-tools/frase/",
+      "permanent": true
+    },
+    {
+      "source": "/th/resources/ai-tools/frase-ai/",
+      "destination": "/th/resources/ai-tools/frase/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/resources/ai-tools/v0",
+      "destination": "/fr/resources/ai-tools/v0-by-vercel/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/resources/ai-tools/v0/",
+      "destination": "/fr/resources/ai-tools/v0-by-vercel/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/resources/ai-tools/bardeen-ai",
+      "destination": "/fr/resources/ai-tools/bardeen/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/resources/ai-tools/bardeen-ai/",
+      "destination": "/fr/resources/ai-tools/bardeen/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/resources/ai-tools/aider-cli",
+      "destination": "/fr/resources/ai-tools/aider/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/resources/ai-tools/aider-cli/",
+      "destination": "/fr/resources/ai-tools/aider/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/resources/ai-tools/frase-ai",
+      "destination": "/fr/resources/ai-tools/frase/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/resources/ai-tools/frase-ai/",
+      "destination": "/fr/resources/ai-tools/frase/",
+      "permanent": true
     }
   ],
   "rewrites": [

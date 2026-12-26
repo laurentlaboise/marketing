@@ -285,7 +285,6 @@ function renderPage(tool, related) {
   const name = tool.name;
   const category = tool.category || 'AI Tools';
   const pricing = tool.pricing_model || tool.pricing || 'Unknown';
-  const rating = tool.rating != null ? String(tool.rating) : null;
   const logo = tool.logo_url || tool.logo || '';
   const logoSrc = logo.startsWith('https://wordsthatsells.com/images/')
     ? logo.replace('https://wordsthatsells.com', '')
@@ -328,15 +327,11 @@ function renderPage(tool, related) {
       description: pricing,
       url: website || canonical
     },
-    aggregateRating: rating
-      ? {
-          '@type': 'AggregateRating',
-          ratingValue: rating,
-          bestRating: '5',
-          worstRating: '1',
-          ratingCount: '1'
-        }
-      : undefined
+    author: {
+      '@type': 'Person',
+      name: 'Laurent Laboise',
+      url: 'https://wordsthatsells.com/en/company/laurent-laboise/'
+    }
   };
 
   const relatedHtml = related.length
@@ -467,7 +462,6 @@ function renderPage(tool, related) {
         <div>
           <span class="badge neutral"><i class="fas fa-folder-open"></i> ${esc(category)}</span>
           <span class="badge"><i class="fas fa-tag"></i> ${esc(pricing)}</span>
-          ${rating ? `<span class="badge neutral"><i class="fas fa-star" style="color:#f59e0b"></i> ${esc(rating)} / 5</span>` : ''}
         </div>
         <h1>${esc(name)}</h1>
         <p class="lead">${esc(pageCopy)}</p>
@@ -519,6 +513,13 @@ function renderPage(tool, related) {
     </section>
 
     <section>
+      <h2>Review and sources</h2>
+      <div class="card">
+        <p>Curated and reviewed by <a href="/en/company/laurent-laboise/">Laurent Laboise</a>, founder of WordsThatSells. This listing is based on the vendor website and public documentation. It is not a hands-on lab test and it does not use a star rating. Outbound links are not affiliate links.</p>
+      </div>
+    </section>
+
+    <section>
       <h2>Get ${esc(name)}</h2>
       <div class="cta-bar">
         ${websiteBtn}
@@ -556,7 +557,15 @@ function renderPage(tool, related) {
 
 function cleanOldToolDirs(tools) {
   if (!fs.existsSync(OUT_DIR)) return;
-  const keep = new Set(['index.html', ...tools.map((t) => t.slug)]);
+  const keep = new Set([
+    'index.html',
+    ...tools.map((t) => t.slug),
+    'v0',
+    'bardeen-ai',
+    'aider-cli',
+    'frase-ai',
+    'methodology',
+  ]);
   for (const ent of fs.readdirSync(OUT_DIR, { withFileTypes: true })) {
     if (!ent.isDirectory()) continue;
     if (keep.has(ent.name)) continue;
@@ -567,7 +576,8 @@ function cleanOldToolDirs(tools) {
 }
 
 function main() {
-  const tools = loadTools();
+  const DUPLICATE_SLUGS = new Set(['v0', 'bardeen-ai', 'aider-cli', 'frase-ai']);
+  const tools = loadTools().filter((t) => !DUPLICATE_SLUGS.has(t.slug) && t.status !== 'inactive');
   if (CLEAN) cleanOldToolDirs(tools);
 
   let written = 0;

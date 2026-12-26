@@ -64,6 +64,14 @@
     </image:image>
   </url>
   <url>
+    <loc>https://wordsthatsells.com/en/company/laurent-laboise/</loc>
+    <image:image>
+      <image:loc>https://cdn.jsdelivr.net/gh/laurentlaboise/marketing@main/images/AIDigitalMarketingthailandlaossoutheastasia.webp</image:loc>
+      <image:title>WordsThatSells</image:title>
+      <image:caption>WordsThatSells</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://wordsthatsells.com/en/digital-marketing-services/business-tools/</loc>
     <image:image>
       <image:loc>https://cdn.jsdelivr.net/gh/laurentlaboise/marketing@main/images/AIDigitalMarketingthailandlaossoutheastasia.webp</image:loc>
@@ -120,143 +128,135 @@
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/10web/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>10Web logo</image:title>
-      <image:caption>10Web logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/10web-featured.webp</image:loc>
+      <image:title>10Web</image:title>
+      <image:caption>10Web</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/activecampaign/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>ActiveCampaign logo</image:title>
-      <image:caption>ActiveCampaign logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/activecampaign-featured.webp</image:loc>
+      <image:title>ActiveCampaign</image:title>
+      <image:caption>ActiveCampaign</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/activepieces/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Activepieces logo</image:title>
-      <image:caption>Activepieces logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/activepieces-featured.webp</image:loc>
+      <image:title>Activepieces</image:title>
+      <image:caption>Activepieces</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/ada/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Ada logo</image:title>
-      <image:caption>Ada logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/ada-featured.webp</image:loc>
+      <image:title>Ada</image:title>
+      <image:caption>Ada</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/adobe-firefly/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Adobe Firefly logo</image:title>
-      <image:caption>Adobe Firefly logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/adobe-firefly-featured.webp</image:loc>
+      <image:title>Adobe Firefly</image:title>
+      <image:caption>Adobe Firefly</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/adobe-podcast/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Adobe Podcast logo</image:title>
-      <image:caption>Adobe Podcast logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/adobe-podcast-featured.webp</image:loc>
+      <image:title>Adobe Podcast</image:title>
+      <image:caption>Adobe Podcast</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/ahrefs/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Ahrefs logo</image:title>
-      <image:caption>Ahrefs logo</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://wordsthatsells.com/en/resources/ai-tools/aider-cli/</loc>
-    <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Aider CLI logo</image:title>
-      <image:caption>Aider CLI logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/ahrefs-featured.webp</image:loc>
+      <image:title>Ahrefs</image:title>
+      <image:caption>Ahrefs</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/aider/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Aider logo</image:title>
-      <image:caption>Aider logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/aider-featured.webp</image:loc>
+      <image:title>Aider</image:title>
+      <image:caption>Aider</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/alli-ai/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Alli AI logo</image:title>
-      <image:caption>Alli AI logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/alli-ai-featured.webp</image:loc>
+      <image:title>Alli AI</image:title>
+      <image:caption>Alli AI</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/amazon-q/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Amazon Q logo</image:title>
-      <image:caption>Amazon Q logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/amazon-q-featured.webp</image:loc>
+      <image:title>Amazon Q</image:title>
+      <image:caption>Amazon Q</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/amplitude-ai/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Amplitude AI logo</image:title>
-      <image:caption>Amplitude AI logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/amplitude-ai-featured.webp</image:loc>
+      <image:title>Amplitude AI</image:title>
+      <image:caption>Amplitude AI</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/anthropic-api/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Anthropic API logo</image:title>
-      <image:caption>Anthropic API logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/anthropic-api-featured.webp</image:loc>
+      <image:title>Anthropic API</image:title>
+      <image:caption>Anthropic API</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/anyscale/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Anyscale logo</image:title>
-      <image:caption>Anyscale logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/anyscale-featured.webp</image:loc>
+      <image:title>Anyscale</image:title>
+      <image:caption>Anyscale</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/anyword-max/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Anyword Max logo</image:title>
-      <image:caption>Anyword Max logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/anyword-max-featured.webp</image:loc>
+      <image:title>Anyword Max</image:title>
+      <image:caption>Anyword Max</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/apollo-io/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Apollo.io logo</image:title>
-      <image:caption>Apollo.io logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/apollo-io-featured.webp</image:loc>
+      <image:title>Apollo.io</image:title>
+      <image:caption>Apollo.io</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/artbreeder/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Artbreeder logo</image:title>
-      <image:caption>Artbreeder logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/artbreeder-featured.webp</image:loc>
+      <image:title>Artbreeder</image:title>
+      <image:caption>Artbreeder</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/assemblyai/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
+      <image:loc>https://wordsthatsells.com/images/ai-tools/share/assemblyai.png</image:loc>
       <image:title>AssemblyAI logo</image:title>
       <image:caption>AssemblyAI logo</image:caption>
     </image:image>
@@ -264,23 +264,23 @@
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/attio-ai/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Attio AI logo</image:title>
-      <image:caption>Attio AI logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/attio-ai-featured.webp</image:loc>
+      <image:title>Attio AI</image:title>
+      <image:caption>Attio AI</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/audo/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Audo logo</image:title>
-      <image:caption>Audo logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/audo-featured.webp</image:loc>
+      <image:title>Audo</image:title>
+      <image:caption>Audo</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/azure-ai-foundry/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
+      <image:loc>https://wordsthatsells.com/images/ai-tools/share/azure-ai-foundry.png</image:loc>
       <image:title>Azure AI Foundry logo</image:title>
       <image:caption>Azure AI Foundry logo</image:caption>
     </image:image>
@@ -288,111 +288,103 @@
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/b12/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>B12 logo</image:title>
-      <image:caption>B12 logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/b12-featured.webp</image:loc>
+      <image:title>B12</image:title>
+      <image:caption>B12</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/baichuan/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
+      <image:loc>https://wordsthatsells.com/images/ai-tools/share/baichuan.png</image:loc>
       <image:title>Baichuan logo</image:title>
       <image:caption>Baichuan logo</image:caption>
     </image:image>
   </url>
   <url>
-    <loc>https://wordsthatsells.com/en/resources/ai-tools/bardeen-ai/</loc>
-    <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Bardeen AI logo</image:title>
-      <image:caption>Bardeen AI logo</image:caption>
-    </image:image>
-  </url>
-  <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/bardeen/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Bardeen logo</image:title>
-      <image:caption>Bardeen logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/bardeen-featured.webp</image:loc>
+      <image:title>Bardeen</image:title>
+      <image:caption>Bardeen</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/beautiful-ai/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Beautiful.ai logo</image:title>
-      <image:caption>Beautiful.ai logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/beautiful-ai-featured.webp</image:loc>
+      <image:title>Beautiful.ai</image:title>
+      <image:caption>Beautiful.ai</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/beehiiv/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Beehiiv logo</image:title>
-      <image:caption>Beehiiv logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/beehiiv-featured.webp</image:loc>
+      <image:title>Beehiiv</image:title>
+      <image:caption>Beehiiv</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/blackbox-ai/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Blackbox AI logo</image:title>
-      <image:caption>Blackbox AI logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/blackbox-ai-featured.webp</image:loc>
+      <image:title>Blackbox AI</image:title>
+      <image:caption>Blackbox AI</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/bolt-new/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Bolt.new logo</image:title>
-      <image:caption>Bolt.new logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/bolt-new-featured.webp</image:loc>
+      <image:title>Bolt.new</image:title>
+      <image:caption>Bolt.new</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/brevo/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Brevo logo</image:title>
-      <image:caption>Brevo logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/brevo-featured.webp</image:loc>
+      <image:title>Brevo</image:title>
+      <image:caption>Brevo</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/bubble/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Bubble logo</image:title>
-      <image:caption>Bubble logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/bubble-featured.webp</image:loc>
+      <image:title>Bubble</image:title>
+      <image:caption>Bubble</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/canva-magic-studio/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Canva Magic Studio logo</image:title>
-      <image:caption>Canva Magic Studio logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/canva-magic-studio-featured.webp</image:loc>
+      <image:title>Canva Magic Studio</image:title>
+      <image:caption>Canva Magic Studio</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/capcut/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>CapCut logo</image:title>
-      <image:caption>CapCut logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/capcut-featured.webp</image:loc>
+      <image:title>CapCut</image:title>
+      <image:caption>CapCut</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/character-ai/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Character.AI logo</image:title>
-      <image:caption>Character.AI logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/character-ai-featured.webp</image:loc>
+      <image:title>Character.AI</image:title>
+      <image:caption>Character.AI</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/chatglm/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
+      <image:loc>https://wordsthatsells.com/images/ai-tools/share/chatglm.png</image:loc>
       <image:title>ChatGLM logo</image:title>
       <image:caption>ChatGLM logo</image:caption>
     </image:image>
@@ -400,55 +392,55 @@
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/chatgpt/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>ChatGPT logo</image:title>
-      <image:caption>ChatGPT logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/chatgpt-featured.webp</image:loc>
+      <image:title>ChatGPT</image:title>
+      <image:caption>ChatGPT</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/chroma/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Chroma logo</image:title>
-      <image:caption>Chroma logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/chroma-featured.webp</image:loc>
+      <image:title>Chroma</image:title>
+      <image:caption>Chroma</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/civitai/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Civitai logo</image:title>
-      <image:caption>Civitai logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/civitai-featured.webp</image:loc>
+      <image:title>Civitai</image:title>
+      <image:caption>Civitai</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/claude/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Claude logo</image:title>
-      <image:caption>Claude logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/claude-featured.webp</image:loc>
+      <image:title>Claude</image:title>
+      <image:caption>Claude</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/clay/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Clay logo</image:title>
-      <image:caption>Clay logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/clay-featured.webp</image:loc>
+      <image:title>Clay</image:title>
+      <image:caption>Clay</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/clearscope/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Clearscope logo</image:title>
-      <image:caption>Clearscope logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/clearscope-featured.webp</image:loc>
+      <image:title>Clearscope</image:title>
+      <image:caption>Clearscope</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/cline/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
+      <image:loc>https://wordsthatsells.com/images/ai-tools/share/cline.png</image:loc>
       <image:title>Cline logo</image:title>
       <image:caption>Cline logo</image:caption>
     </image:image>
@@ -456,7 +448,7 @@
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/clipdrop/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
+      <image:loc>https://wordsthatsells.com/images/ai-tools/share/clipdrop.png</image:loc>
       <image:title>Clipdrop logo</image:title>
       <image:caption>Clipdrop logo</image:caption>
     </image:image>
@@ -464,39 +456,39 @@
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/close-ai/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Close AI logo</image:title>
-      <image:caption>Close AI logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/close-ai-featured.webp</image:loc>
+      <image:title>Close AI</image:title>
+      <image:caption>Close AI</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/codeium/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Codeium logo</image:title>
-      <image:caption>Codeium logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/codeium-featured.webp</image:loc>
+      <image:title>Codeium</image:title>
+      <image:caption>Codeium</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/codewp/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>CodeWP logo</image:title>
-      <image:caption>CodeWP logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/codewp-featured.webp</image:loc>
+      <image:title>CodeWP</image:title>
+      <image:caption>CodeWP</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/cody-by-sourcegraph/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Cody by Sourcegraph logo</image:title>
-      <image:caption>Cody by Sourcegraph logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/cody-by-sourcegraph-featured.webp</image:loc>
+      <image:title>Cody by Sourcegraph</image:title>
+      <image:caption>Cody by Sourcegraph</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/cohere/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
+      <image:loc>https://wordsthatsells.com/images/ai-tools/share/cohere.png</image:loc>
       <image:title>Cohere logo</image:title>
       <image:caption>Cohere logo</image:caption>
     </image:image>
@@ -504,63 +496,63 @@
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/colossyan/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Colossyan logo</image:title>
-      <image:caption>Colossyan logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/colossyan-featured.webp</image:loc>
+      <image:title>Colossyan</image:title>
+      <image:caption>Colossyan</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/common-room/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Common Room logo</image:title>
-      <image:caption>Common Room logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/common-room-featured.webp</image:loc>
+      <image:title>Common Room</image:title>
+      <image:caption>Common Room</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/connected-papers/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Connected Papers logo</image:title>
-      <image:caption>Connected Papers logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/connected-papers-featured.webp</image:loc>
+      <image:title>Connected Papers</image:title>
+      <image:caption>Connected Papers</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/consensus/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Consensus logo</image:title>
-      <image:caption>Consensus logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/consensus-featured.webp</image:loc>
+      <image:title>Consensus</image:title>
+      <image:caption>Consensus</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/continue-dev/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Continue.dev logo</image:title>
-      <image:caption>Continue.dev logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/continue-dev-featured.webp</image:loc>
+      <image:title>Continue.dev</image:title>
+      <image:caption>Continue.dev</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/convertkit/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>ConvertKit logo</image:title>
-      <image:caption>ConvertKit logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/convertkit-featured.webp</image:loc>
+      <image:title>ConvertKit</image:title>
+      <image:caption>ConvertKit</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/copy-ai/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Copy.ai logo</image:title>
-      <image:caption>Copy.ai logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/copy-ai-featured.webp</image:loc>
+      <image:title>Copy.ai</image:title>
+      <image:caption>Copy.ai</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/crewai/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
+      <image:loc>https://wordsthatsells.com/images/ai-tools/share/crewai.png</image:loc>
       <image:title>CrewAI logo</image:title>
       <image:caption>CrewAI logo</image:caption>
     </image:image>
@@ -568,47 +560,47 @@
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/cursor/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Cursor logo</image:title>
-      <image:caption>Cursor logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/cursor-featured.webp</image:loc>
+      <image:title>Cursor</image:title>
+      <image:caption>Cursor</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/customer-io/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Customer.io logo</image:title>
-      <image:caption>Customer.io logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/customer-io-featured.webp</image:loc>
+      <image:title>Customer.io</image:title>
+      <image:caption>Customer.io</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/dall-e/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>DALL·E logo</image:title>
-      <image:caption>DALL·E logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/dall-e-featured.webp</image:loc>
+      <image:title>DALL·E</image:title>
+      <image:caption>DALL·E</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/decagon/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Decagon logo</image:title>
-      <image:caption>Decagon logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/decagon-featured.webp</image:loc>
+      <image:title>Decagon</image:title>
+      <image:caption>Decagon</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/decktopus/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Decktopus logo</image:title>
-      <image:caption>Decktopus logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/decktopus-featured.webp</image:loc>
+      <image:title>Decktopus</image:title>
+      <image:caption>Decktopus</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/deepl/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
+      <image:loc>https://wordsthatsells.com/images/ai-tools/share/deepl.png</image:loc>
       <image:title>DeepL logo</image:title>
       <image:caption>DeepL logo</image:caption>
     </image:image>
@@ -616,31 +608,31 @@
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/deepseek-chat/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>DeepSeek Chat logo</image:title>
-      <image:caption>DeepSeek Chat logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/deepseek-chat-featured.webp</image:loc>
+      <image:title>DeepSeek Chat</image:title>
+      <image:caption>DeepSeek Chat</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/descript-overdub/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Descript Overdub logo</image:title>
-      <image:caption>Descript Overdub logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/descript-overdub-featured.webp</image:loc>
+      <image:title>Descript Overdub</image:title>
+      <image:caption>Descript Overdub</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/descript/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Descript logo</image:title>
-      <image:caption>Descript logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/descript-featured.webp</image:loc>
+      <image:title>Descript</image:title>
+      <image:caption>Descript</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/devin/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
+      <image:loc>https://wordsthatsells.com/images/ai-tools/share/devin.png</image:loc>
       <image:title>Devin logo</image:title>
       <image:caption>Devin logo</image:caption>
     </image:image>
@@ -648,7 +640,7 @@
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/dify/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
+      <image:loc>https://wordsthatsells.com/images/ai-tools/share/dify.png</image:loc>
       <image:title>Dify logo</image:title>
       <image:caption>Dify logo</image:caption>
     </image:image>
@@ -656,15 +648,15 @@
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/dora-ai/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Dora AI logo</image:title>
-      <image:caption>Dora AI logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/dora-ai-featured.webp</image:loc>
+      <image:title>Dora AI</image:title>
+      <image:caption>Dora AI</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/doubao/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
+      <image:loc>https://wordsthatsells.com/images/ai-tools/share/doubao.png</image:loc>
       <image:title>Doubao logo</image:title>
       <image:caption>Doubao logo</image:caption>
     </image:image>
@@ -672,55 +664,55 @@
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/drift/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Drift logo</image:title>
-      <image:caption>Drift logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/drift-featured.webp</image:loc>
+      <image:title>Drift</image:title>
+      <image:caption>Drift</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/duckduckgo-ai-chat/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>DuckDuckGo AI Chat logo</image:title>
-      <image:caption>DuckDuckGo AI Chat logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/duckduckgo-ai-chat-featured.webp</image:loc>
+      <image:title>DuckDuckGo AI Chat</image:title>
+      <image:caption>DuckDuckGo AI Chat</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/durable/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Durable logo</image:title>
-      <image:caption>Durable logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/durable-featured.webp</image:loc>
+      <image:title>Durable</image:title>
+      <image:caption>Durable</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/elai-io/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Elai.io logo</image:title>
-      <image:caption>Elai.io logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/elai-io-featured.webp</image:loc>
+      <image:title>Elai.io</image:title>
+      <image:caption>Elai.io</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/elevenlabs/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>ElevenLabs logo</image:title>
-      <image:caption>ElevenLabs logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/elevenlabs-featured.webp</image:loc>
+      <image:title>ElevenLabs</image:title>
+      <image:caption>ElevenLabs</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/elicit/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Elicit logo</image:title>
-      <image:caption>Elicit logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/elicit-featured.webp</image:loc>
+      <image:title>Elicit</image:title>
+      <image:caption>Elicit</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/ernie/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
+      <image:loc>https://wordsthatsells.com/images/ai-tools/share/ernie.png</image:loc>
       <image:title>ERNIE logo</image:title>
       <image:caption>ERNIE logo</image:caption>
     </image:image>
@@ -728,127 +720,119 @@
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/fal-ai/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Fal.ai logo</image:title>
-      <image:caption>Fal.ai logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/fal-ai-featured.webp</image:loc>
+      <image:title>Fal.ai</image:title>
+      <image:caption>Fal.ai</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/figma-ai/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Figma AI logo</image:title>
-      <image:caption>Figma AI logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/figma-ai-featured.webp</image:loc>
+      <image:title>Figma AI</image:title>
+      <image:caption>Figma AI</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/firebase/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Firebase logo</image:title>
-      <image:caption>Firebase logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/firebase-featured.webp</image:loc>
+      <image:title>Firebase</image:title>
+      <image:caption>Firebase</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/fireflies-ai/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Fireflies.ai logo</image:title>
-      <image:caption>Fireflies.ai logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/fireflies-ai-featured.webp</image:loc>
+      <image:title>Fireflies.ai</image:title>
+      <image:caption>Fireflies.ai</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/fireworks-ai/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Fireworks AI logo</image:title>
-      <image:caption>Fireworks AI logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/fireworks-ai-featured.webp</image:loc>
+      <image:title>Fireworks AI</image:title>
+      <image:caption>Fireworks AI</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/fliki/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Fliki logo</image:title>
-      <image:caption>Fliki logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/fliki-featured.webp</image:loc>
+      <image:title>Fliki</image:title>
+      <image:caption>Fliki</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/flux/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Flux logo</image:title>
-      <image:caption>Flux logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/flux-featured.webp</image:loc>
+      <image:title>Flux</image:title>
+      <image:caption>Flux</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/folk-crm/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Folk CRM logo</image:title>
-      <image:caption>Folk CRM logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/folk-crm-featured.webp</image:loc>
+      <image:title>Folk CRM</image:title>
+      <image:caption>Folk CRM</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/forethought/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Forethought logo</image:title>
-      <image:caption>Forethought logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/forethought-featured.webp</image:loc>
+      <image:title>Forethought</image:title>
+      <image:caption>Forethought</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/framer-ai/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Framer AI logo</image:title>
-      <image:caption>Framer AI logo</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://wordsthatsells.com/en/resources/ai-tools/frase-ai/</loc>
-    <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Frase AI logo</image:title>
-      <image:caption>Frase AI logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/framer-ai-featured.webp</image:loc>
+      <image:title>Framer AI</image:title>
+      <image:caption>Framer AI</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/frase/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Frase logo</image:title>
-      <image:caption>Frase logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/frase-featured.webp</image:loc>
+      <image:title>Frase</image:title>
+      <image:caption>Frase</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/fyxer/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Fyxer logo</image:title>
-      <image:caption>Fyxer logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/fyxer-featured.webp</image:loc>
+      <image:title>Fyxer</image:title>
+      <image:caption>Fyxer</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/gamma/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Gamma logo</image:title>
-      <image:caption>Gamma logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/gamma-featured.webp</image:loc>
+      <image:title>Gamma</image:title>
+      <image:caption>Gamma</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/gemini/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Gemini logo</image:title>
-      <image:caption>Gemini logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/gemini-featured.webp</image:loc>
+      <image:title>Gemini</image:title>
+      <image:caption>Gemini</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/gemma/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
+      <image:loc>https://wordsthatsells.com/images/ai-tools/share/gemma.png</image:loc>
       <image:title>Gemma logo</image:title>
       <image:caption>Gemma logo</image:caption>
     </image:image>
@@ -856,23 +840,23 @@
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/github-copilot/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>GitHub Copilot logo</image:title>
-      <image:caption>GitHub Copilot logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/github-copilot-featured.webp</image:loc>
+      <image:title>GitHub Copilot</image:title>
+      <image:caption>GitHub Copilot</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/glide/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Glide logo</image:title>
-      <image:caption>Glide logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/glide-featured.webp</image:loc>
+      <image:title>Glide</image:title>
+      <image:caption>Glide</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/google-ai-studio/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
+      <image:loc>https://wordsthatsells.com/images/ai-tools/share/google-ai-studio.png</image:loc>
       <image:title>Google AI Studio logo</image:title>
       <image:caption>Google AI Studio logo</image:caption>
     </image:image>
@@ -880,47 +864,47 @@
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/google-analytics/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Google Analytics logo</image:title>
-      <image:caption>Google Analytics logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/google-analytics-featured.webp</image:loc>
+      <image:title>Google Analytics</image:title>
+      <image:caption>Google Analytics</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/grammarly/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Grammarly logo</image:title>
-      <image:caption>Grammarly logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/grammarly-featured.webp</image:loc>
+      <image:title>Grammarly</image:title>
+      <image:caption>Grammarly</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/grok/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Grok logo</image:title>
-      <image:caption>Grok logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/grok-featured.webp</image:loc>
+      <image:title>Grok</image:title>
+      <image:caption>Grok</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/groq/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Groq logo</image:title>
-      <image:caption>Groq logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/groq-featured.webp</image:loc>
+      <image:title>Groq</image:title>
+      <image:caption>Groq</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/gumloop/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Gumloop logo</image:title>
-      <image:caption>Gumloop logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/gumloop-featured.webp</image:loc>
+      <image:title>Gumloop</image:title>
+      <image:caption>Gumloop</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/hailuo-ai/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
+      <image:loc>https://wordsthatsells.com/images/ai-tools/share/hailuo-ai.png</image:loc>
       <image:title>Hailuo AI logo</image:title>
       <image:caption>Hailuo AI logo</image:caption>
     </image:image>
@@ -928,23 +912,23 @@
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/haiper/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Haiper logo</image:title>
-      <image:caption>Haiper logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/haiper-featured.webp</image:loc>
+      <image:title>Haiper</image:title>
+      <image:caption>Haiper</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/haystack/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Haystack logo</image:title>
-      <image:caption>Haystack logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/haystack-featured.webp</image:loc>
+      <image:title>Haystack</image:title>
+      <image:caption>Haystack</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/hedra/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
+      <image:loc>https://wordsthatsells.com/images/ai-tools/share/hedra.png</image:loc>
       <image:title>Hedra logo</image:title>
       <image:caption>Hedra logo</image:caption>
     </image:image>
@@ -952,55 +936,55 @@
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/heygen/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>HeyGen logo</image:title>
-      <image:caption>HeyGen logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/heygen-featured.webp</image:loc>
+      <image:title>HeyGen</image:title>
+      <image:caption>HeyGen</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/hostinger-ai-builder/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Hostinger AI Builder logo</image:title>
-      <image:caption>Hostinger AI Builder logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/hostinger-ai-builder-featured.webp</image:loc>
+      <image:title>Hostinger AI Builder</image:title>
+      <image:caption>Hostinger AI Builder</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/hotjar/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Hotjar logo</image:title>
-      <image:caption>Hotjar logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/hotjar-featured.webp</image:loc>
+      <image:title>Hotjar</image:title>
+      <image:caption>Hotjar</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/hubspot-ai/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>HubSpot AI logo</image:title>
-      <image:caption>HubSpot AI logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/hubspot-ai-featured.webp</image:loc>
+      <image:title>HubSpot AI</image:title>
+      <image:caption>HubSpot AI</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/hugging-face/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Hugging Face logo</image:title>
-      <image:caption>Hugging Face logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/hugging-face-featured.webp</image:loc>
+      <image:title>Hugging Face</image:title>
+      <image:caption>Hugging Face</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/huggingchat/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>HuggingChat logo</image:title>
-      <image:caption>HuggingChat logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/huggingchat-featured.webp</image:loc>
+      <image:title>HuggingChat</image:title>
+      <image:caption>HuggingChat</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/hunyuan/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
+      <image:loc>https://wordsthatsells.com/images/ai-tools/share/hunyuan.png</image:loc>
       <image:title>Hunyuan logo</image:title>
       <image:caption>Hunyuan logo</image:caption>
     </image:image>
@@ -1008,55 +992,63 @@
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/hyperwrite/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>HyperWrite logo</image:title>
-      <image:caption>HyperWrite logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/hyperwrite-featured.webp</image:loc>
+      <image:title>HyperWrite</image:title>
+      <image:caption>HyperWrite</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/ideogram/</loc>
     <image:image>
+      <image:loc>https://wordsthatsells.com/images/og/ideogram-featured.webp</image:loc>
+      <image:title>Ideogram</image:title>
+      <image:caption>Ideogram</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://wordsthatsells.com/en/resources/ai-tools/</loc>
+    <image:image>
       <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Ideogram logo</image:title>
-      <image:caption>Ideogram logo</image:caption>
+      <image:title>WordsThatSells AI tools</image:title>
+      <image:caption>WordsThatSells AI tools</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/instantly/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Instantly logo</image:title>
-      <image:caption>Instantly logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/instantly-featured.webp</image:loc>
+      <image:title>Instantly</image:title>
+      <image:caption>Instantly</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/intercom-fin/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Intercom Fin logo</image:title>
-      <image:caption>Intercom Fin logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/intercom-fin-featured.webp</image:loc>
+      <image:title>Intercom Fin</image:title>
+      <image:caption>Intercom Fin</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/jasper/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Jasper logo</image:title>
-      <image:caption>Jasper logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/jasper-featured.webp</image:loc>
+      <image:title>Jasper</image:title>
+      <image:caption>Jasper</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/kaiber/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Kaiber logo</image:title>
-      <image:caption>Kaiber logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/kaiber-featured.webp</image:loc>
+      <image:title>Kaiber</image:title>
+      <image:caption>Kaiber</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/kimi/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
+      <image:loc>https://wordsthatsells.com/images/ai-tools/share/kimi.png</image:loc>
       <image:title>Kimi logo</image:title>
       <image:caption>Kimi logo</image:caption>
     </image:image>
@@ -1064,23 +1056,23 @@
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/klaviyo/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Klaviyo logo</image:title>
-      <image:caption>Klaviyo logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/klaviyo-featured.webp</image:loc>
+      <image:title>Klaviyo</image:title>
+      <image:caption>Klaviyo</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/kling-ai/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Kling AI logo</image:title>
-      <image:caption>Kling AI logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/kling-ai-featured.webp</image:loc>
+      <image:title>Kling AI</image:title>
+      <image:caption>Kling AI</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/krea/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
+      <image:loc>https://wordsthatsells.com/images/ai-tools/share/krea.png</image:loc>
       <image:title>Krea logo</image:title>
       <image:caption>Krea logo</image:caption>
     </image:image>
@@ -1088,15 +1080,15 @@
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/langchain/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>LangChain logo</image:title>
-      <image:caption>LangChain logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/langchain-featured.webp</image:loc>
+      <image:title>LangChain</image:title>
+      <image:caption>LangChain</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/langfuse/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
+      <image:loc>https://wordsthatsells.com/images/ai-tools/share/langfuse.png</image:loc>
       <image:title>Langfuse logo</image:title>
       <image:caption>Langfuse logo</image:caption>
     </image:image>
@@ -1104,7 +1096,7 @@
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/langgraph/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
+      <image:loc>https://wordsthatsells.com/images/ai-tools/share/langgraph.png</image:loc>
       <image:title>LangGraph logo</image:title>
       <image:caption>LangGraph logo</image:caption>
     </image:image>
@@ -1112,63 +1104,63 @@
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/lemlist/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Lemlist logo</image:title>
-      <image:caption>Lemlist logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/lemlist-featured.webp</image:loc>
+      <image:title>Lemlist</image:title>
+      <image:caption>Lemlist</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/leonardo-ai/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Leonardo AI logo</image:title>
-      <image:caption>Leonardo AI logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/leonardo-ai-featured.webp</image:loc>
+      <image:title>Leonardo AI</image:title>
+      <image:caption>Leonardo AI</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/lex/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Lex logo</image:title>
-      <image:caption>Lex logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/lex-featured.webp</image:loc>
+      <image:title>Lex</image:title>
+      <image:caption>Lex</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/lindy/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Lindy logo</image:title>
-      <image:caption>Lindy logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/lindy-featured.webp</image:loc>
+      <image:title>Lindy</image:title>
+      <image:caption>Lindy</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/litmaps/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Litmaps logo</image:title>
-      <image:caption>Litmaps logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/litmaps-featured.webp</image:loc>
+      <image:title>Litmaps</image:title>
+      <image:caption>Litmaps</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/liveperson/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>LivePerson logo</image:title>
-      <image:caption>LivePerson logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/liveperson-featured.webp</image:loc>
+      <image:title>LivePerson</image:title>
+      <image:caption>LivePerson</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/llamaindex/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>LlamaIndex logo</image:title>
-      <image:caption>LlamaIndex logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/llamaindex-featured.webp</image:loc>
+      <image:title>LlamaIndex</image:title>
+      <image:caption>LlamaIndex</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/lm-studio/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
+      <image:loc>https://wordsthatsells.com/images/ai-tools/share/lm-studio.png</image:loc>
       <image:title>LM Studio logo</image:title>
       <image:caption>LM Studio logo</image:caption>
     </image:image>
@@ -1176,119 +1168,127 @@
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/logrocket/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>LogRocket logo</image:title>
-      <image:caption>LogRocket logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/logrocket-featured.webp</image:loc>
+      <image:title>LogRocket</image:title>
+      <image:caption>LogRocket</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/longshot-ai/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>LongShot AI logo</image:title>
-      <image:caption>LongShot AI logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/longshot-ai-featured.webp</image:loc>
+      <image:title>LongShot AI</image:title>
+      <image:caption>LongShot AI</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/lovable/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Lovable logo</image:title>
-      <image:caption>Lovable logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/lovable-featured.webp</image:loc>
+      <image:title>Lovable</image:title>
+      <image:caption>Lovable</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/lucky-orange/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Lucky Orange logo</image:title>
-      <image:caption>Lucky Orange logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/lucky-orange-featured.webp</image:loc>
+      <image:title>Lucky Orange</image:title>
+      <image:caption>Lucky Orange</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/luma-dream-machine/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Luma Dream Machine logo</image:title>
-      <image:caption>Luma Dream Machine logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/luma-dream-machine-featured.webp</image:loc>
+      <image:title>Luma Dream Machine</image:title>
+      <image:caption>Luma Dream Machine</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/luma-ray2/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Luma Ray2 logo</image:title>
-      <image:caption>Luma Ray2 logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/luma-ray2-featured.webp</image:loc>
+      <image:title>Luma Ray2</image:title>
+      <image:caption>Luma Ray2</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/magician-for-figma/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Magician for Figma logo</image:title>
-      <image:caption>Magician for Figma logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/magician-for-figma-featured.webp</image:loc>
+      <image:title>Magician for Figma</image:title>
+      <image:caption>Magician for Figma</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/mailchimp/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Mailchimp logo</image:title>
-      <image:caption>Mailchimp logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/mailchimp-featured.webp</image:loc>
+      <image:title>Mailchimp</image:title>
+      <image:caption>Mailchimp</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/make/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Make logo</image:title>
-      <image:caption>Make logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/make-featured.webp</image:loc>
+      <image:title>Make</image:title>
+      <image:caption>Make</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/marketmuse/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>MarketMuse logo</image:title>
-      <image:caption>MarketMuse logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/marketmuse-featured.webp</image:loc>
+      <image:title>MarketMuse</image:title>
+      <image:caption>MarketMuse</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/mem-ai/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Mem AI logo</image:title>
-      <image:caption>Mem AI logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/mem-ai-featured.webp</image:loc>
+      <image:title>Mem AI</image:title>
+      <image:caption>Mem AI</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/meta-ai/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Meta AI logo</image:title>
-      <image:caption>Meta AI logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/meta-ai-featured.webp</image:loc>
+      <image:title>Meta AI</image:title>
+      <image:caption>Meta AI</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://wordsthatsells.com/en/resources/ai-tools/methodology/</loc>
+    <image:image>
+      <image:loc>https://cdn.jsdelivr.net/gh/laurentlaboise/marketing@main/images/AIDigitalMarketingthailandlaossoutheastasia.webp</image:loc>
+      <image:title>WordsThatSells</image:title>
+      <image:caption>WordsThatSells</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/microsoft-copilot/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Microsoft Copilot logo</image:title>
-      <image:caption>Microsoft Copilot logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/microsoft-copilot-featured.webp</image:loc>
+      <image:title>Microsoft Copilot</image:title>
+      <image:caption>Microsoft Copilot</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/midjourney/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Midjourney logo</image:title>
-      <image:caption>Midjourney logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/midjourney-featured.webp</image:loc>
+      <image:title>Midjourney</image:title>
+      <image:caption>Midjourney</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/minimax/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
+      <image:loc>https://wordsthatsells.com/images/ai-tools/share/minimax.png</image:loc>
       <image:title>MiniMax logo</image:title>
       <image:caption>MiniMax logo</image:caption>
     </image:image>
@@ -1296,79 +1296,79 @@
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/mistral-le-chat/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Mistral Le Chat logo</image:title>
-      <image:caption>Mistral Le Chat logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/mistral-le-chat-featured.webp</image:loc>
+      <image:title>Mistral Le Chat</image:title>
+      <image:caption>Mistral Le Chat</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/mixpanel-spark/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Mixpanel Spark logo</image:title>
-      <image:caption>Mixpanel Spark logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/mixpanel-spark-featured.webp</image:loc>
+      <image:title>Mixpanel Spark</image:title>
+      <image:caption>Mixpanel Spark</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/mixpanel/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Mixpanel logo</image:title>
-      <image:caption>Mixpanel logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/mixpanel-featured.webp</image:loc>
+      <image:title>Mixpanel</image:title>
+      <image:caption>Mixpanel</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/motiff/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Motiff logo</image:title>
-      <image:caption>Motiff logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/motiff-featured.webp</image:loc>
+      <image:title>Motiff</image:title>
+      <image:caption>Motiff</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/murf/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Murf logo</image:title>
-      <image:caption>Murf logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/murf-featured.webp</image:loc>
+      <image:title>Murf</image:title>
+      <image:caption>Murf</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/n8n/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>n8n logo</image:title>
-      <image:caption>n8n logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/n8n-featured.webp</image:loc>
+      <image:title>n8n</image:title>
+      <image:caption>n8n</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/nightcafe/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>NightCafe logo</image:title>
-      <image:caption>NightCafe logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/nightcafe-featured.webp</image:loc>
+      <image:title>NightCafe</image:title>
+      <image:caption>NightCafe</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/notebooklm/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>NotebookLM logo</image:title>
-      <image:caption>NotebookLM logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/notebooklm-featured.webp</image:loc>
+      <image:title>NotebookLM</image:title>
+      <image:caption>NotebookLM</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/notion-ai/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Notion AI logo</image:title>
-      <image:caption>Notion AI logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/notion-ai-featured.webp</image:loc>
+      <image:title>Notion AI</image:title>
+      <image:caption>Notion AI</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/novelai/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
+      <image:loc>https://wordsthatsells.com/images/ai-tools/share/novelai.png</image:loc>
       <image:title>NovelAI logo</image:title>
       <image:caption>NovelAI logo</image:caption>
     </image:image>
@@ -1376,7 +1376,7 @@
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/nvidia-ai/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
+      <image:loc>https://wordsthatsells.com/images/ai-tools/share/nvidia-ai.png</image:loc>
       <image:title>NVIDIA AI logo</image:title>
       <image:caption>NVIDIA AI logo</image:caption>
     </image:image>
@@ -1384,7 +1384,7 @@
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/ollama/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
+      <image:loc>https://wordsthatsells.com/images/ai-tools/share/ollama.png</image:loc>
       <image:title>Ollama logo</image:title>
       <image:caption>Ollama logo</image:caption>
     </image:image>
@@ -1392,7 +1392,7 @@
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/open-webui/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
+      <image:loc>https://wordsthatsells.com/images/ai-tools/share/open-webui.png</image:loc>
       <image:title>Open WebUI logo</image:title>
       <image:caption>Open WebUI logo</image:caption>
     </image:image>
@@ -1400,119 +1400,119 @@
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/openai-platform/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>OpenAI Platform logo</image:title>
-      <image:caption>OpenAI Platform logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/openai-platform-featured.webp</image:loc>
+      <image:title>OpenAI Platform</image:title>
+      <image:caption>OpenAI Platform</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/openrouter/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>OpenRouter logo</image:title>
-      <image:caption>OpenRouter logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/openrouter-featured.webp</image:loc>
+      <image:title>OpenRouter</image:title>
+      <image:caption>OpenRouter</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/opus-clip/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Opus Clip logo</image:title>
-      <image:caption>Opus Clip logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/opus-clip-featured.webp</image:loc>
+      <image:title>Opus Clip</image:title>
+      <image:caption>Opus Clip</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/otter-ai/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Otter.ai logo</image:title>
-      <image:caption>Otter.ai logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/otter-ai-featured.webp</image:loc>
+      <image:title>Otter.ai</image:title>
+      <image:caption>Otter.ai</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/page-optimizer-pro/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Page Optimizer Pro logo</image:title>
-      <image:caption>Page Optimizer Pro logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/page-optimizer-pro-featured.webp</image:loc>
+      <image:title>Page Optimizer Pro</image:title>
+      <image:caption>Page Optimizer Pro</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/pendo/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Pendo logo</image:title>
-      <image:caption>Pendo logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/pendo-featured.webp</image:loc>
+      <image:title>Pendo</image:title>
+      <image:caption>Pendo</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/peppertype/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Peppertype logo</image:title>
-      <image:caption>Peppertype logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/peppertype-featured.webp</image:loc>
+      <image:title>Peppertype</image:title>
+      <image:caption>Peppertype</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/perplexity/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Perplexity logo</image:title>
-      <image:caption>Perplexity logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/perplexity-featured.webp</image:loc>
+      <image:title>Perplexity</image:title>
+      <image:caption>Perplexity</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/phind-chat/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Phind Chat logo</image:title>
-      <image:caption>Phind Chat logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/phind-chat-featured.webp</image:loc>
+      <image:title>Phind Chat</image:title>
+      <image:caption>Phind Chat</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/pi/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Pi logo</image:title>
-      <image:caption>Pi logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/pi-featured.webp</image:loc>
+      <image:title>Pi</image:title>
+      <image:caption>Pi</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/pika/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Pika logo</image:title>
-      <image:caption>Pika logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/pika-featured.webp</image:loc>
+      <image:title>Pika</image:title>
+      <image:caption>Pika</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/pinecone/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Pinecone logo</image:title>
-      <image:caption>Pinecone logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/pinecone-featured.webp</image:loc>
+      <image:title>Pinecone</image:title>
+      <image:caption>Pinecone</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/pipedream/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Pipedream logo</image:title>
-      <image:caption>Pipedream logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/pipedream-featured.webp</image:loc>
+      <image:title>Pipedream</image:title>
+      <image:caption>Pipedream</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/pitch/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Pitch logo</image:title>
-      <image:caption>Pitch logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/pitch-featured.webp</image:loc>
+      <image:title>Pitch</image:title>
+      <image:caption>Pitch</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/pixverse/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
+      <image:loc>https://wordsthatsells.com/images/ai-tools/share/pixverse.png</image:loc>
       <image:title>PixVerse logo</image:title>
       <image:caption>PixVerse logo</image:caption>
     </image:image>
@@ -1520,39 +1520,39 @@
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/play-ht/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Play.ht logo</image:title>
-      <image:caption>Play.ht logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/play-ht-featured.webp</image:loc>
+      <image:title>Play.ht</image:title>
+      <image:caption>Play.ht</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/playground-ai/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Playground AI logo</image:title>
-      <image:caption>Playground AI logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/playground-ai-featured.webp</image:loc>
+      <image:title>Playground AI</image:title>
+      <image:caption>Playground AI</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/plus-ai/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Plus AI logo</image:title>
-      <image:caption>Plus AI logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/plus-ai-featured.webp</image:loc>
+      <image:title>Plus AI</image:title>
+      <image:caption>Plus AI</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/poe/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Poe logo</image:title>
-      <image:caption>Poe logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/poe-featured.webp</image:loc>
+      <image:title>Poe</image:title>
+      <image:caption>Poe</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/qwen/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
+      <image:loc>https://wordsthatsells.com/images/ai-tools/share/qwen.png</image:loc>
       <image:title>Qwen logo</image:title>
       <image:caption>Qwen logo</image:caption>
     </image:image>
@@ -1560,87 +1560,87 @@
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/recraft/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Recraft logo</image:title>
-      <image:caption>Recraft logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/recraft-featured.webp</image:loc>
+      <image:title>Recraft</image:title>
+      <image:caption>Recraft</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/reflect-notes/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Reflect Notes logo</image:title>
-      <image:caption>Reflect Notes logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/reflect-notes-featured.webp</image:loc>
+      <image:title>Reflect Notes</image:title>
+      <image:caption>Reflect Notes</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/relay-app/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Relay.app logo</image:title>
-      <image:caption>Relay.app logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/relay-app-featured.webp</image:loc>
+      <image:title>Relay.app</image:title>
+      <image:caption>Relay.app</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/relume/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Relume logo</image:title>
-      <image:caption>Relume logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/relume-featured.webp</image:loc>
+      <image:title>Relume</image:title>
+      <image:caption>Relume</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/remove-bg/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Remove.bg logo</image:title>
-      <image:caption>Remove.bg logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/remove-bg-featured.webp</image:loc>
+      <image:title>Remove.bg</image:title>
+      <image:caption>Remove.bg</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/replicate/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Replicate logo</image:title>
-      <image:caption>Replicate logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/replicate-featured.webp</image:loc>
+      <image:title>Replicate</image:title>
+      <image:caption>Replicate</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/replit-agent/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Replit Agent logo</image:title>
-      <image:caption>Replit Agent logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/replit-agent-featured.webp</image:loc>
+      <image:title>Replit Agent</image:title>
+      <image:caption>Replit Agent</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/reply-io/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Reply.io logo</image:title>
-      <image:caption>Reply.io logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/reply-io-featured.webp</image:loc>
+      <image:title>Reply.io</image:title>
+      <image:caption>Reply.io</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/researchrabbit/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>ResearchRabbit logo</image:title>
-      <image:caption>ResearchRabbit logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/researchrabbit-featured.webp</image:loc>
+      <image:title>ResearchRabbit</image:title>
+      <image:caption>ResearchRabbit</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/runway/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Runway logo</image:title>
-      <image:caption>Runway logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/runway-featured.webp</image:loc>
+      <image:title>Runway</image:title>
+      <image:caption>Runway</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/rwkv/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
+      <image:loc>https://wordsthatsells.com/images/ai-tools/share/rwkv.png</image:loc>
       <image:title>RWKV logo</image:title>
       <image:caption>RWKV logo</image:caption>
     </image:image>
@@ -1648,103 +1648,103 @@
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/saner-ai/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Saner.AI logo</image:title>
-      <image:caption>Saner.AI logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/saner-ai-featured.webp</image:loc>
+      <image:title>Saner.AI</image:title>
+      <image:caption>Saner.AI</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/scholarcy/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Scholarcy logo</image:title>
-      <image:caption>Scholarcy logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/scholarcy-featured.webp</image:loc>
+      <image:title>Scholarcy</image:title>
+      <image:caption>Scholarcy</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/scite/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Scite logo</image:title>
-      <image:caption>Scite logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/scite-featured.webp</image:loc>
+      <image:title>Scite</image:title>
+      <image:caption>Scite</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/seaart/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>SeaArt logo</image:title>
-      <image:caption>SeaArt logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/seaart-featured.webp</image:loc>
+      <image:title>SeaArt</image:title>
+      <image:caption>SeaArt</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/semantic-scholar/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Semantic Scholar logo</image:title>
-      <image:caption>Semantic Scholar logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/semantic-scholar-featured.webp</image:loc>
+      <image:title>Semantic Scholar</image:title>
+      <image:caption>Semantic Scholar</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/semrush/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Semrush logo</image:title>
-      <image:caption>Semrush logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/semrush-featured.webp</image:loc>
+      <image:title>Semrush</image:title>
+      <image:caption>Semrush</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/seo-ai/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>SEO.ai logo</image:title>
-      <image:caption>SEO.ai logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/seo-ai-featured.webp</image:loc>
+      <image:title>SEO.ai</image:title>
+      <image:caption>SEO.ai</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/shortwave-ai/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Shortwave AI logo</image:title>
-      <image:caption>Shortwave AI logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/shortwave-ai-featured.webp</image:loc>
+      <image:title>Shortwave AI</image:title>
+      <image:caption>Shortwave AI</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/sierra/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Sierra logo</image:title>
-      <image:caption>Sierra logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/sierra-featured.webp</image:loc>
+      <image:title>Sierra</image:title>
+      <image:caption>Sierra</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/similarweb/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Similarweb logo</image:title>
-      <image:caption>Similarweb logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/similarweb-featured.webp</image:loc>
+      <image:title>Similarweb</image:title>
+      <image:caption>Similarweb</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/slidesgo-ai/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Slidesgo AI logo</image:title>
-      <image:caption>Slidesgo AI logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/slidesgo-ai-featured.webp</image:loc>
+      <image:title>Slidesgo AI</image:title>
+      <image:caption>Slidesgo AI</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/smartlead/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Smartlead logo</image:title>
-      <image:caption>Smartlead logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/smartlead-featured.webp</image:loc>
+      <image:title>Smartlead</image:title>
+      <image:caption>Smartlead</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/sora/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
+      <image:loc>https://wordsthatsells.com/images/ai-tools/share/sora.png</image:loc>
       <image:title>Sora logo</image:title>
       <image:caption>Sora logo</image:caption>
     </image:image>
@@ -1752,31 +1752,31 @@
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/speechify/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Speechify logo</image:title>
-      <image:caption>Speechify logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/speechify-featured.webp</image:loc>
+      <image:title>Speechify</image:title>
+      <image:caption>Speechify</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/stable-diffusion/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Stable Diffusion logo</image:title>
-      <image:caption>Stable Diffusion logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/stable-diffusion-featured.webp</image:loc>
+      <image:title>Stable Diffusion</image:title>
+      <image:caption>Stable Diffusion</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/steve-ai/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Steve AI logo</image:title>
-      <image:caption>Steve AI logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/steve-ai-featured.webp</image:loc>
+      <image:title>Steve AI</image:title>
+      <image:caption>Steve AI</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/suno/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
+      <image:loc>https://wordsthatsells.com/images/ai-tools/share/suno.png</image:loc>
       <image:title>Suno logo</image:title>
       <image:caption>Suno logo</image:caption>
     </image:image>
@@ -1784,63 +1784,63 @@
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/supabase/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Supabase logo</image:title>
-      <image:caption>Supabase logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/supabase-featured.webp</image:loc>
+      <image:title>Supabase</image:title>
+      <image:caption>Supabase</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/surfer-content-editor/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Surfer Content Editor logo</image:title>
-      <image:caption>Surfer Content Editor logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/surfer-content-editor-featured.webp</image:loc>
+      <image:title>Surfer Content Editor</image:title>
+      <image:caption>Surfer Content Editor</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/surfer-seo/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Surfer SEO logo</image:title>
-      <image:caption>Surfer SEO logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/surfer-seo-featured.webp</image:loc>
+      <image:title>Surfer SEO</image:title>
+      <image:caption>Surfer SEO</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/synthesia/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Synthesia logo</image:title>
-      <image:caption>Synthesia logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/synthesia-featured.webp</image:loc>
+      <image:title>Synthesia</image:title>
+      <image:caption>Synthesia</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/tabby/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Tabby logo</image:title>
-      <image:caption>Tabby logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/tabby-featured.webp</image:loc>
+      <image:title>Tabby</image:title>
+      <image:caption>Tabby</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/tabnine/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Tabnine logo</image:title>
-      <image:caption>Tabnine logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/tabnine-featured.webp</image:loc>
+      <image:title>Tabnine</image:title>
+      <image:caption>Tabnine</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/taskade-ai/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Taskade AI logo</image:title>
-      <image:caption>Taskade AI logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/taskade-ai-featured.webp</image:loc>
+      <image:title>Taskade AI</image:title>
+      <image:caption>Taskade AI</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/tiangong/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
+      <image:loc>https://wordsthatsells.com/images/ai-tools/share/tiangong.png</image:loc>
       <image:title>Tiangong logo</image:title>
       <image:caption>Tiangong logo</image:caption>
     </image:image>
@@ -1848,31 +1848,31 @@
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/together-ai/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Together AI logo</image:title>
-      <image:caption>Together AI logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/together-ai-featured.webp</image:loc>
+      <image:title>Together AI</image:title>
+      <image:caption>Together AI</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/tome/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Tome logo</image:title>
-      <image:caption>Tome logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/tome-featured.webp</image:loc>
+      <image:title>Tome</image:title>
+      <image:caption>Tome</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/type/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Type logo</image:title>
-      <image:caption>Type logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/type-featured.webp</image:loc>
+      <image:title>Type</image:title>
+      <image:caption>Type</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/udio/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
+      <image:loc>https://wordsthatsells.com/images/ai-tools/share/udio.png</image:loc>
       <image:title>Udio logo</image:title>
       <image:caption>Udio logo</image:caption>
     </image:image>
@@ -1880,39 +1880,31 @@
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/uizard-autodesigner/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Uizard Autodesigner logo</image:title>
-      <image:caption>Uizard Autodesigner logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/uizard-autodesigner-featured.webp</image:loc>
+      <image:title>Uizard Autodesigner</image:title>
+      <image:caption>Uizard Autodesigner</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/ultimate-ai/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Ultimate.ai logo</image:title>
-      <image:caption>Ultimate.ai logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/ultimate-ai-featured.webp</image:loc>
+      <image:title>Ultimate.ai</image:title>
+      <image:caption>Ultimate.ai</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/v0-by-vercel/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>v0 by Vercel logo</image:title>
-      <image:caption>v0 by Vercel logo</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://wordsthatsells.com/en/resources/ai-tools/v0/</loc>
-    <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>v0 logo</image:title>
-      <image:caption>v0 logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/v0-by-vercel-featured.webp</image:loc>
+      <image:title>v0 by Vercel</image:title>
+      <image:caption>v0 by Vercel</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/vidu/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
+      <image:loc>https://wordsthatsells.com/images/ai-tools/share/vidu.png</image:loc>
       <image:title>Vidu logo</image:title>
       <image:caption>Vidu logo</image:caption>
     </image:image>
@@ -1920,23 +1912,23 @@
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/viggle/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Viggle logo</image:title>
-      <image:caption>Viggle logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/viggle-featured.webp</image:loc>
+      <image:title>Viggle</image:title>
+      <image:caption>Viggle</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/visily/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Visily logo</image:title>
-      <image:caption>Visily logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/visily-featured.webp</image:loc>
+      <image:title>Visily</image:title>
+      <image:caption>Visily</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/vllm/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
+      <image:loc>https://wordsthatsells.com/images/ai-tools/share/vllm.png</image:loc>
       <image:title>vLLM logo</image:title>
       <image:caption>vLLM logo</image:caption>
     </image:image>
@@ -1944,63 +1936,63 @@
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/weaviate/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Weaviate logo</image:title>
-      <image:caption>Weaviate logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/weaviate-featured.webp</image:loc>
+      <image:title>Weaviate</image:title>
+      <image:caption>Weaviate</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/webflow/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Webflow logo</image:title>
-      <image:caption>Webflow logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/webflow-featured.webp</image:loc>
+      <image:title>Webflow</image:title>
+      <image:caption>Webflow</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/weights-and-biases/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Weights &amp;amp; Biases logo</image:title>
-      <image:caption>Weights &amp;amp; Biases logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/ai-tools/share/weights-and-biases.png</image:loc>
+      <image:title>Weights &amp;amp;amp; Biases logo</image:title>
+      <image:caption>Weights &amp;amp;amp; Biases logo</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/wellsaid-labs/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>WellSaid Labs logo</image:title>
-      <image:caption>WellSaid Labs logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/wellsaid-labs-featured.webp</image:loc>
+      <image:title>WellSaid Labs</image:title>
+      <image:caption>WellSaid Labs</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/windsurf/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Windsurf logo</image:title>
-      <image:caption>Windsurf logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/windsurf-featured.webp</image:loc>
+      <image:title>Windsurf</image:title>
+      <image:caption>Windsurf</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/writesonic-seo/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Writesonic SEO logo</image:title>
-      <image:caption>Writesonic SEO logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/writesonic-seo-featured.webp</image:loc>
+      <image:title>Writesonic SEO</image:title>
+      <image:caption>Writesonic SEO</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/writesonic/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Writesonic logo</image:title>
-      <image:caption>Writesonic logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/writesonic-featured.webp</image:loc>
+      <image:title>Writesonic</image:title>
+      <image:caption>Writesonic</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/yi/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
+      <image:loc>https://wordsthatsells.com/images/ai-tools/share/yi.png</image:loc>
       <image:title>Yi logo</image:title>
       <image:caption>Yi logo</image:caption>
     </image:image>
@@ -2008,31 +2000,31 @@
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/you-com/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>You.com logo</image:title>
-      <image:caption>You.com logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/you-com-featured.webp</image:loc>
+      <image:title>You.com</image:title>
+      <image:caption>You.com</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/zapier/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Zapier logo</image:title>
-      <image:caption>Zapier logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/zapier-featured.webp</image:loc>
+      <image:title>Zapier</image:title>
+      <image:caption>Zapier</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/zendesk-ai/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Zendesk AI logo</image:title>
-      <image:caption>Zendesk AI logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/zendesk-ai-featured.webp</image:loc>
+      <image:title>Zendesk AI</image:title>
+      <image:caption>Zendesk AI</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/zhipu-ai/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
+      <image:loc>https://wordsthatsells.com/images/ai-tools/share/zhipu-ai.png</image:loc>
       <image:title>Zhipu AI logo</image:title>
       <image:caption>Zhipu AI logo</image:caption>
     </image:image>

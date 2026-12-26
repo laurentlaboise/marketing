@@ -9,6 +9,19 @@
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteRule ^en/articles/([^/]+)/?$ /en/articles/index.html [L]
+
+    RewriteRule ^en/resources/ai-tools/v0/?$ /en/resources/ai-tools/v0-by-vercel/ [R=301,L]
+    RewriteRule ^en/resources/ai-tools/bardeen-ai/?$ /en/resources/ai-tools/bardeen/ [R=301,L]
+    RewriteRule ^en/resources/ai-tools/aider-cli/?$ /en/resources/ai-tools/aider/ [R=301,L]
+    RewriteRule ^en/resources/ai-tools/frase-ai/?$ /en/resources/ai-tools/frase/ [R=301,L]
+    RewriteRule ^th/resources/ai-tools/v0/?$ /th/resources/ai-tools/v0-by-vercel/ [R=301,L]
+    RewriteRule ^th/resources/ai-tools/bardeen-ai/?$ /th/resources/ai-tools/bardeen/ [R=301,L]
+    RewriteRule ^th/resources/ai-tools/aider-cli/?$ /th/resources/ai-tools/aider/ [R=301,L]
+    RewriteRule ^th/resources/ai-tools/frase-ai/?$ /th/resources/ai-tools/frase/ [R=301,L]
+    RewriteRule ^fr/resources/ai-tools/v0/?$ /fr/resources/ai-tools/v0-by-vercel/ [R=301,L]
+    RewriteRule ^fr/resources/ai-tools/bardeen-ai/?$ /fr/resources/ai-tools/bardeen/ [R=301,L]
+    RewriteRule ^fr/resources/ai-tools/aider-cli/?$ /fr/resources/ai-tools/aider/ [R=301,L]
+    RewriteRule ^fr/resources/ai-tools/frase-ai/?$ /fr/resources/ai-tools/frase/ [R=301,L]
 </IfModule>
 
 # Ensure XML files are served with the correct MIME type

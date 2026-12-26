@@ -1,4 +1,3 @@
 # WordsThatSells
 
-See [llms.txt](/llms.txt) for the canonical LLM guidance file.
-
+See [llms.txt](/llms.txt) for the compact LLM index and [llms-full.txt](/llms-full.txt) for the full briefing.

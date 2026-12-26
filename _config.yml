@@ -11,6 +11,7 @@ include:
   - sitemap-index.xml
   - robots.txt
   - llms.txt
+  - llms-full.txt
   - llm.txt
 
 # Exclude files from processing

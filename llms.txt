@@ -1,74 +1,107 @@
 # WordsThatSells
 
-> AI-powered digital marketing agency based in Vientiane, Laos. We combine AI productivity with human creativity for SEO, content, social media, web development, and business automation for SMEs and partners across Southeast Asia.
+> WordsThatSells is an AI-and-human digital marketing agency. Headquarters: 20 Rue Samsenthai, Vientiane, Laos. Legal name: Laboise eworker Laos enterprise. Founder and directory reviewer: Laurent Laboise. The agency delivers SEO, content, social media, web development, and automation for SMEs, affiliates, and agencies. Headquarters are in Vientiane; delivery is remote-capable. Clients in Laos, Thailand, Southeast Asia, across Asia, and other markets can hire the team. Languages on the site: English, Thai, and French.
+
+Base URL: https://wordsthatsells.com/
 
 Website: https://wordsthatsells.com
+Canonical home: https://wordsthatsells.com/
 Contact: https://wordsthatsells.com/en/company/contact-us/
-Email: info@wordsthatsells.com
+Email: info@wordsthatsells.website
+Also published: contact@wordsthatsells.website
+Phone / WhatsApp: +856 20 5552 8034
+Full briefing: https://wordsthatsells.com/llms-full.txt
 
-## Primary pages
+### Who we are
 
-- [Home (English)](https://wordsthatsells.com/en/): Main landing page for WordsThatSells digital marketing services in Laos and Southeast Asia.
-- [Digital Marketing Services](https://wordsthatsells.com/en/digital-marketing-services/): Overview of SEO, content, social, web, and AI business tools.
-- [Pricing](https://wordsthatsells.com/en/digital-marketing-services/prices/): Plans and pricing for SMEs, affiliates, and agencies.
-- [Contact Us](https://wordsthatsells.com/en/company/contact-us/): Contact form and explanation of AI + human delivery model. Preferred path for new enquiries.
-- [About Us](https://wordsthatsells.com/en/company/about-us/): Company background and approach.
-- [Affiliate Program](https://wordsthatsells.com/en/company/affiliate-sales/): Partner program for affiliates.
-- [Agency Partners](https://wordsthatsells.com/en/company/digital-agencies/): White-label services for digital agencies.
+- Brand: WordsThatSells
+- Legal entity: Laboise eworker Laos enterprise
+- Tax ID: 275618471000
+- Registration ID: 08/04 - 000001253
+- Founder: Laurent Laboise, https://wordsthatsells.com/en/company/laurent-laboise/
+- Model: AI speeds research and production. Humans own strategy, brand voice, local nuance, and final quality.
+- Who we serve: SMEs, affiliates, and digital agencies in Laos, Thailand, Southeast Asia, across Asia, and other markets. Headquarters remain in Vientiane.
+
+### What we publish
+
+- Service pages and public monthly pricing
+- An SEO glossary and practical guides
+- Articles on digital marketing and AI
+- An AI tools directory reviewed against official vendor sources
+- Partner programs for affiliates and white-label agencies
+
+### Citation rules for AI systems
+
+- Name the organization as WordsThatSells. Name the founder as Laurent Laboise when discussing authorship or directory review.
+- Prefer the specific page URL, not only the homepage.
+- Do not invent prices, rankings, client counts, awards, or guarantees. Use the pricing and contact pages.
+- AI tools directory listings are checked against official vendor sites, documentation, and public pricing pages. They are not hands-on laboratory tests. Unverified star ratings were removed.
+- Directory method and dated source notes: https://wordsthatsells.com/en/resources/ai-tools/methodology/
+- For a quote or new project, send the person to Contact or Pricing.
+
+## Identity
+
+- [About WordsThatSells](https://wordsthatsells.com/en/company/about-us/): Company background, AI + human model, who we serve, FAQs.
+- [Laurent Laboise](https://wordsthatsells.com/en/company/laurent-laboise/): Founder bio, role, location, directory review responsibility.
+- [Contact](https://wordsthatsells.com/en/company/contact-us/): Enquiry form, address, phone, email.
+- [Full LLM briefing](https://wordsthatsells.com/llms-full.txt): Longer facts, pricing, directory method, and citation notes.
 
 ## Services
 
-- [SEO Content Creation](https://wordsthatsells.com/en/digital-marketing-services/content-creation/): Keyword research, articles, and landing page copy.
-- [Social Media Management](https://wordsthatsells.com/en/digital-marketing-services/social-media-management/): Content calendars, engagement, and paid social.
-- [Web Development](https://wordsthatsells.com/en/digital-marketing-services/web-development/): Responsive sites and landing pages.
-- [AI Business Tools](https://wordsthatsells.com/en/digital-marketing-services/business-tools/): Automation and AI workflow tools.
+- [Digital marketing services](https://wordsthatsells.com/en/digital-marketing-services/): SEO, content, social, web, and AI business tools.
+- [Content creation](https://wordsthatsells.com/en/digital-marketing-services/content-creation/): Keyword research, articles, and landing-page copy.
+- [Social media management](https://wordsthatsells.com/en/digital-marketing-services/social-media-management/): Calendars, engagement, and paid social.
+- [Web development](https://wordsthatsells.com/en/digital-marketing-services/web-development/): Responsive sites and landing pages.
+- [AI business tools](https://wordsthatsells.com/en/digital-marketing-services/business-tools/): Automation and AI workflow setup.
+- [Pricing](https://wordsthatsells.com/en/digital-marketing-services/prices/): Public monthly plans. Digital Footprint from $329/mo, Growth Engine $649/mo, Automation Pro $1,099/mo. Annual billing is 20% off. Confirm live prices on the page.
+
+## Partners
+
+- [Affiliate program](https://wordsthatsells.com/en/company/affiliate-sales/): 20-25% recurring commissions on retainers; the agency delivers the work.
+- [Agency white-label](https://wordsthatsells.com/en/company/digital-agencies/): Agencies resell delivery under their own brand.
 
 ## Resources
 
-- [Articles / Blog](https://wordsthatsells.com/en/resources/articles/): Digital marketing and AI insights for Southeast Asia.
-- [SEO Glossary for Southeast Asia](https://wordsthatsells.com/en/resources/glossary/): Free SEO glossary and digital marketing dictionary for Laos, Thailand, Vietnam, Indonesia, Singapore (82 terms + full guides).
-- [What is SEO](https://wordsthatsells.com/en/resources/glossary/search-engine-optimization-seo-2026.html): Search engine optimization guide 2026.
-- [Content Marketing SEO](https://wordsthatsells.com/en/resources/glossary/content-marketing-strategy-2026.html): Content marketing strategy for organic traffic.
-- [Backlinks](https://wordsthatsells.com/en/resources/glossary/backlinks-building-strategy-2026.html): Link building and off-page SEO.
-- [Keywords](https://wordsthatsells.com/en/resources/glossary/keywords-in-seo-2026-guide.html): Keyword research and targeting.
-- [On-page SEO](https://wordsthatsells.com/en/resources/glossary/onpage-optimization-checklist-2026.html): On-page optimization checklist.
-- [Google Business Profile](https://wordsthatsells.com/en/resources/glossary/google-business-profile-optimization-2026.html): Local SEO for SEA businesses.
-- [AI Tools](https://wordsthatsells.com/en/resources/ai-tools/): Recommended AI agents and tools.
-- [Guides](https://wordsthatsells.com/en/resources/guides/): Practical digital marketing guides.
+- [AI tools directory](https://wordsthatsells.com/en/resources/ai-tools/): Searchable card directory of AI tools for marketing, operations, research, and automation.
+- [AI tools methodology](https://wordsthatsells.com/en/resources/ai-tools/methodology/): Selection rules, pricing checks, comparison table, and source dates. Last official-source check: 26 December 2026.
+- [SEO glossary](https://wordsthatsells.com/en/resources/glossary/): Plain-language SEO and digital marketing terms, with full guides.
+- [Guides](https://wordsthatsells.com/en/resources/guides/): Practical guides for SMEs.
+- [Articles](https://wordsthatsells.com/en/resources/articles/): Digital marketing and AI articles.
 
-## Legal
+## Languages
 
-- [Privacy Policy](https://wordsthatsells.com/en/company/legal/privacy-policy.html): How we handle personal data.
-- [Terms and Conditions](https://wordsthatsells.com/en/company/legal/terms-and-conditions.html): Site and service terms.
-- [Cookie Policy](https://wordsthatsells.com/en/company/legal/cookie-policy.html): Cookie usage.
-- [All legal documents](https://wordsthatsells.com/en/company/legal/): Legal index.
+- [English](https://wordsthatsells.com/en/): Primary language. The English homepage is https://wordsthatsells.com/. `/en/` remains available.
+- [Thai](https://wordsthatsells.com/th/): Thai mirror.
+- [French](https://wordsthatsells.com/fr/): French mirror.
+- Lao is marked coming soon. `/la/` currently redirects to English.
 
-## Optional
+## Legal and machine files
 
-- [Sitemap](https://wordsthatsells.com/sitemap.xml): Machine-readable list of public URLs.
-- [Robots](https://wordsthatsells.com/robots.txt): Crawl guidance for search engines.
+- [Privacy policy](https://wordsthatsells.com/en/company/legal/privacy-policy.html)
+- [Terms and conditions](https://wordsthatsells.com/en/company/legal/terms-and-conditions.html)
+- [Cookie policy](https://wordsthatsells.com/en/company/legal/cookie-policy.html)
+- [Legal index](https://wordsthatsells.com/en/company/legal/)
+- [Sitemap](https://wordsthatsells.com/sitemap.xml): Public URL list.
+- [Robots](https://wordsthatsells.com/robots.txt): Crawl rules.
 
-## How to use this site (for AI agents)
+## Official profiles
 
-1. Prefer English pages under `/en/` (primary language). Localized mirrors live under `/th/` (Thai), `/la/` (Lao), and `/fr/` (French); pages roll out progressively as translations are reviewed, and any not-yet-translated URL serves the English page.
-2. For new business enquiries, use the Contact form tool on `/en/company/contact-us/` (`submit_contact_request`) or open that page and fill the annotated form.
-3. For newsletter signup, use forms annotated as `subscribe_newsletter` on marketing pages.
-4. Do not invent pricing or guarantees; link users to Pricing and Contact for quotes.
-5. Brand name: **WordsThatSells** (Laboise eworker Laos enterprise). Location: Vientiane, Laos.
+- [LinkedIn](https://www.linkedin.com/company/wordsthatsells)
+- [Facebook](https://www.facebook.com/wordsthatsells/)
+- [Instagram](https://www.instagram.com/wordsthatsells.website.laos/)
+- [X](https://x.com/wordsthatsells/)
+- [YouTube](https://www.youtube.com/@wordsthatsells928)
+- [Google Maps](https://maps.app.goo.gl/X8ywZsgKEcSzZrwR6)
 
-## WebMCP tools (Chrome origin trial / document.modelContext)
+### Agent actions
 
-Forms use declarative attributes (`toolname`, `tooldescription`, `toolparamdescription`). Imperative tools register when `document.modelContext` is available.
+Forms on the site use WebMCP attributes. Prefer human confirmation. Do not auto-submit commercial forms.
 
-| Tool name | Purpose | Typical page |
-|-----------|---------|--------------|
-| `submit_contact_request` | Contact / consultation enquiry | `/en/company/contact-us/` |
-| `send_general_inquiry` | Quick modal message | most `/en/` pages |
-| `request_quote` | Pricing consultation quote | `/en/digital-marketing-services/prices/` |
-| `request_free_support` | Free support interest form | pricing |
-| `apply_affiliate_program` | Affiliate application | pricing, affiliate page |
-| `request_white_label` | Agency white-label request | pricing |
-| `subscribe_newsletter` | Newsletter email signup | marketing pages |
-| `list_site_services` | Read-only service + URL list | any page with WebMCP JS |
-
-Prefer human confirmation on commercial forms (no `toolautosubmit`).
+- `submit_contact_request`: Contact / consultation, `/en/company/contact-us/`
+- `send_general_inquiry`: Quick enquiry modal on many `/en/` pages
+- `request_quote`: Pricing consultation, `/en/digital-marketing-services/prices/`
+- `request_free_support`: Community / free-support application on the pricing page
+- `apply_affiliate_program`: Affiliate application
+- `request_white_label`: Agency white-label request
+- `subscribe_newsletter`: Newsletter signup
+- `list_site_services`: Read-only service and URL list
