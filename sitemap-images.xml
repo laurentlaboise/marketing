@@ -533,12 +533,12 @@
       <image:caption>Consensus logo</image:caption>
     </image:image>
   </url>
-  <url>
+    <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/continue-dev/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Continue.dev logo</image:title>
-      <image:caption>Continue.dev logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/continue-dev-featured.webp</image:loc>
+      <image:title>Continue.dev Open-Source IDE Autopilot</image:title>
+      <image:caption>Promotional graphic for Continue.dev, an open-source AI-powered IDE autopilot showcasing custom models, autocomplete features, and code editing previews.</image:caption>
     </image:image>
   </url>
   <url>
