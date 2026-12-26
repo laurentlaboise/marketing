@@ -49,6 +49,7 @@
   }
 
   function loadShareDock() {
+    if (/\/resources\/ai-tools\/?$/i.test(location.pathname || '')) return;
     if (!document.querySelector('link[href^="/css/share-dock.css"]')) {
       var css = document.createElement('link');
       css.rel = 'stylesheet';
