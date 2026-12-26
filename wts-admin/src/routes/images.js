@@ -1841,7 +1841,7 @@ async function analyzeImageWithGemini(imageBuffer, mimeType, filename, context =
   if (!apiKey) {
     throw aiError('Image SEO needs a working AI key. The Anthropic key was rejected and GOOGLE_GEMINI_API_KEY is not configured.', 'missing gemini key');
   }
-  const models = [process.env.GEMINI_MODEL, 'gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-flash-latest']
+  const models = [process.env.GEMINI_MODEL, 'gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-3.6-flash']
     .map((model) => String(model || '').trim())
     .filter(Boolean)
     .filter((model, index, all) => all.indexOf(model) === index);
