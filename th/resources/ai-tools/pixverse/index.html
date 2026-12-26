@@ -95,6 +95,7 @@
     .related-card span { font-size:.8rem; color:var(--muted); font-weight:600; }
     .muted { color:var(--muted); }
     .back { display:inline-flex; gap:.4rem; align-items:center; color:var(--magenta); font-weight:700; text-decoration:none; margin-bottom:1rem; }
+      .featured-image { display:block; width:100%; height:auto; border-radius:16px; margin:0 0 1.5rem; border:1px solid var(--border); }
   </style>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&display=swap" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&display=swap"></noscript>
@@ -121,6 +122,8 @@
         <p class="lead">PixVerse: AI video generator for social ads, product motion, and stylized clips ใช้ถ้าคุณต้องการวิดีโออธิบาย โฆษณา หรือคอนเทนต์โซเชียล ข้ามได้ถ้าคุณไม่ได้ผลิตวิดีโอ. ราคา: ฟรีเมียม.</p>
       </div>
     </header>
+
+    <img class="featured-image" alt="" width="1200" height="630" hidden>
 
     <div class="cta-bar" id="get-tool">
       <a class="btn btn-primary" href="https://pixverse.ai" target="_blank" rel="noopener noreferrer"><i class="fas fa-globe"></i> Visit website</a>
@@ -201,7 +204,8 @@
       <div class="footer-bottom"></div>
     </div>
   </footer>
-  <script src="/js/share-dock.js?v=20261225share6" defer></script>
+  <script src="/js/ai-tool-featured.js?v=20261226lib" defer></script>
+  <script src="/js/share-dock.js?v=20261226lib" defer></script>
   <script src="/js/services/footer-loader.js"></script>
 </body>
 </html>

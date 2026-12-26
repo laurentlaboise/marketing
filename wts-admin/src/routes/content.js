@@ -40,6 +40,7 @@ const { articleBodyForAi, truncateArticleBodyForAi } = require('../lib/article-a
 const { publishBlockedReason } = require('../lib/article-adsense-gate');
 const { syncArticleKeywordLinks } = require('../lib/article-keyword-sync');
 const { rewriteSiteUrl } = require('../lib/canonical-site-url');
+const { sanitizeFeaturedImage, publishAiToolFeaturedImage } = require('../lib/ai-tool-featured');
 const interlinkLib = require('../lib/interlink');
 
 // The teaser is derived data; an article is savable as long as there is a
@@ -1111,6 +1112,36 @@ const clampToolRating = (raw) => {
   return Number.isFinite(n) && n >= 0 && n <= 5 ? n : null;
 };
 
+async function featuredImageMeta(url) {
+  if (!url) return {};
+  try {
+    const result = await db.query(
+      `SELECT width, height FROM images
+       WHERE status = 'active'
+         AND (cdn_url = $1 OR $1 LIKE '%' || filename OR file_path = $2)
+       ORDER BY CASE WHEN cdn_url = $1 THEN 0 ELSE 1 END
+       LIMIT 1`,
+      [url, String(url).replace(/^https:\/\/wordsthatsells\.com\//, '')]
+    );
+    return result.rows[0] || {};
+  } catch (_) {
+    return {};
+  }
+}
+
+async function publishToolFeatured(tool) {
+  if (!tool || !tool.slug) return;
+  try {
+    const meta = await featuredImageMeta(tool.featured_image);
+    const published = await publishAiToolFeaturedImage(tool, meta);
+    if (!published.ok && published.reason !== 'no_token') {
+      console.warn('[ai-tool-featured] publish skipped:', published.reason || published.results);
+    }
+  } catch (err) {
+    console.warn('[ai-tool-featured] publish failed:', err.message);
+  }
+}
+
 router.get('/ai-tools', async (req, res) => {
   try {
     const result = await db.query('SELECT * FROM ai_tools ORDER BY name ASC');
@@ -1141,8 +1172,9 @@ router.post('/ai-tools', async (req, res) => {
   try {
     const {
       name, description, category, website_url, pricing_model, features, pros, cons,
-      rating, logo_url, status, app_store_url, play_store_url
+      rating, logo_url, featured_image, status, app_store_url, play_store_url
     } = req.body;
+    const featuredImage = sanitizeFeaturedImage(featured_image);
     if (!name || !String(name).trim()) {
       return res.render('content/ai-tools/form', {
         title: 'New AI Tool - WTS Admin',
@@ -1170,13 +1202,14 @@ router.post('/ai-tools', async (req, res) => {
       try {
         await db.query(
           `INSERT INTO ai_tools
-            (name, description, category, website_url, pricing_model, features, pros, cons, rating, logo_url, status, app_store_url, play_store_url, slug)
-           VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)`,
+            (name, description, category, website_url, pricing_model, features, pros, cons, rating, logo_url, featured_image, status, app_store_url, play_store_url, slug)
+           VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15)`,
           [
             name, description, category, website_url, pricing_model, featuresArray, prosArray, consArray,
-            ratingValue, logo_url, status || 'active', app_store_url || null, play_store_url || null, slug
+            ratingValue, logo_url, featuredImage || null, status || 'active', app_store_url || null, play_store_url || null, slug
           ]
         );
+        await publishToolFeatured({ name, slug, featured_image: featuredImage });
         break;
       } catch (e) {
         if (e.code === '23505' && attempt < 3) continue;
@@ -1216,23 +1249,26 @@ router.post('/ai-tools/:id', async (req, res) => {
   try {
     const {
       name, description, category, website_url, pricing_model, features, pros, cons,
-      rating, logo_url, status, app_store_url, play_store_url
+      rating, logo_url, featured_image, status, app_store_url, play_store_url
     } = req.body;
     const featuresArray = features ? features.split('\n').map(f => f.trim()).filter(f => f) : [];
     const prosArray = pros ? pros.split('\n').map(p => p.trim()).filter(p => p) : [];
     const consArray = cons ? cons.split('\n').map(c => c.trim()).filter(c => c) : [];
+    const featuredImage = sanitizeFeaturedImage(featured_image);
 
     await db.query(
       `UPDATE ai_tools SET
         name = $1, description = $2, category = $3, website_url = $4, pricing_model = $5,
-        features = $6, pros = $7, cons = $8, rating = $9, logo_url = $10, status = $11,
-        app_store_url = $12, play_store_url = $13, updated_at = CURRENT_TIMESTAMP
-       WHERE id = $14`,
+        features = $6, pros = $7, cons = $8, rating = $9, logo_url = $10, featured_image = $11, status = $12,
+        app_store_url = $13, play_store_url = $14, updated_at = CURRENT_TIMESTAMP
+       WHERE id = $15`,
       [
         name, description, category, website_url, pricing_model, featuresArray, prosArray, consArray,
-        clampToolRating(rating), logo_url, status, app_store_url || null, play_store_url || null, req.params.id
+        clampToolRating(rating), logo_url, featuredImage || null, status, app_store_url || null, play_store_url || null, req.params.id
       ]
     );
+    const saved = await db.query('SELECT name, slug, featured_image FROM ai_tools WHERE id = $1', [req.params.id]);
+    if (saved.rows[0]) await publishToolFeatured(saved.rows[0]);
     req.session.successMessage = 'AI tool updated successfully';
     res.redirect('/content/ai-tools');
   } catch (error) {

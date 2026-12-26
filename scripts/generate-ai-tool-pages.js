@@ -410,6 +410,7 @@ function renderPage(tool, related) {
     .crumb a { color: var(--magenta); text-decoration:none; font-weight:600; }
     .hero { display:grid; grid-template-columns: 96px 1fr; gap: 1.1rem; align-items:start; margin-bottom: 1.5rem; }
     .hero img { width:96px; height:96px; border-radius:18px; border:1px solid var(--border); object-fit:contain; background:#fff; }
+    .featured-image { display:block; width:100%; height:auto; border-radius:16px; margin:0 0 1.5rem; border:1px solid var(--border); }
     .badge { display:inline-flex; align-items:center; gap:.35rem; background:#fdf2f8; color:#9d174d; border:1px solid #fbcfe8; border-radius:999px; padding:.25rem .7rem; font-size:.78rem; font-weight:700; margin:0 .35rem .35rem 0; }
     .badge.neutral { background:var(--surface); color:#334155; border-color:var(--border); }
     h1 { font-size: clamp(1.6rem, 3vw, 2.15rem); line-height:1.2; margin:.35rem 0 .65rem; color:var(--navy); }
@@ -462,6 +463,8 @@ function renderPage(tool, related) {
         <p class="lead">${esc(pageCopy)}</p>
       </div>
     </header>
+
+    <img class="featured-image" alt="${escAttr(name)}" width="1200" height="630" hidden>
 
     <div class="cta-bar" id="get-tool">
       ${websiteBtn}
@@ -533,7 +536,8 @@ function renderPage(tool, related) {
       <div class="footer-bottom"></div>
     </div>
   </footer>
-  <script src="/js/share-dock.js?v=20261225share6" defer></script>
+  <script src="/js/ai-tool-featured.js?v=20261226lib" defer></script>
+  <script src="/js/share-dock.js?v=20261226lib" defer></script>
   <script src="/js/services/footer-loader.js"></script>
 </body>
 </html>

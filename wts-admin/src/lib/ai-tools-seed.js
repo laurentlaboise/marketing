@@ -74,6 +74,12 @@ async function seedAiTools(db, opts = {}) {
       ) THEN
         ALTER TABLE ai_tools ADD COLUMN slug VARCHAR(255);
       END IF;
+      IF NOT EXISTS (
+        SELECT 1 FROM information_schema.columns
+        WHERE table_name = 'ai_tools' AND column_name = 'featured_image'
+      ) THEN
+        ALTER TABLE ai_tools ADD COLUMN featured_image TEXT;
+      END IF;
     END $$;
   `);
 
