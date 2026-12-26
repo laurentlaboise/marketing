@@ -1341,12 +1341,12 @@
       <image:caption>n8n logo</image:caption>
     </image:image>
   </url>
-  <url>
+    <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/nightcafe/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>NightCafe logo</image:title>
-      <image:caption>NightCafe logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/nightcafe-featured.webp</image:loc>
+      <image:title>NightCafe AI Art Studio Interface</image:title>
+      <image:caption>A dark wooden desk setup featuring a laptop displaying the NightCafe AI art generator interface, accompanied by a glowing crystal sphere and prompt style notes.</image:caption>
     </image:image>
   </url>
   <url>
