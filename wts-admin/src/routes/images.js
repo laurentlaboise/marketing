@@ -29,6 +29,10 @@ const {
   writeSharpOutput,
 } = require('../lib/image-optimize');
 const { publishImageSeoById } = require('../lib/image-seo-publish');
+const {
+  normalizeSeoAnalysis,
+  resolveAnalysisFolder,
+} = require('../lib/image-seo-analyze');
 
 /**
  * Ensure a redirect target is a safe local path.
@@ -1506,7 +1510,16 @@ router.post('/bulk-analyze', bulkAnalyzeLimiter, async (req, res) => {
           await fetchImageFromCdn(image);
         }
         const imageBuffer = fs.readFileSync(imagePath);
-        const analysis = await analyzeImageWithAI(imageBuffer, image.mime_type, image.filename);
+        const folders = (await db.query('SELECT id, name FROM image_folders ORDER BY name ASC')).rows;
+        const analysis = await resolveAnalysisFolder(
+          db,
+          await analyzeImageWithAI(imageBuffer, image.mime_type, image.filename, {
+            filePath: image.file_path,
+            category: image.category,
+            folders,
+          }),
+          { filePath: image.file_path, filename: image.filename }
+        );
 
         await db.query(
           `UPDATE images SET
@@ -1514,12 +1527,16 @@ router.post('/bulk-analyze', bulkAnalyzeLimiter, async (req, res) => {
              title = CASE WHEN $3 THEN $4 ELSE title END,
              description = CASE WHEN $5 THEN $6 ELSE description END,
              tags = CASE WHEN $7 THEN $8::text[] ELSE tags END,
+             category = CASE WHEN $9 THEN $10 ELSE category END,
+             folder_id = CASE WHEN $11 THEN $12 ELSE folder_id END,
              updated_at = CURRENT_TIMESTAMP
-           WHERE id = $9`,
+           WHERE id = $13`,
           [missing.alt_text, analysis.alt_text || '',
            missing.title, analysis.title || '',
            missing.description, analysis.description || '',
            missing.tags, Array.isArray(analysis.tags) ? analysis.tags : [],
+           !image.category || image.category === 'general', analysis.category || image.category || 'general',
+           !image.folder_id, analysis.folder_id || null,
            id]
         );
         filled++;
@@ -1705,11 +1722,11 @@ const SEO_TOOL = {
   input_schema: {
     type: 'object',
     additionalProperties: false,
-    required: ['alt_text', 'title', 'description', 'tags'],
+    required: ['alt_text', 'title', 'description', 'tags', 'category', 'folder'],
     properties: {
       alt_text: {
         type: 'string',
-        description: 'Concise descriptive alt text for accessibility and SEO, 60-125 characters. Describe what the image shows naturally with relevant keywords.',
+        description: 'Concise descriptive alt text for accessibility and SEO, 60-125 characters. Describe what the image shows naturally with relevant keywords. Do not start with "image of" or "picture of".',
       },
       title: {
         type: 'string',
@@ -1717,45 +1734,51 @@ const SEO_TOOL = {
       },
       description: {
         type: 'string',
-        description: 'A detailed 1-2 sentence description for Schema.org ImageObject markup. Mention the context, subject matter, and relevance to digital marketing services.',
+        description: 'A detailed 1-2 sentence description for Schema.org ImageObject markup. Mention the subject, what it represents, and why it is on the page.',
       },
       tags: {
         type: 'array',
         items: { type: 'string' },
         description: '4-8 lowercase tags for categorization.',
       },
+      category: {
+        type: 'string',
+        enum: ['general', 'hero', 'portfolio', 'logos', 'articles', 'og', 'icons'],
+        description: 'Library category that matches the image role. Share cards are og. Brand marks are logos. Page banners are hero.',
+      },
+      folder: {
+        type: 'string',
+        description: 'A short specific folder name for this image. Reuse an existing folder when it fits. If none fits, invent a clear folder name so one can be created.',
+      },
     },
   },
 };
 
-function normalizeSeoAnalysis(input) {
-  const tags = Array.isArray(input && input.tags)
-    ? input.tags.map((tag) => String(tag || '').trim()).filter(Boolean)
-    : String((input && input.tags) || '').split(',').map((tag) => tag.trim()).filter(Boolean);
-  return {
-    alt_text: String((input && input.alt_text) || '').trim(),
-    title: String((input && input.title) || '').trim(),
-    description: String((input && input.description) || '').trim(),
-    tags,
-  };
+function seoPromptContext(filename, context = {}) {
+  const folders = (context.folders || []).map((folder) => folder.name).filter(Boolean);
+  return `Analyze this image for SEO on a digital marketing agency website (WordsThatSells.com).
+Filename: "${filename}".
+Stored path: "${context.filePath || ''}".
+Current category: "${context.category || ''}".
+Existing folders: ${folders.length ? folders.join(', ') : '(none)'}.
+Look at the actual image and say what it shows and what it represents.
+Follow image SEO rules: alt text 60-125 characters, no "image of", title for the tooltip, description for Schema.org ImageObject, 4-8 specific tags separated as a list, one library category, and a specific folder. Reuse an existing folder when it fits. If none fits, invent a short clear folder name.`;
 }
 
-function geminiSeoPrompt(filename) {
-  return `Analyze this image for SEO on a digital marketing agency website (WordsThatSells.com). The filename is: "${filename}".
-Return JSON only with keys alt_text, title, description, and tags.
-alt_text: 60-125 characters describing what the image shows.
-title: a short keyword-rich title.
-description: 1-2 sentences for Schema.org ImageObject markup.
-tags: 4-8 lowercase tags.`;
+function geminiSeoPrompt(filename, context = {}) {
+  return `${seoPromptContext(filename, context)}
+Return JSON only with keys alt_text, title, description, tags, category, and folder.
+category must be one of: general, hero, portfolio, logos, articles, og, icons.
+folder must be a short specific folder name.`;
 }
 
-function requestGeminiSeo(imageBuffer, mediaType, filename, apiKey, model) {
+function requestGeminiSeo(imageBuffer, mediaType, filename, apiKey, model, context = {}) {
   const requestBody = JSON.stringify({
     contents: [{
       role: 'user',
       parts: [
         { inline_data: { mime_type: mediaType, data: imageBuffer.toString('base64') } },
-        { text: geminiSeoPrompt(filename) },
+        { text: geminiSeoPrompt(filename, context) },
       ],
     }],
     generationConfig: { responseMimeType: 'application/json', temperature: 0.2 },
@@ -1799,7 +1822,7 @@ function requestGeminiSeo(imageBuffer, mediaType, filename, apiKey, model) {
         try { parsed = JSON.parse(raw); } catch (e) {
           return reject(aiError('The backup AI returned an unexpected response format. Try again.', raw.slice(0, 200), true));
         }
-        const analysis = normalizeSeoAnalysis(parsed);
+        const analysis = normalizeSeoAnalysis(parsed, context);
         if (!analysis.alt_text || !analysis.title || !analysis.description) {
           return reject(aiError('The backup AI returned incomplete SEO text. Try again.', raw.slice(0, 200), true));
         }
@@ -1813,7 +1836,7 @@ function requestGeminiSeo(imageBuffer, mediaType, filename, apiKey, model) {
   });
 }
 
-async function analyzeImageWithGemini(imageBuffer, mimeType, filename) {
+async function analyzeImageWithGemini(imageBuffer, mimeType, filename, context = {}) {
   const apiKey = String(process.env.GOOGLE_GEMINI_API_KEY || '').trim();
   if (!apiKey) {
     throw aiError('Image SEO needs a working AI key. The Anthropic key was rejected and GOOGLE_GEMINI_API_KEY is not configured.', 'missing gemini key');
@@ -1826,7 +1849,7 @@ async function analyzeImageWithGemini(imageBuffer, mimeType, filename) {
   let lastErr;
   for (const model of models) {
     try {
-      return await requestGeminiSeo(imageBuffer, mimeType, filename, apiKey, model);
+      return await requestGeminiSeo(imageBuffer, mimeType, filename, apiKey, model, context);
     } catch (err) {
       lastErr = err;
       if (!/was not found/i.test(err.message || '')) throw err;
@@ -1836,7 +1859,7 @@ async function analyzeImageWithGemini(imageBuffer, mimeType, filename) {
 }
 
 // Helper: call Anthropic Claude Vision API to analyze an image
-async function analyzeImageWithAnthropic(imageBuffer, mimeType, filename) {
+async function analyzeImageWithAnthropic(imageBuffer, mimeType, filename, context = {}) {
   const apiKey = String(process.env.ANTHROPIC_API_KEY || '').trim();
   if (!apiKey) {
     throw aiError('ANTHROPIC_API_KEY is not configured. Add it to your environment variables.', 'missing anthropic key');
@@ -1848,7 +1871,7 @@ async function analyzeImageWithAnthropic(imageBuffer, mimeType, filename) {
   if (!supportedTypes.includes(mediaType)) {
     // For SVG/AVIF, convert to PNG via sharp first
     const converted = await sharp(imageBuffer).png().toBuffer();
-    return analyzeImageWithAnthropic(converted, 'image/png', filename);
+    return analyzeImageWithAnthropic(converted, 'image/png', filename, context);
   }
 
   // Downscale before sending: the API rejects images over ~5MB / 8000px, and
@@ -1889,9 +1912,9 @@ async function analyzeImageWithAnthropic(imageBuffer, mimeType, filename) {
           },
           {
             type: 'text',
-            text: `Analyze this image for SEO on a digital marketing agency website (WordsThatSells.com). The filename is: "${filename}"
+            text: `${seoPromptContext(filename, context)}
 
-Focus on: what the image depicts, its purpose on a marketing website, and relevant SEO keywords. Record the metadata with the ${SEO_TOOL.name} tool.`
+Record the metadata with the ${SEO_TOOL.name} tool.`
           }
         ]
       }
@@ -1933,19 +1956,20 @@ async function prepareVisionImage(imageBuffer, mimeType) {
   return { buffer, mediaType };
 }
 
-async function analyzeImageWithAI(imageBuffer, mimeType, filename) {
+async function analyzeImageWithAI(imageBuffer, mimeType, filename, context = {}) {
   const prepared = await prepareVisionImage(imageBuffer, mimeType);
+  const seoContext = { ...context, filename };
   const anthropicKey = String(process.env.ANTHROPIC_API_KEY || '').trim();
   if (anthropicKey) {
     try {
-      return normalizeSeoAnalysis(await analyzeImageWithAnthropic(prepared.buffer, prepared.mediaType, filename));
+      return normalizeSeoAnalysis(await analyzeImageWithAnthropic(prepared.buffer, prepared.mediaType, filename, seoContext), seoContext);
     } catch (err) {
       const credentialFailure = /rejected the credentials|not configured|was not found/i.test(err.message || '');
       if (!credentialFailure) throw err;
       console.error('Image SEO Anthropic unavailable, trying Gemini:', err.message);
     }
   }
-  return analyzeImageWithGemini(prepared.buffer, prepared.mediaType, filename);
+  return analyzeImageWithGemini(prepared.buffer, prepared.mediaType, filename, seoContext);
 }
 
 // Build a user-facing error: `message` is shown in the status box, `detail`
@@ -2064,7 +2088,16 @@ router.post('/:id/analyze', analyzeLimiter, async (req, res) => {
       });
     }
 
-    const analysis = await analyzeImageWithAI(imageBuffer, image.mime_type, image.filename);
+    const folders = (await db.query('SELECT id, name FROM image_folders ORDER BY name ASC')).rows;
+    const analysis = await resolveAnalysisFolder(
+      db,
+      await analyzeImageWithAI(imageBuffer, image.mime_type, image.filename, {
+        filePath: image.file_path,
+        category: image.category,
+        folders,
+      }),
+      { filePath: image.file_path, filename: image.filename }
+    );
     const overwrite = req.body && (req.body.overwrite === true || req.body.overwrite === 'true' || req.body.overwrite === '1');
     const nextAlt = overwrite || !(image.alt_text || '').trim() ? (analysis.alt_text || '') : image.alt_text;
     const nextTitle = overwrite || !(image.title || '').trim() ? (analysis.title || '') : image.title;
@@ -2072,10 +2105,16 @@ router.post('/:id/analyze', analyzeLimiter, async (req, res) => {
     const nextTags = overwrite || !(image.tags && image.tags.length)
       ? (Array.isArray(analysis.tags) ? analysis.tags : [])
       : image.tags;
+    const nextCategory = overwrite || !image.category || image.category === 'general'
+      ? (analysis.category || image.category || 'general')
+      : image.category;
+    const nextFolderId = overwrite || !image.folder_id
+      ? (analysis.folder_id || image.folder_id || null)
+      : image.folder_id;
 
     await db.query(
-      `UPDATE images SET alt_text = $1, title = $2, description = $3, tags = $4, updated_at = CURRENT_TIMESTAMP WHERE id = $5`,
-      [nextAlt, nextTitle, nextDescription, nextTags, req.params.id]
+      `UPDATE images SET alt_text = $1, title = $2, description = $3, tags = $4, category = $5, folder_id = $6, updated_at = CURRENT_TIMESTAMP WHERE id = $7`,
+      [nextAlt, nextTitle, nextDescription, nextTags, nextCategory, nextFolderId, req.params.id]
     );
     try {
       await publishImageSeoById(req.params.id);
@@ -2089,7 +2128,10 @@ router.post('/:id/analyze', analyzeLimiter, async (req, res) => {
       alt_text: nextAlt || '',
       title: nextTitle || '',
       description: nextDescription || '',
-      tags: Array.isArray(nextTags) ? nextTags.join(', ') : '',
+      tags: Array.isArray(nextTags) ? nextTags.join(', ') : String(nextTags || ''),
+      category: nextCategory || '',
+      folder_id: nextFolderId || '',
+      folder: analysis.folder || '',
     });
   } catch (error) {
     console.error('Image analysis error:', error);
@@ -2124,7 +2166,12 @@ router.post('/analyze-upload', analyzeLimiter, upload.single('image'), async (re
     const filename = req.file.originalname;
     const mimeType = req.file.mimetype;
 
-    const analysis = await analyzeImageWithAI(imageBuffer, mimeType, filename);
+    const folders = (await db.query('SELECT id, name FROM image_folders ORDER BY name ASC')).rows;
+    const analysis = await resolveAnalysisFolder(
+      db,
+      await analyzeImageWithAI(imageBuffer, mimeType, filename, { folders }),
+      { filename }
+    );
 
     // Clean up temp file if multer saved to disk
     if (req.file.path) {
@@ -2140,6 +2187,9 @@ router.post('/analyze-upload', analyzeLimiter, upload.single('image'), async (re
       title: analysis.title || '',
       description: analysis.description || '',
       tags: Array.isArray(analysis.tags) ? analysis.tags.join(', ') : '',
+      category: analysis.category || '',
+      folder_id: analysis.folder_id || '',
+      folder: analysis.folder || '',
     });
   } catch (error) {
     console.error('Upload analysis error:', error);

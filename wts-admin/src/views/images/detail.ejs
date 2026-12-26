@@ -189,7 +189,7 @@
             <div class="form-row">
               <div class="form-group">
                 <label class="form-label" for="opt_format">Output Format</label>
-                <select id="opt_format" class="form-input" onchange="previewOptimization()">
+                <select id="opt_format" class="form-input">
                   <option value="webp" <%= image.mime_type === 'image/webp' ? 'selected' : '' %>>WebP (recommended)</option>
                   <option value="avif">AVIF (smallest, slower)</option>
                   <option value="jpeg" <%= image.mime_type === 'image/jpeg' ? 'selected' : '' %>>JPEG (MozJPEG)</option>
@@ -198,7 +198,7 @@
               </div>
               <div class="form-group">
                 <label class="form-label" for="opt_quality">Quality: <span id="qualityValue">72</span>%</label>
-                <input type="range" id="opt_quality" min="1" max="100" value="72" class="form-input" style="padding: 4px 0;" oninput="document.getElementById('qualityValue').textContent=this.value" onchange="previewOptimization()">
+                <input type="range" id="opt_quality" min="1" max="100" value="72" class="form-input" style="padding: 4px 0;">
                 <p class="form-help">Lower = smaller file. 60-75 is the default for web ranking images.</p>
               </div>
             </div>
@@ -206,19 +206,19 @@
             <div class="form-row">
               <div class="form-group">
                 <label class="form-label" for="opt_max_width">Max Width (px)</label>
-                <input type="number" id="opt_max_width" class="form-input" placeholder="<%= image.width || 'auto' %>" min="1" onchange="previewOptimization()">
+                <input type="number" id="opt_max_width" class="form-input" placeholder="<%= image.width || 'auto' %>" min="1">
                 <p class="form-help">Leave empty to keep original</p>
               </div>
               <div class="form-group">
                 <label class="form-label" for="opt_max_height">Max Height (px)</label>
-                <input type="number" id="opt_max_height" class="form-input" placeholder="<%= image.height || 'auto' %>" min="1" onchange="previewOptimization()">
+                <input type="number" id="opt_max_height" class="form-input" placeholder="<%= image.height || 'auto' %>" min="1">
                 <p class="form-help">Leave empty to keep original</p>
               </div>
             </div>
 
             <div class="form-group">
               <label class="form-label" for="opt_fit">Resize Fit</label>
-              <select id="opt_fit" class="form-input" onchange="previewOptimization()">
+              <select id="opt_fit" class="form-input">
                 <option value="inside">Inside (fit within bounds)</option>
                 <option value="cover">Cover (fill & crop)</option>
                 <option value="contain">Contain (fit with padding)</option>
@@ -246,10 +246,10 @@
             </div>
 
             <div style="display: flex; gap: 8px; align-items: center;">
-              <button type="button" id="optimizeBtn" class="btn btn-primary btn-sm" onclick="runOptimization()">
+              <button type="button" id="optimizeBtn" class="btn btn-primary btn-sm">
                 <i class="fas fa-compress-arrows-alt"></i> Optimize Now
               </button>
-              <button type="button" class="btn btn-secondary btn-sm" onclick="previewOptimization()">
+              <button type="button" id="previewOptimizeBtn" class="btn btn-secondary btn-sm">
                 <i class="fas fa-eye"></i> Preview
               </button>
             </div>
@@ -311,7 +311,7 @@
         <div class="card">
           <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
             <h2 class="card-title"><i class="fas fa-search"></i> SEO Metadata (text)</h2>
-            <button type="button" id="aiAnalyzeBtn" class="btn btn-sm btn-primary" onclick="analyzeWithAI()">
+            <button type="button" id="aiAnalyzeBtn" class="btn btn-sm btn-primary">
               <i class="fas fa-robot"></i> AI: Write SEO Text
             </button>
           </div>
@@ -507,8 +507,11 @@ document.addEventListener('DOMContentLoaded', () => {
       url: image.web_url,
       name: document.getElementById('title').value || '<%= image.filename %>',
       description: document.getElementById('description').value || '',
+      caption: document.getElementById('alt_text').value || '',
       creator: { '@type': 'Organization', name: 'WordsThatSells.com', url: 'https://wordsthatsells.com' },
     };
+    const tags = document.getElementById('tags').value.split(',').map((tag) => tag.trim()).filter(Boolean);
+    if (tags.length) schema.keywords = tags.join(', ');
     if (image.width) schema.width = image.width;
     if (image.height) schema.height = image.height;
     if (image.mime_type) schema.encodingFormat = image.mime_type;
@@ -518,6 +521,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('title').addEventListener('input', () => { updateSeoScore(); updateSchemaPreview(); });
   document.getElementById('description').addEventListener('input', () => { updateSeoScore(); updateSchemaPreview(); });
+  document.getElementById('tags').addEventListener('input', updateSchemaPreview);
 
   updateSeoScore();
   updateSchemaPreview();
@@ -618,16 +622,36 @@ function aiDetailHtml(detail) {
 // the change is visible. Returns 'filled' | 'skipped' | 'none'.
 function aiFillField(id, value) {
   const el = document.getElementById(id);
-  if (!el || !value) return 'none';
+  if (!el || value == null || String(value).trim() === '') return 'none';
   const overwrite = document.getElementById('aiOverwrite');
-  if (el.value.trim() && !(overwrite && overwrite.checked)) return 'skipped';
-  el.value = value;
+  const current = el.value.trim();
+  const isDefaultCategory = id === 'category' && current === 'general';
+  if (current && !isDefaultCategory && !(overwrite && overwrite.checked)) return 'skipped';
+  el.value = String(value);
   el.dispatchEvent(new Event('input'));
   seoFormDirty = true;
   el.style.transition = 'background-color 0.4s';
   el.style.backgroundColor = '#fff3bf';
   setTimeout(() => { el.style.backgroundColor = ''; }, 1400);
   return 'filled';
+}
+
+function aiFillFolder(folderId, folderName) {
+  const el = document.getElementById('folder_id');
+  if (!el || !folderId) return 'none';
+  const exists = Array.prototype.some.call(el.options, (option) => option.value === folderId);
+  if (!exists) {
+    const option = document.createElement('option');
+    option.value = folderId;
+    option.textContent = folderName || 'New folder';
+    el.appendChild(option);
+  }
+  return aiFillField('folder_id', folderId);
+}
+
+function commaTags(value) {
+  if (Array.isArray(value)) return value.map((tag) => String(tag || '').trim()).filter(Boolean).join(', ');
+  return String(value || '').split(',').map((tag) => tag.trim()).filter(Boolean).join(', ');
 }
 
 function analyzeWithAI() {
@@ -641,16 +665,16 @@ function analyzeWithAI() {
 
   fetch('/images/<%= image.id %>/analyze', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
     body: JSON.stringify({ overwrite: !!(document.getElementById('aiOverwrite') && document.getElementById('aiOverwrite').checked) }),
   })
-  .then(res => res.json())
-  .then(data => {
+  .then(res => res.json().then(data => ({ ok: res.ok, data })))
+  .then(({ ok, data }) => {
     btn.disabled = false;
     btn.innerHTML = '<i class="fas fa-robot"></i> AI: Write SEO Text';
 
-    if (data.error) {
-      status.innerHTML = '<div style="padding: 12px; background: #fff3cd; border: 1px solid #ffc107; border-radius: var(--radius); font-size: 13px; color: #856404;"><i class="fas fa-exclamation-triangle"></i> ' + escapeHtml(data.error) + aiDetailHtml(data.detail) + '</div>';
+    if (!ok || data.error) {
+      status.innerHTML = '<div style="padding: 12px; background: #fff3cd; border: 1px solid #ffc107; border-radius: var(--radius); font-size: 13px; color: #856404;"><i class="fas fa-exclamation-triangle"></i> ' + escapeHtml((data && data.error) || 'AI analysis failed') + aiDetailHtml(data && data.detail) + '</div>';
       return;
     }
 
@@ -658,8 +682,14 @@ function analyzeWithAI() {
       aiFillField('alt_text', data.alt_text),
       aiFillField('title', data.title),
       aiFillField('description', data.description),
-      aiFillField('tags', data.tags),
+      aiFillField('tags', commaTags(data.tags)),
+      aiFillField('category', data.category),
+      aiFillFolder(data.folder_id, data.folder),
     ];
+    document.getElementById('alt_text').dispatchEvent(new Event('input'));
+    document.getElementById('title').dispatchEvent(new Event('input'));
+    document.getElementById('description').dispatchEvent(new Event('input'));
+    document.getElementById('tags').dispatchEvent(new Event('input'));
     const filled = outcomes.filter(o => o === 'filled').length;
     const skipped = outcomes.filter(o => o === 'skipped').length;
 
@@ -772,7 +802,7 @@ function runOptimization() {
       ? 'Saved ' + formatBytes(data.savings) + ' (' + data.savings_pct + '% smaller)'
       : 'Size increased by ' + formatBytes(Math.abs(data.savings));
     const sizeText = formatBytes(data.original_size) + ' &rarr; ' + formatBytes(data.new_size) + '. ' + savedText + '.';
-    const reloadLink = ' <a href="" onclick="location.reload(); return false;" style="color: inherit; text-decoration: underline;">Reload page</a> to see updated info.';
+    const reloadLink = ' <a href="" class="optimize-reload" style="color: inherit; text-decoration: underline;">Reload page</a> to see updated info.';
 
     if (data.cdn_pushed) {
       status.innerHTML = '<div style="padding: 12px; background: #d4edda; border: 1px solid #28a745; border-radius: var(--radius); font-size: 13px; color: #155724;"><i class="fas fa-check-circle"></i> ' +
@@ -782,11 +812,32 @@ function runOptimization() {
       status.innerHTML = '<div style="padding: 12px; background: #fff3cd; border: 1px solid #ffc107; border-radius: var(--radius); font-size: 13px; color: #856404;"><i class="fas fa-exclamation-triangle"></i> ' +
         '<strong>Optimized locally, but NOT pushed to the CDN.</strong> ' + sizeText + cdnDetail + reloadLink + '</div>';
     }
+    status.querySelectorAll('.optimize-reload').forEach((link) => {
+      link.addEventListener('click', (event) => { event.preventDefault(); location.reload(); });
+    });
   })
   .catch(err => {
     btn.disabled = false;
     btn.innerHTML = '<i class="fas fa-compress-arrows-alt"></i> Optimize Now';
     status.innerHTML = '<div style="padding: 12px; background: #f8d7da; border: 1px solid #dc3545; border-radius: var(--radius); font-size: 13px; color: #721c24;"><i class="fas fa-times-circle"></i> ' + err.message + '</div>';
+  });
+}
+
+document.getElementById('aiAnalyzeBtn').addEventListener('click', analyzeWithAI);
+const optimizeBtn = document.getElementById('optimizeBtn');
+const previewOptimizeBtn = document.getElementById('previewOptimizeBtn');
+if (optimizeBtn) optimizeBtn.addEventListener('click', runOptimization);
+if (previewOptimizeBtn) previewOptimizeBtn.addEventListener('click', previewOptimization);
+['opt_format', 'opt_quality', 'opt_max_width', 'opt_max_height', 'opt_fit'].forEach((id) => {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.addEventListener('change', previewOptimization);
+});
+const qualityInput = document.getElementById('opt_quality');
+if (qualityInput) {
+  qualityInput.addEventListener('input', () => {
+    const label = document.getElementById('qualityValue');
+    if (label) label.textContent = qualityInput.value;
   });
 }
 </script>
