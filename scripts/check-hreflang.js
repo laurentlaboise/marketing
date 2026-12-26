@@ -108,7 +108,9 @@ function main() {
       if (targetRel === own) continue;
       const target = pages.get(targetRel);
       if (!target) continue; // outside the audited trees
-      const backHref = `${SITE_ORIGIN}/${own}`.replace(/\/index\.html$/, '/');
+      const backHref = own === 'en/index.html'
+        ? `${SITE_ORIGIN}/`
+        : `${SITE_ORIGIN}/${own}`.replace(/\/index\.html$/, '/');
       if (!target.alternates.some((a) => a.href === backHref)) {
         problems.push(`${rel}: alternate → ${targetRel}, but that page does not link back to ${backHref}`);
       }

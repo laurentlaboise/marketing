@@ -1623,6 +1623,46 @@ src="https://www.facebook.com/tr?id=870830501505334&ev=PageView&noscript=1"
 <li><a href="/en/resources/ai-tools/openrouter/">OpenRouter</a> — AI Platform</li>
 <li><a href="/en/resources/ai-tools/fireworks-ai/">Fireworks AI</a> — AI Platform</li>
 <li><a href="/en/resources/ai-tools/anyscale/">Anyscale</a> — AI Platform</li>
+<li><a href="/en/resources/ai-tools/ollama/">Ollama</a> — AI Platform</li>
+<li><a href="/en/resources/ai-tools/cohere/">Cohere</a> — AI Platform</li>
+<li><a href="/en/resources/ai-tools/qwen/">Qwen</a> — Conversational AI</li>
+<li><a href="/en/resources/ai-tools/kimi/">Kimi</a> — Conversational AI</li>
+<li><a href="/en/resources/ai-tools/gemma/">Gemma</a> — AI Platform</li>
+<li><a href="/en/resources/ai-tools/suno/">Suno</a> — Voice AI</li>
+<li><a href="/en/resources/ai-tools/udio/">Udio</a> — Voice AI</li>
+<li><a href="/en/resources/ai-tools/dify/">Dify</a> — AI Frameworks</li>
+<li><a href="/en/resources/ai-tools/crewai/">CrewAI</a> — AI Frameworks</li>
+<li><a href="/en/resources/ai-tools/sora/">Sora</a> — Video AI</li>
+<li><a href="/en/resources/ai-tools/assemblyai/">AssemblyAI</a> — Transcription</li>
+<li><a href="/en/resources/ai-tools/langfuse/">Langfuse</a> — AI Platform</li>
+<li><a href="/en/resources/ai-tools/weights-and-biases/">Weights &amp; Biases</a> — AI Platform</li>
+<li><a href="/en/resources/ai-tools/langgraph/">LangGraph</a> — AI Frameworks</li>
+<li><a href="/en/resources/ai-tools/open-webui/">Open WebUI</a> — AI Platform</li>
+<li><a href="/en/resources/ai-tools/lm-studio/">LM Studio</a> — AI Platform</li>
+<li><a href="/en/resources/ai-tools/minimax/">MiniMax</a> — Conversational AI</li>
+<li><a href="/en/resources/ai-tools/vidu/">Vidu</a> — Video AI</li>
+<li><a href="/en/resources/ai-tools/pixverse/">PixVerse</a> — Video AI</li>
+<li><a href="/en/resources/ai-tools/hailuo-ai/">Hailuo AI</a> — Video AI</li>
+<li><a href="/en/resources/ai-tools/hedra/">Hedra</a> — Video AI</li>
+<li><a href="/en/resources/ai-tools/clipdrop/">Clipdrop</a> — Image Tools</li>
+<li><a href="/en/resources/ai-tools/krea/">Krea</a> — Image Generation</li>
+<li><a href="/en/resources/ai-tools/devin/">Devin</a> — Coding AI</li>
+<li><a href="/en/resources/ai-tools/cline/">Cline</a> — Coding AI</li>
+<li><a href="/en/resources/ai-tools/deepl/">DeepL</a> — Writing AI</li>
+<li><a href="/en/resources/ai-tools/doubao/">Doubao</a> — Conversational AI</li>
+<li><a href="/en/resources/ai-tools/hunyuan/">Hunyuan</a> — Conversational AI</li>
+<li><a href="/en/resources/ai-tools/chatglm/">ChatGLM</a> — Conversational AI</li>
+<li><a href="/en/resources/ai-tools/yi/">Yi</a> — AI Platform</li>
+<li><a href="/en/resources/ai-tools/nvidia-ai/">NVIDIA AI</a> — AI Platform</li>
+<li><a href="/en/resources/ai-tools/azure-ai-foundry/">Azure AI Foundry</a> — AI Platform</li>
+<li><a href="/en/resources/ai-tools/novelai/">NovelAI</a> — Writing AI</li>
+<li><a href="/en/resources/ai-tools/vllm/">vLLM</a> — AI Platform</li>
+<li><a href="/en/resources/ai-tools/baichuan/">Baichuan</a> — AI Platform</li>
+<li><a href="/en/resources/ai-tools/ernie/">ERNIE</a> — Conversational AI</li>
+<li><a href="/en/resources/ai-tools/tiangong/">Tiangong</a> — Conversational AI</li>
+<li><a href="/en/resources/ai-tools/google-ai-studio/">Google AI Studio</a> — AI Platform</li>
+<li><a href="/en/resources/ai-tools/rwkv/">RWKV</a> — AI Platform</li>
+<li><a href="/en/resources/ai-tools/zhipu-ai/">Zhipu AI</a> — AI Platform</li>
   </ul>
 </nav>
 <!-- AI_TOOLS_SEO_LINKS_END -->
@@ -1657,9 +1697,11 @@ src="https://www.facebook.com/tr?id=870830501505334&ev=PageView&noscript=1"
         // API Configuration - WTS Admin Backend
         const API_BASE_URL = 'https://admin.wordsthatsells.com/api/public';
         const AI_TOOLS_URL = `${API_BASE_URL}/ai-tools`;
+        const LOCAL_LOGOS_URL = '/images/ai-tools/logos.json';
 
         // Global state
         let aiTools = [];
+        let localLogos = {};
         let categories = [];
         let isLoading = true;
         let hasError = false;
@@ -1686,6 +1728,13 @@ src="https://www.facebook.com/tr?id=870830501505334&ev=PageView&noscript=1"
                 isLoading = true;
                 hasError = false;
                 showLoadingState();
+
+                try {
+                    const logoResponse = await fetch(LOCAL_LOGOS_URL, { credentials: 'omit' });
+                    if (logoResponse.ok) localLogos = await logoResponse.json();
+                } catch (logoError) {
+                    localLogos = {};
+                }
 
                 const response = await fetch(AI_TOOLS_URL, { credentials: 'omit' });
 
@@ -1734,7 +1783,7 @@ src="https://www.facebook.com/tr?id=870830501505334&ev=PageView&noscript=1"
                 category: tool.category || 'General',
                 description: tool.description || '',
                 pricing: tool.pricing || tool.pricing_model || 'Unknown',
-                logo: tool.logo || tool.logo_url || '',
+                logo: localLogos[slug] || tool.logo || tool.logo_url || '',
                 website_link: tool.website_link || tool.website_url || '',
                 app_store_link: app && String(app).trim() ? String(app).trim() : null,
                 play_store_link: play && String(play).trim() ? String(play).trim() : null,

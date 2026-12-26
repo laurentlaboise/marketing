@@ -11,7 +11,7 @@
  *
  * Also emits:
  *   - sitemap-google.xml — GSC-safe English-only urlset 0.9 (no comments,
- *     no image tags, no hreflang). Always includes /en/.
+ *     no image tags, no hreflang). Always includes the domain root.
  *   - sitemap-index.xml — comment-free index of the three children.
  *   - sitemap-images.xml — Google image sitemap from on-page og:image /
  *     featured <img> + alt/title/caption.
@@ -37,7 +37,7 @@ const OUT_FILE = outIndex !== -1 ? path.resolve(args[outIndex + 1]) : path.join(
 const IMAGE_OUT = path.join(ROOT, 'sitemap-images.xml');
 const GOOGLE_OUT = path.join(ROOT, 'sitemap-google.xml');
 const INDEX_OUT = path.join(ROOT, 'sitemap-index.xml');
-const HOMEPAGE_LOC = `${SITE_ORIGIN}/en/`;
+const HOMEPAGE_LOC = `${SITE_ORIGIN}/`;
 
 function walkHtml(dir, base = dir) {
   if (!fs.existsSync(dir)) return [];
@@ -249,12 +249,17 @@ function main() {
     const presentDirs = LANG_DIRS.filter((dir) => isRealLangPage(dir, rel));
     const alternates = presentDirs.map((dir) => ({
       hreflang: HREFLANG_BY_DIR[dir],
-      href: `${SITE_ORIGIN}/${dir}${sitePath}`,
+      href: dir === 'en' && sitePath === '/' ? HOMEPAGE_LOC : `${SITE_ORIGIN}/${dir}${sitePath}`,
     }));
-    alternates.push({ hreflang: 'x-default', href: `${SITE_ORIGIN}/en${sitePath}` });
+    alternates.push({
+      hreflang: 'x-default',
+      href: sitePath === '/' ? HOMEPAGE_LOC : `${SITE_ORIGIN}/en${sitePath}`,
+    });
 
     for (const dir of presentDirs) {
-      const pageLoc = `${SITE_ORIGIN}/${dir}${sitePath}`;
+      const pageLoc = dir === 'en' && sitePath === '/'
+        ? HOMEPAGE_LOC
+        : `${SITE_ORIGIN}/${dir}${sitePath}`;
       // Image tags only on English (primary) to avoid duplicate image URLs
       const img = dir === 'en' ? pageImage : null;
       entries.push(urlEntry(
@@ -298,7 +303,8 @@ function main() {
   // a future filter would drop en/index.html.
   const googleByLoc = new Map();
   for (const rel of enPages) {
-    const loc = `${SITE_ORIGIN}/en${filePathToSitePath(rel)}`;
+    const sitePath = filePathToSitePath(rel);
+    const loc = sitePath === '/' ? HOMEPAGE_LOC : `${SITE_ORIGIN}/en${sitePath}`;
     googleByLoc.set(loc, googleUrlEntry(loc, pageMeta(rel), lastmod(path.join(ROOT, 'en', rel))));
   }
   if (!googleByLoc.has(HOMEPAGE_LOC)) {
