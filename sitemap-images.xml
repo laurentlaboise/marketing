@@ -1813,12 +1813,12 @@
       <image:caption>Synthesia logo</image:caption>
     </image:image>
   </url>
-  <url>
+    <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/tabby/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Tabby logo</image:title>
-      <image:caption>Tabby logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/tabby-featured.webp</image:loc>
+      <image:title>Tabby Self-Hosted Coding Assistant Setup</image:title>
+      <image:caption>A workspace setup featuring the Tabby self-hosted AI coding assistant on a laptop with model notes, code completion, and chat features.</image:caption>
     </image:image>
   </url>
   <url>
