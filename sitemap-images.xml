@@ -477,12 +477,12 @@
       <image:caption>Codeium logo</image:caption>
     </image:image>
   </url>
-  <url>
+    <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/codewp/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>CodeWP logo</image:title>
-      <image:caption>CodeWP logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/codewp-featured.webp</image:loc>
+      <image:title>CodeWP WordPress AI Coding Assistant Feature Overview</image:title>
+      <image:caption>An operational setup highlighting CodeWP, an AI-powered coding tool for WordPress developers, featuring live code generation, debugging, and deployment options.</image:caption>
     </image:image>
   </url>
   <url>
