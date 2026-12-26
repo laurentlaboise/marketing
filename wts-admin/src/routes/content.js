@@ -1116,7 +1116,7 @@ async function featuredImageMeta(url) {
   if (!url) return {};
   try {
     const result = await db.query(
-      `SELECT width, height FROM images
+      `SELECT width, height, alt_text, title, description FROM images
        WHERE status = 'active'
          AND (cdn_url = $1 OR $1 LIKE '%' || filename OR file_path = $2)
        ORDER BY CASE WHEN cdn_url = $1 THEN 0 ELSE 1 END
@@ -1133,7 +1133,10 @@ async function publishToolFeatured(tool) {
   if (!tool || !tool.slug) return;
   try {
     const meta = await featuredImageMeta(tool.featured_image);
-    const published = await publishAiToolFeaturedImage(tool, meta);
+    const published = await publishAiToolFeaturedImage(tool, {
+      ...meta,
+      alt: meta.alt_text,
+    });
     if (!published.ok && published.reason !== 'no_token') {
       console.warn('[ai-tool-featured] publish skipped:', published.reason || published.results);
     }

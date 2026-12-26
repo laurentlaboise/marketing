@@ -7,7 +7,7 @@ const githubContent = require('./github-content');
 const { rewriteGlossaryAsset } = require('./canonical-site-url');
 
 const LANGS = ['en', 'fr', 'th'];
-const FEATURED_SCRIPT = '/js/ai-tool-featured.js?v=20261226lib';
+const FEATURED_SCRIPT = '/js/ai-tool-featured.js?v=20261226seo';
 const FEATURED_CSS = '    .featured-image { display:block; width:100%; height:auto; border-radius:16px; margin:0 0 1.5rem; border:1px solid var(--border); }';
 
 function sanitizeFeaturedImage(value) {
@@ -77,21 +77,31 @@ function ensureFeaturedScript(html) {
   return html.replace(/<\/body>/i, `  <script src="${FEATURED_SCRIPT}" defer></script>\n</body>`);
 }
 
-function featuredImgTag({ url, alt, width, height }) {
+function featuredImgTag({ url, alt, title, width, height }) {
   if (!url) {
     return '    <img class="featured-image" alt="" width="1200" height="630" hidden>';
   }
-  return `    <img class="featured-image" src="${escapeAttr(url)}" alt="${escapeAttr(alt)}" width="${width || 1200}" height="${height || 630}" loading="eager" decoding="async">`;
+  const titleAttr = title ? ` title="${escapeAttr(title)}"` : '';
+  return `    <img class="featured-image" src="${escapeAttr(url)}" alt="${escapeAttr(alt)}"${titleAttr} width="${width || 1200}" height="${height || 630}" loading="eager" decoding="async">`;
 }
 
-function setSchemaImage(html, url) {
+function setSchemaImage(html, url, seo = {}) {
   if (!url) return html;
   return html.replace(
     /(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/i,
     (full, open, json, close) => {
       try {
         const data = JSON.parse(json);
-        data.image = url;
+        data.image = {
+          '@type': 'ImageObject',
+          url,
+          contentUrl: url,
+          name: seo.title || seo.alt || '',
+          description: seo.description || seo.alt || '',
+          caption: seo.description || seo.alt || '',
+          width: seo.width || 1200,
+          height: seo.height || 630,
+        };
         return `${open}${JSON.stringify(data)}${close}`;
       } catch (_) {
         return full;
@@ -108,7 +118,7 @@ function applyFeaturedImageToHtml(html, options = {}) {
   let next = ensureFeaturedCss(String(html || ''));
   next = ensureFeaturedScript(next);
 
-  const img = featuredImgTag({ url, alt, width, height });
+  const img = featuredImgTag({ url, alt, title: options.title, width, height });
   if (/<img\b[^>]*class=["'][^"']*featured-image[^"']*["'][^>]*>/i.test(next)) {
     next = next.replace(/<img\b[^>]*class=["'][^"']*featured-image[^"']*["'][^>]*>/i, img.trim());
   } else if (/<\/header>/i.test(next)) {
@@ -124,7 +134,13 @@ function applyFeaturedImageToHtml(html, options = {}) {
     next = setMeta(next, 'property', 'og:image:alt', alt);
     next = setMeta(next, 'name', 'twitter:image', url);
     next = setLink(next, 'image_src', url);
-    next = setSchemaImage(next, url);
+    next = setSchemaImage(next, url, {
+      alt,
+      title: options.title,
+      description: options.description,
+      width,
+      height,
+    });
   } else if (options.slug) {
     const fallback = `https://wordsthatsells.com/images/ai-tools/share/${options.slug}.png`;
     next = setMeta(next, 'property', 'og:image', fallback);
@@ -145,6 +161,15 @@ async function publishAiToolFeaturedImage(tool, meta = {}) {
   if (!process.env.GITHUB_TOKEN) return { ok: false, reason: 'no_token' };
 
   const url = publicFeaturedImage(tool.featured_image || '');
+  let library = {};
+  if (url && !(meta.alt || meta.alt_text)) {
+    try {
+      const { lookupLibraryImage, seoFromImage } = require('./image-seo-publish');
+      library = seoFromImage(await lookupLibraryImage(url), tool.name || slug);
+    } catch (_) {
+      library = {};
+    }
+  }
   const results = {};
   for (const lang of LANGS) {
     const repoPath = `${lang}/resources/ai-tools/${slug}/index.html`;
@@ -155,10 +180,12 @@ async function publishAiToolFeaturedImage(tool, meta = {}) {
     }
     const html = applyFeaturedImageToHtml(existing.content, {
       url,
-      alt: tool.name || slug,
+      alt: meta.alt || meta.alt_text || library.alt || tool.name || slug,
+      title: meta.title || library.title || meta.alt || meta.alt_text || tool.name || slug,
+      description: meta.description || library.description || meta.alt || meta.alt_text || tool.name || slug,
       slug,
-      width: meta.width,
-      height: meta.height,
+      width: meta.width || library.width,
+      height: meta.height || library.height,
     });
     if (html === existing.content) {
       results[repoPath] = 'unchanged';

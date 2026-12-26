@@ -19,6 +19,16 @@ const {
   assertPathWithin,
   ensureDirs,
 } = require('../utils/storage');
+const {
+  DEFAULT_QUALITY,
+  DEFAULT_MAX_EDGE,
+  clampQuality,
+  webpOptions,
+  jpegOptions,
+  avifOptions,
+  writeSharpOutput,
+} = require('../lib/image-optimize');
+const { publishImageSeoById } = require('../lib/image-seo-publish');
 
 /**
  * Ensure a redirect target is a safe local path.
@@ -1024,11 +1034,10 @@ router.post('/upload-multiple', upload.array('images', 50), async (req, res) => 
           }
 
           // animated:true keeps GIF frames when converting to WebP
-          await sharp(file.path, { animated })
-            .rotate()
-            .resize(resizeOpts)
-            .webp({ quality: 82 })
-            .toFile(finalPath);
+          await writeSharpOutput(
+            sharp(file.path, { animated }).rotate().resize(resizeOpts).webp(webpOptions(DEFAULT_QUALITY)),
+            finalPath
+          );
 
           const optimizedMeta = await sharp(finalPath).metadata();
           width = optimizedMeta.width;
@@ -1152,11 +1161,10 @@ router.post('/upload', upload.single('image'), async (req, res) => {
       }
 
       // animated:true keeps GIF frames when converting to WebP
-      await sharp(req.file.path, { animated })
-        .rotate()
-        .resize(resizeOpts)
-        .webp({ quality: 82 })
-        .toFile(finalPath);
+      await writeSharpOutput(
+        sharp(req.file.path, { animated }).rotate().resize(resizeOpts).webp(webpOptions(DEFAULT_QUALITY)),
+        finalPath
+      );
 
       const optimizedMeta = await sharp(finalPath).metadata();
       width = optimizedMeta.width;
@@ -1214,7 +1222,7 @@ router.post('/:id/optimize', async (req, res) => {
 
     const image = result.rows[0];
     const { format, quality, max_width, max_height, fit } = req.body;
-    const qualityInt = Math.min(100, Math.max(1, parseInt(quality) || 82));
+    const qualityInt = clampQuality(quality);
     const maxW = parseInt(max_width) || 0;
     const maxH = parseInt(max_height) || 0;
     const fitMode = ['cover', 'contain', 'fill', 'inside', 'outside'].includes(fit) ? fit : 'inside';
@@ -1248,12 +1256,18 @@ router.post('/:id/optimize', async (req, res) => {
     // .rotate() with no args applies EXIF orientation so the output isn't sideways
     let sharpInstance = sharp(sourcePath, { animated: isAnimated }).rotate();
 
-    // Resize if requested
+    // Resize if requested. If the owner left the bounds empty, still cap
+    // oversized photos so the public file stays light enough to rank.
     const resizeOpts = {};
     if (maxW > 0 || maxH > 0) {
       if (maxW > 0) resizeOpts.width = maxW;
       if (maxH > 0) resizeOpts.height = maxH;
       resizeOpts.fit = fitMode;
+      resizeOpts.withoutEnlargement = true;
+    } else if ((meta.width || 0) > DEFAULT_MAX_EDGE || (meta.height || 0) > DEFAULT_MAX_EDGE) {
+      resizeOpts.width = DEFAULT_MAX_EDGE;
+      resizeOpts.height = DEFAULT_MAX_EDGE;
+      resizeOpts.fit = 'inside';
       resizeOpts.withoutEnlargement = true;
     }
     if (Object.keys(resizeOpts).length > 0) {
@@ -1264,15 +1278,15 @@ router.post('/:id/optimize', async (req, res) => {
     let newExt, newMime;
     switch (targetFormat) {
       case 'webp':
-        sharpInstance = sharpInstance.webp({ quality: qualityInt });
+        sharpInstance = sharpInstance.webp(webpOptions(qualityInt));
         newExt = '.webp'; newMime = 'image/webp';
         break;
       case 'avif':
-        sharpInstance = sharpInstance.avif({ quality: qualityInt });
+        sharpInstance = sharpInstance.avif(avifOptions(qualityInt));
         newExt = '.avif'; newMime = 'image/avif';
         break;
       case 'jpeg':
-        sharpInstance = sharpInstance.jpeg({ quality: qualityInt, mozjpeg: true });
+        sharpInstance = sharpInstance.jpeg(jpegOptions(qualityInt));
         newExt = '.jpg'; newMime = 'image/jpeg';
         break;
       case 'png':
@@ -1293,7 +1307,7 @@ router.post('/:id/optimize', async (req, res) => {
     // Process and save
     const destDir = path.dirname(newFullPath);
     if (!fs.existsSync(destDir)) fs.mkdirSync(destDir, { recursive: true });
-    await sharpInstance.toFile(newFullPath);
+    await writeSharpOutput(sharpInstance, newFullPath);
 
     // Get new metadata
     const newMeta = await sharp(newFullPath).metadata();
@@ -1370,7 +1384,7 @@ router.post('/:id/optimize-preview', previewLimiter, async (req, res) => {
 
     const image = result.rows[0];
     const { format, quality, max_width, max_height, fit } = req.body;
-    const qualityInt = Math.min(100, Math.max(1, parseInt(quality) || 82));
+    const qualityInt = clampQuality(quality);
     const maxW = parseInt(max_width) || 0;
     const maxH = parseInt(max_height) || 0;
     const fitMode = ['cover', 'contain', 'fill', 'inside', 'outside'].includes(fit) ? fit : 'inside';
@@ -1405,13 +1419,20 @@ router.post('/:id/optimize-preview', previewLimiter, async (req, res) => {
       resizeOpts.fit = fitMode;
       resizeOpts.withoutEnlargement = true;
       sharpInstance = sharpInstance.resize(resizeOpts);
+    } else if ((previewMeta.width || 0) > DEFAULT_MAX_EDGE || (previewMeta.height || 0) > DEFAULT_MAX_EDGE) {
+      sharpInstance = sharpInstance.resize({
+        width: DEFAULT_MAX_EDGE,
+        height: DEFAULT_MAX_EDGE,
+        fit: 'inside',
+        withoutEnlargement: true,
+      });
     }
 
     const targetFormat = format || 'webp';
     switch (targetFormat) {
-      case 'webp': sharpInstance = sharpInstance.webp({ quality: qualityInt }); break;
-      case 'avif': sharpInstance = sharpInstance.avif({ quality: qualityInt }); break;
-      case 'jpeg': sharpInstance = sharpInstance.jpeg({ quality: qualityInt, mozjpeg: true }); break;
+      case 'webp': sharpInstance = sharpInstance.webp(webpOptions(qualityInt)); break;
+      case 'avif': sharpInstance = sharpInstance.avif(avifOptions(qualityInt)); break;
+      case 'jpeg': sharpInstance = sharpInstance.jpeg(jpegOptions(qualityInt)); break;
       case 'png': sharpInstance = sharpInstance.png({ quality: qualityInt, compressionLevel: 9 }); break;
     }
 
@@ -1502,6 +1523,9 @@ router.post('/bulk-analyze', bulkAnalyzeLimiter, async (req, res) => {
            id]
         );
         filled++;
+        try { await publishImageSeoById(id); } catch (publishErr) {
+          console.warn('Image SEO publish after bulk analyze failed:', publishErr.message);
+        }
       } catch (err) {
         console.error('Bulk analyze error for image %s:', id, err.message);
         failedCount++;
@@ -1541,7 +1565,7 @@ router.post('/bulk-optimize', async (req, res) => {
 
     const ids = Array.isArray(image_ids) ? image_ids : [image_ids];
     const targetFormat = format || 'webp';
-    const qualityInt = Math.min(100, Math.max(1, parseInt(quality) || 82));
+    const qualityInt = clampQuality(quality);
     let totalSavings = 0;
     let optimizedCount = 0;
     let skippedAnimated = 0;
@@ -1573,15 +1597,15 @@ router.post('/bulk-optimize', async (req, res) => {
         let sharpInstance = sharp(sourcePath, { animated: isAnimated }).rotate();
 
         // Resize large images
-        if (meta.width > 2400 || meta.height > 2400) {
-          sharpInstance = sharpInstance.resize({ width: 2400, height: 2400, fit: 'inside', withoutEnlargement: true });
+        if (meta.width > DEFAULT_MAX_EDGE || meta.height > DEFAULT_MAX_EDGE) {
+          sharpInstance = sharpInstance.resize({ width: DEFAULT_MAX_EDGE, height: DEFAULT_MAX_EDGE, fit: 'inside', withoutEnlargement: true });
         }
 
         let newExt, newMime;
         switch (targetFormat) {
-          case 'webp': sharpInstance = sharpInstance.webp({ quality: qualityInt }); newExt = '.webp'; newMime = 'image/webp'; break;
-          case 'avif': sharpInstance = sharpInstance.avif({ quality: qualityInt }); newExt = '.avif'; newMime = 'image/avif'; break;
-          case 'jpeg': sharpInstance = sharpInstance.jpeg({ quality: qualityInt, mozjpeg: true }); newExt = '.jpg'; newMime = 'image/jpeg'; break;
+          case 'webp': sharpInstance = sharpInstance.webp(webpOptions(qualityInt)); newExt = '.webp'; newMime = 'image/webp'; break;
+          case 'avif': sharpInstance = sharpInstance.avif(avifOptions(qualityInt)); newExt = '.avif'; newMime = 'image/avif'; break;
+          case 'jpeg': sharpInstance = sharpInstance.jpeg(jpegOptions(qualityInt)); newExt = '.jpg'; newMime = 'image/jpeg'; break;
           case 'png': sharpInstance = sharpInstance.png({ quality: qualityInt, compressionLevel: 9 }); newExt = '.png'; newMime = 'image/png'; break;
           default: continue;
         }
@@ -1594,7 +1618,7 @@ router.post('/bulk-optimize', async (req, res) => {
 
         const destDir = path.dirname(newFullPath);
         if (!fs.existsSync(destDir)) fs.mkdirSync(destDir, { recursive: true });
-        await sharpInstance.toFile(newFullPath);
+        await writeSharpOutput(sharpInstance, newFullPath);
 
         const newMeta = await sharp(newFullPath).metadata();
         const newSize = fs.statSync(newFullPath).size;
@@ -1704,11 +1728,118 @@ const SEO_TOOL = {
   },
 };
 
-// Helper: call Anthropic Claude Vision API to analyze an image
-async function analyzeImageWithAI(imageBuffer, mimeType, filename) {
-  const apiKey = process.env.ANTHROPIC_API_KEY;
+function normalizeSeoAnalysis(input) {
+  const tags = Array.isArray(input && input.tags)
+    ? input.tags.map((tag) => String(tag || '').trim()).filter(Boolean)
+    : String((input && input.tags) || '').split(',').map((tag) => tag.trim()).filter(Boolean);
+  return {
+    alt_text: String((input && input.alt_text) || '').trim(),
+    title: String((input && input.title) || '').trim(),
+    description: String((input && input.description) || '').trim(),
+    tags,
+  };
+}
+
+function geminiSeoPrompt(filename) {
+  return `Analyze this image for SEO on a digital marketing agency website (WordsThatSells.com). The filename is: "${filename}".
+Return JSON only with keys alt_text, title, description, and tags.
+alt_text: 60-125 characters describing what the image shows.
+title: a short keyword-rich title.
+description: 1-2 sentences for Schema.org ImageObject markup.
+tags: 4-8 lowercase tags.`;
+}
+
+function requestGeminiSeo(imageBuffer, mediaType, filename, apiKey, model) {
+  const requestBody = JSON.stringify({
+    contents: [{
+      role: 'user',
+      parts: [
+        { inline_data: { mime_type: mediaType, data: imageBuffer.toString('base64') } },
+        { text: geminiSeoPrompt(filename) },
+      ],
+    }],
+    generationConfig: { responseMimeType: 'application/json', temperature: 0.2 },
+  });
+
+  return new Promise((resolve, reject) => {
+    const req = https.request({
+      hostname: 'generativelanguage.googleapis.com',
+      port: 443,
+      path: `/v1beta/models/${encodeURIComponent(model)}:generateContent`,
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-goog-api-key': apiKey,
+        'Content-Length': Buffer.byteLength(requestBody),
+      },
+    }, (res) => {
+      let data = '';
+      res.on('data', (chunk) => { data += chunk; });
+      res.on('end', () => {
+        let body;
+        try { body = JSON.parse(data); } catch (e) {
+          return reject(aiError('The backup AI service returned an unreadable response. Try again.', data.slice(0, 200), true));
+        }
+        const apiDetail = body.error && body.error.message;
+        if (res.statusCode === 401 || res.statusCode === 403) {
+          return reject(aiError('The backup AI service rejected the credentials. Check GOOGLE_GEMINI_API_KEY.', apiDetail));
+        }
+        if (res.statusCode === 404) {
+          return reject(aiError(`The backup AI model "${model}" was not found.`, apiDetail));
+        }
+        if (res.statusCode === 429 || res.statusCode >= 500) {
+          return reject(aiError('The backup AI service is temporarily unavailable. Try again shortly.', apiDetail, true));
+        }
+        if (res.statusCode !== 200 || body.error) {
+          return reject(aiError('The backup AI service rejected the request.', apiDetail || `HTTP ${res.statusCode}`));
+        }
+        const text = (((body.candidates || [])[0] || {}).content || {}).parts || [];
+        const raw = text.map((part) => part.text || '').join('').trim().replace(/^```json\s*/i, '').replace(/```$/i, '');
+        let parsed;
+        try { parsed = JSON.parse(raw); } catch (e) {
+          return reject(aiError('The backup AI returned an unexpected response format. Try again.', raw.slice(0, 200), true));
+        }
+        const analysis = normalizeSeoAnalysis(parsed);
+        if (!analysis.alt_text || !analysis.title || !analysis.description) {
+          return reject(aiError('The backup AI returned incomplete SEO text. Try again.', raw.slice(0, 200), true));
+        }
+        resolve(analysis);
+      });
+    });
+    req.on('error', (e) => reject(aiError('Could not reach the backup AI service. Check the network and try again.', e.message, true)));
+    req.setTimeout(120000, () => { req.destroy(); reject(aiError('AI analysis timed out. Try again.', 'timeout after 120s', true)); });
+    req.write(requestBody);
+    req.end();
+  });
+}
+
+async function analyzeImageWithGemini(imageBuffer, mimeType, filename) {
+  const apiKey = String(process.env.GOOGLE_GEMINI_API_KEY || '').trim();
   if (!apiKey) {
-    throw new Error('ANTHROPIC_API_KEY is not configured. Add it to your environment variables.');
+    throw aiError('Image SEO needs a working AI key. The Anthropic key was rejected and GOOGLE_GEMINI_API_KEY is not configured.', 'missing gemini key');
+  }
+  const models = [process.env.GEMINI_MODEL, 'gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-flash-latest']
+    .map((model) => String(model || '').trim())
+    .filter(Boolean)
+    .filter((model, index, all) => all.indexOf(model) === index);
+
+  let lastErr;
+  for (const model of models) {
+    try {
+      return await requestGeminiSeo(imageBuffer, mimeType, filename, apiKey, model);
+    } catch (err) {
+      lastErr = err;
+      if (!/was not found/i.test(err.message || '')) throw err;
+    }
+  }
+  throw lastErr;
+}
+
+// Helper: call Anthropic Claude Vision API to analyze an image
+async function analyzeImageWithAnthropic(imageBuffer, mimeType, filename) {
+  const apiKey = String(process.env.ANTHROPIC_API_KEY || '').trim();
+  if (!apiKey) {
+    throw aiError('ANTHROPIC_API_KEY is not configured. Add it to your environment variables.', 'missing anthropic key');
   }
 
   // Map MIME types for Anthropic API
@@ -1717,7 +1848,7 @@ async function analyzeImageWithAI(imageBuffer, mimeType, filename) {
   if (!supportedTypes.includes(mediaType)) {
     // For SVG/AVIF, convert to PNG via sharp first
     const converted = await sharp(imageBuffer).png().toBuffer();
-    return analyzeImageWithAI(converted, 'image/png', filename);
+    return analyzeImageWithAnthropic(converted, 'image/png', filename);
   }
 
   // Downscale before sending: the API rejects images over ~5MB / 8000px, and
@@ -1780,6 +1911,41 @@ Focus on: what the image depicts, its purpose on a marketing website, and releva
     }
   }
   throw lastErr;
+}
+
+async function prepareVisionImage(imageBuffer, mimeType) {
+  const supportedTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+  let mediaType = supportedTypes.includes(mimeType) ? mimeType : 'image/png';
+  let buffer = imageBuffer;
+  if (!supportedTypes.includes(mimeType)) {
+    buffer = await sharp(imageBuffer).png().toBuffer();
+  }
+  try {
+    buffer = await sharp(buffer)
+      .rotate()
+      .resize({ width: 1568, height: 1568, fit: 'inside', withoutEnlargement: true })
+      .webp({ quality: 80 })
+      .toBuffer();
+    mediaType = 'image/webp';
+  } catch (e) {
+    console.error('AI analyze: downscale failed, sending original bytes:', e.message);
+  }
+  return { buffer, mediaType };
+}
+
+async function analyzeImageWithAI(imageBuffer, mimeType, filename) {
+  const prepared = await prepareVisionImage(imageBuffer, mimeType);
+  const anthropicKey = String(process.env.ANTHROPIC_API_KEY || '').trim();
+  if (anthropicKey) {
+    try {
+      return normalizeSeoAnalysis(await analyzeImageWithAnthropic(prepared.buffer, prepared.mediaType, filename));
+    } catch (err) {
+      const credentialFailure = /rejected the credentials|not configured|was not found/i.test(err.message || '');
+      if (!credentialFailure) throw err;
+      console.error('Image SEO Anthropic unavailable, trying Gemini:', err.message);
+    }
+  }
+  return analyzeImageWithGemini(prepared.buffer, prepared.mediaType, filename);
 }
 
 // Build a user-facing error: `message` is shown in the status box, `detail`
@@ -1899,13 +2065,31 @@ router.post('/:id/analyze', analyzeLimiter, async (req, res) => {
     }
 
     const analysis = await analyzeImageWithAI(imageBuffer, image.mime_type, image.filename);
+    const overwrite = req.body && (req.body.overwrite === true || req.body.overwrite === 'true' || req.body.overwrite === '1');
+    const nextAlt = overwrite || !(image.alt_text || '').trim() ? (analysis.alt_text || '') : image.alt_text;
+    const nextTitle = overwrite || !(image.title || '').trim() ? (analysis.title || '') : image.title;
+    const nextDescription = overwrite || !(image.description || '').trim() ? (analysis.description || '') : image.description;
+    const nextTags = overwrite || !(image.tags && image.tags.length)
+      ? (Array.isArray(analysis.tags) ? analysis.tags : [])
+      : image.tags;
+
+    await db.query(
+      `UPDATE images SET alt_text = $1, title = $2, description = $3, tags = $4, updated_at = CURRENT_TIMESTAMP WHERE id = $5`,
+      [nextAlt, nextTitle, nextDescription, nextTags, req.params.id]
+    );
+    try {
+      await publishImageSeoById(req.params.id);
+    } catch (publishErr) {
+      console.warn('Image SEO publish after analyze failed:', publishErr.message);
+    }
 
     res.json({
       success: true,
-      alt_text: analysis.alt_text || '',
-      title: analysis.title || '',
-      description: analysis.description || '',
-      tags: Array.isArray(analysis.tags) ? analysis.tags.join(', ') : '',
+      saved: true,
+      alt_text: nextAlt || '',
+      title: nextTitle || '',
+      description: nextDescription || '',
+      tags: Array.isArray(nextTags) ? nextTags.join(', ') : '',
     });
   } catch (error) {
     console.error('Image analysis error:', error);
@@ -2046,6 +2230,15 @@ router.post('/:id', async (req, res) => {
         [alt_text || '', title || '', description || '', category || 'general', tagsArray, folder_id || null, req.params.id]
       );
       req.session.successMessage = 'Image metadata updated';
+    }
+
+    try {
+      const published = await publishImageSeoById(req.params.id);
+      if (published && published.ok && !published.skipped) {
+        req.session.successMessage = 'Image metadata saved and published to the public pages Google reads';
+      }
+    } catch (publishErr) {
+      console.warn('Image SEO publish after save failed:', publishErr.message);
     }
 
     res.redirect('/images/' + req.params.id);
@@ -2230,16 +2423,16 @@ router.post('/:id/reupload', upload.single('image'), async (req, res) => {
         switch (fmt) {
           case '.jpg':
           case '.jpeg':
-            inst = inst.jpeg({ quality: 82, mozjpeg: true }); mimeType = 'image/jpeg'; break;
+            inst = inst.jpeg(jpegOptions(DEFAULT_QUALITY)); mimeType = 'image/jpeg'; break;
           case '.png':
             inst = inst.png({ compressionLevel: 9 }); mimeType = 'image/png'; break;
           case '.avif':
-            inst = inst.avif({ quality: 60 }); mimeType = 'image/avif'; break;
+            inst = inst.avif(avifOptions(55)); mimeType = 'image/avif'; break;
           case '.webp':
           default:
-            inst = inst.webp({ quality: 82 }); mimeType = 'image/webp'; break;
+            inst = inst.webp(webpOptions(DEFAULT_QUALITY)); mimeType = 'image/webp'; break;
         }
-        await inst.toFile(fullPath);
+        await writeSharpOutput(inst, fullPath);
         const optimizedMeta = await sharp(fullPath).metadata();
         width = optimizedMeta.width;
         height = optimizedMeta.height;

@@ -47,15 +47,17 @@
     img.hidden = false;
     img.removeAttribute('hidden');
     img.src = url;
-    img.alt = tool.name || img.alt || '';
-    img.width = img.width || 1200;
-    img.height = img.height || 630;
+    var seo = tool.image_seo || {};
+    img.alt = seo.alt || tool.name || img.alt || '';
+    if (seo.title) img.title = seo.title;
+    img.width = seo.width || img.width || 1200;
+    img.height = seo.height || img.height || 630;
     img.loading = 'eager';
 
     setMeta('meta[property="og:image"]', 'property', 'og:image', url);
     setMeta('meta[property="og:image:secure_url"]', 'property', 'og:image:secure_url', url);
     setMeta('meta[property="og:image:type"]', 'property', 'og:image:type', imageType(url));
-    setMeta('meta[property="og:image:alt"]', 'property', 'og:image:alt', tool.name || '');
+    setMeta('meta[property="og:image:alt"]', 'property', 'og:image:alt', seo.alt || tool.name || '');
     setMeta('meta[name="twitter:image"]', 'name', 'twitter:image', url);
     var link = document.querySelector('link[rel="image_src"]');
     if (!link) {
@@ -69,7 +71,16 @@
     if (schema) {
       try {
         var data = JSON.parse(schema.textContent);
-        data.image = url;
+        data.image = {
+          '@type': 'ImageObject',
+          url: url,
+          contentUrl: url,
+          name: seo.title || seo.alt || tool.name || '',
+          description: seo.description || seo.alt || tool.name || '',
+          caption: seo.description || seo.alt || tool.name || '',
+          width: seo.width || 1200,
+          height: seo.height || 630
+        };
         schema.textContent = JSON.stringify(data);
       } catch (e) { /* keep the published schema if it is not valid JSON */ }
     }

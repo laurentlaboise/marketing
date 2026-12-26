@@ -147,4 +147,76 @@ async function upsertArticleSitemap(publicUrl) {
   return { ok: true, results };
 }
 
-module.exports = { getFile, putFile, dispatchWorkflow, upsertArticleSitemap };
+function githubJson(method, apiPath, payload) {
+  const token = process.env.GITHUB_TOKEN;
+  if (!token) return Promise.resolve({ statusCode: 0, body: null, raw: 'no_token' });
+  const body = payload ? JSON.stringify(payload) : null;
+  return request({
+    hostname: 'api.github.com',
+    path: apiPath,
+    method,
+    headers: authHeaders(token, body ? { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(body) } : {}),
+  }, body).then((res) => {
+    if (res.networkError) return { statusCode: 0, body: null, raw: res.networkError };
+    let parsed = null;
+    try { parsed = JSON.parse(res.data); } catch (_) { parsed = null; }
+    return { statusCode: res.statusCode, body: parsed, raw: String(res.data || '').slice(0, 300) };
+  });
+}
+
+// Commit many text files in one Git Data API commit so a metadata save does
+// not trigger a Pages deploy per language file.
+async function putManyFiles(files, message) {
+  const token = process.env.GITHUB_TOKEN;
+  if (!token) return { ok: false, reason: 'no_token' };
+  if (!Array.isArray(files) || files.length === 0) return { ok: true, skipped: 'empty' };
+
+  const base = `/repos/${CDN_CONFIG.user}/${CDN_CONFIG.repo}`;
+  const treeEntries = [];
+  for (const file of files) {
+    const blob = await githubJson('POST', `${base}/git/blobs`, {
+      content: Buffer.from(String(file.content || ''), 'utf8').toString('base64'),
+      encoding: 'base64',
+    });
+    if (blob.statusCode !== 201 || !blob.body || !blob.body.sha) {
+      return { ok: false, reason: 'blob', statusCode: blob.statusCode };
+    }
+    treeEntries.push({ path: file.path, mode: '100644', type: 'blob', sha: blob.body.sha });
+  }
+
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    const ref = await githubJson('GET', `${base}/git/ref/heads/${CDN_CONFIG.branch}`);
+    if (ref.statusCode !== 200 || !ref.body || !ref.body.object) {
+      return { ok: false, reason: 'ref', statusCode: ref.statusCode };
+    }
+    const headCommit = await githubJson('GET', `${base}/git/commits/${ref.body.object.sha}`);
+    if (headCommit.statusCode !== 200 || !headCommit.body || !headCommit.body.tree) {
+      return { ok: false, reason: 'head', statusCode: headCommit.statusCode };
+    }
+    const tree = await githubJson('POST', `${base}/git/trees`, {
+      base_tree: headCommit.body.tree.sha,
+      tree: treeEntries,
+    });
+    if (tree.statusCode !== 201 || !tree.body || !tree.body.sha) {
+      return { ok: false, reason: 'tree', statusCode: tree.statusCode };
+    }
+    const commit = await githubJson('POST', `${base}/git/commits`, {
+      message: message || 'Publish image SEO',
+      tree: tree.body.sha,
+      parents: [ref.body.object.sha],
+    });
+    if (commit.statusCode !== 201 || !commit.body || !commit.body.sha) {
+      return { ok: false, reason: 'commit', statusCode: commit.statusCode };
+    }
+    const updated = await githubJson('PATCH', `${base}/git/refs/heads/${CDN_CONFIG.branch}`, {
+      sha: commit.body.sha,
+    });
+    if (updated.statusCode === 200) return { ok: true, sha: commit.body.sha };
+    if (updated.statusCode !== 422 || attempt === 2) {
+      return { ok: false, reason: 'ref_update', statusCode: updated.statusCode };
+    }
+  }
+  return { ok: false, reason: 'ref_update' };
+}
+
+module.exports = { getFile, putFile, putManyFiles, dispatchWorkflow, upsertArticleSitemap };

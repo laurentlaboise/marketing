@@ -539,7 +539,48 @@ router.get('/ai-tools/by-slug/:slug', async (req, res) => {
     }
 
     if (!result.rows.length) return respond(res, { error: 'Tool not found' }, 404);
-    respond(res, transformAiTool(result.rows[0]));
+    const tool = transformAiTool(result.rows[0]);
+    if (tool.featured_image) {
+      try {
+        const filename = String(tool.featured_image).split('?')[0].split('/').pop();
+        const seo = await db.query(
+          `SELECT alt_text, title, description, width, height
+           FROM images
+           WHERE status = 'active'
+             AND (
+               cdn_url = $1
+               OR file_path = $2
+               OR LOWER(filename) = LOWER($3)
+             )
+           ORDER BY updated_at DESC NULLS LAST
+           LIMIT 1`,
+          [
+            result.rows[0].featured_image,
+            String(tool.featured_image).replace(/^https:\/\/wordsthatsells\.com\//, ''),
+            filename,
+          ]
+        );
+        const row = seo.rows[0];
+        tool.image_seo = {
+          url: tool.featured_image,
+          alt: (row && String(row.alt_text || '').trim()) || tool.name || '',
+          title: (row && String(row.title || '').trim()) || tool.name || '',
+          description: (row && String(row.description || '').trim()) || '',
+          width: (row && row.width) || 1200,
+          height: (row && row.height) || 630,
+        };
+      } catch (_) {
+        tool.image_seo = {
+          url: tool.featured_image,
+          alt: tool.name || '',
+          title: tool.name || '',
+          description: '',
+          width: 1200,
+          height: 630,
+        };
+      }
+    }
+    respond(res, tool);
   } catch (error) {
     console.error('Public API - AI Tool by slug error:', error);
     respond(res, { error: 'Failed to load AI tool' }, 500);

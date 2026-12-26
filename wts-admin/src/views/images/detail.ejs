@@ -197,9 +197,9 @@
                 </select>
               </div>
               <div class="form-group">
-                <label class="form-label" for="opt_quality">Quality: <span id="qualityValue">82</span>%</label>
-                <input type="range" id="opt_quality" min="1" max="100" value="82" class="form-input" style="padding: 4px 0;" oninput="document.getElementById('qualityValue').textContent=this.value" onchange="previewOptimization()">
-                <p class="form-help">Lower = smaller file. 60-85 is ideal for web.</p>
+                <label class="form-label" for="opt_quality">Quality: <span id="qualityValue">72</span>%</label>
+                <input type="range" id="opt_quality" min="1" max="100" value="72" class="form-input" style="padding: 4px 0;" oninput="document.getElementById('qualityValue').textContent=this.value" onchange="previewOptimization()">
+                <p class="form-help">Lower = smaller file. 60-75 is the default for web ranking images.</p>
               </div>
             </div>
 
@@ -642,6 +642,7 @@ function analyzeWithAI() {
   fetch('/images/<%= image.id %>/analyze', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ overwrite: !!(document.getElementById('aiOverwrite') && document.getElementById('aiOverwrite').checked) }),
   })
   .then(res => res.json())
   .then(data => {
@@ -672,7 +673,9 @@ function analyzeWithAI() {
       msg += ' ' + skipped + ' field' + (skipped !== 1 ? 's' : '') + ' with existing text ' + (skipped !== 1 ? 'were' : 'was') + ' kept &mdash; tick "Let AI overwrite" above to replace them.';
     }
     if (filled) {
-      msg += ' Review and edit as needed, then click Save. The image file itself was not changed.';
+      msg += data.saved
+        ? ' Saved to the library and published to the public page HTML. The image file itself was not changed.'
+        : ' Review and edit as needed, then click Save. The image file itself was not changed.';
     }
     status.innerHTML = '<div style="padding: 12px; background: #d4edda; border: 1px solid #28a745; border-radius: var(--radius); font-size: 13px; color: #155724;"><i class="fas fa-check-circle"></i> ' + msg + '</div>';
   })
@@ -693,7 +696,7 @@ function formatBytes(bytes) {
 function getOptimizeParams() {
   return {
     format: document.getElementById('opt_format') ? document.getElementById('opt_format').value : 'webp',
-    quality: document.getElementById('opt_quality') ? document.getElementById('opt_quality').value : '82',
+    quality: document.getElementById('opt_quality') ? document.getElementById('opt_quality').value : '72',
     max_width: document.getElementById('opt_max_width') ? document.getElementById('opt_max_width').value : '',
     max_height: document.getElementById('opt_max_height') ? document.getElementById('opt_max_height').value : '',
     fit: document.getElementById('opt_fit') ? document.getElementById('opt_fit').value : 'inside',
