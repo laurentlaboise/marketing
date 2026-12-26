@@ -1,5 +1,7 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
 const {
   sanitizeFeaturedImage,
   publicFeaturedImage,
@@ -47,4 +49,13 @@ test('applyFeaturedImageToHtml publishes the library image into the tool page', 
   assert.match(next, /ai-tool-featured\.js/);
   assert.match(next, /"image":"https:\/\/wordsthatsells.com\/images\/og\/notebooklm-featured.webp"/);
   assert.doesNotMatch(next, /share\/notebooklm\.png\?v=20261226featured/);
+});
+
+test('AI tool form picker script carries the CSP nonce', () => {
+  const form = fs.readFileSync(
+    path.join(__dirname, '../src/views/content/ai-tools/form.ejs'),
+    'utf8'
+  );
+  assert.match(form, /<script nonce="<%= cspNonce %>">/);
+  assert.match(form, /openFeaturedImageBtn/);
 });
