@@ -1781,12 +1781,12 @@
       <image:caption>Suno logo</image:caption>
     </image:image>
   </url>
-  <url>
+    <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/supabase/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Supabase logo</image:title>
-      <image:caption>Supabase logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/supabase-featured.webp</image:loc>
+      <image:title>Supabase Open Source Firebase Alternative</image:title>
+      <image:caption>A workspace overview of Supabase on a laptop, highlighting hosted Postgres, authentication, storage, and realtime APIs for building production apps.</image:caption>
     </image:image>
   </url>
     <url>
