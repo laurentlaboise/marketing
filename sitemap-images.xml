@@ -1157,12 +1157,12 @@
       <image:caption>LivePerson logo</image:caption>
     </image:image>
   </url>
-  <url>
+    <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/llamaindex/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>LlamaIndex logo</image:title>
-      <image:caption>LlamaIndex logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/llamaindex-featured.webp</image:loc>
+      <image:title>LlamaIndex RAG Knowledge Index Platform</image:title>
+      <image:caption>A visualization of LlamaIndex processing documents, research notes, and industry overviews through a RAG knowledge index cube to generate grounded answers and knowledge agent context.</image:caption>
     </image:image>
   </url>
   <url>
