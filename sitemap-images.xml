@@ -1541,12 +1541,12 @@
       <image:caption>Plus AI logo</image:caption>
     </image:image>
   </url>
-  <url>
+    <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/poe/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Poe logo</image:title>
-      <image:caption>Poe logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/poe-featured.webp</image:loc>
+      <image:title>Poe Multi-Model Chat Hub Overview</image:title>
+      <image:caption>An interface screenshot of Poe, a multi-model chat hub, featuring AI models like GPT, Claude, and Gemini alongside custom bots and interactive conversation notes.</image:caption>
     </image:image>
   </url>
   <url>
