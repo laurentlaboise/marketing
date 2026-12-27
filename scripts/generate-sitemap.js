@@ -94,6 +94,9 @@ function pageMeta(relFile) {
   if (relFile.startsWith('articles/')) return { priority: '0.6', changefreq: 'weekly' };
   if (sitePath === '/digital-marketing-services/prices/') return { priority: '0.9', changefreq: 'monthly' };
   if (relFile.startsWith('digital-marketing-services/')) return { priority: '0.8', changefreq: 'monthly' };
+  if (/^(digital-marketing-agency-laos|seo-agency-laos|digital-marketing-vientiane|seo-vientiane)\//.test(relFile)) {
+    return { priority: '0.8', changefreq: 'monthly' };
+  }
   if (relFile.startsWith('company/legal/')) return { priority: '0.3', changefreq: 'yearly' };
   if (relFile.startsWith('company/')) return { priority: '0.7', changefreq: 'monthly' };
   if (relFile.startsWith('resources/glossary/') && relFile !== 'resources/glossary/index.html') {
