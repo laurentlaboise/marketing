@@ -1,0 +1,76 @@
+<%- include('../../partials/head', { title, bodyClass: 'dashboard-layout' }) %>
+<%- include('../../partials/sidebar', { currentPage, user }) %>
+
+<main class="main-content">
+  <%- include('../../partials/header', { user, messages }) %>
+
+  <div class="page-content">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Order</h1>
+        <p class="page-subtitle"><%= order.product_name || (order.metadata && order.metadata.title) || 'Order' %> · <%= order.invoice_number || 'Invoice pending' %></p>
+      </div>
+      <div class="page-actions">
+        <a href="/business/orders" class="btn btn-secondary">Back to orders</a>
+        <a href="/business/orders/<%= order.id %>/invoice" class="btn btn-primary">Invoice</a>
+        <% if (order.status === 'completed') { %>
+        <a href="/business/orders/<%= order.id %>/receipt" class="btn btn-primary">Receipt</a>
+        <% } %>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:1rem;">
+      <div class="card-body">
+        <table class="data-table">
+          <tbody>
+            <tr><td>Invoice</td><td><a href="/business/orders/<%= order.id %>/invoice"><%= order.invoice_number || 'Generate invoice' %></a></td></tr>
+            <tr>
+              <td>Receipt</td>
+              <td>
+                <% if (order.status === 'completed') { %>
+                  <a href="/business/orders/<%= order.id %>/receipt"><%= order.receipt_number || 'Generate receipt' %></a>
+                <% } else { %>
+                  Issued automatically when this order is marked paid
+                <% } %>
+              </td>
+            </tr>
+            <tr><td>Customer</td><td><%= customerLabel %></td></tr>
+            <tr><td>Amount</td><td><%= amountLabel %><% if (lakLabel) { %> · <%= lakLabel %><% } %></td></tr>
+            <tr><td>Method</td><td><%= paymentMethodLabel %></td></tr>
+            <tr><td>Status</td><td><%= order.status === 'awaiting_payment' ? 'Awaiting payment' : order.status %></td></tr>
+            <tr><td>Created</td><td><%= new Date(order.created_at).toLocaleString('en-GB') %></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><h2 class="card-title">Payment record</h2></div>
+      <div class="card-body">
+        <table class="data-table">
+          <tbody>
+            <% if (order.metadata && order.metadata.reference) { %>
+            <tr><td>BCEL reference</td><td><code><%= order.metadata.reference %></code></td></tr>
+            <% } %>
+            <tr><td>Stripe checkout</td><td><%= order.stripe_session_id || '—' %></td></tr>
+            <tr><td>Stripe payment</td><td><%= order.stripe_payment_intent || '—' %></td></tr>
+            <tr><td>Stripe charge</td><td><%= order.stripe_charge_id || '—' %></td></tr>
+            <tr><td>Stripe status</td><td><%= order.stripe_payment_status || '—' %></td></tr>
+            <tr>
+              <td>Stripe receipt</td>
+              <td>
+                <% if (order.stripe_receipt_url) { %>
+                  <a href="<%= order.stripe_receipt_url %>" target="_blank" rel="noopener">Open Stripe receipt</a>
+                <% } else { %>
+                  —
+                <% } %>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+
+<%- include('../../partials/footer') %>

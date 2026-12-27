@@ -447,6 +447,12 @@ function addAssetRoutes(router, side) {
             JSON.stringify({ kind: 'board_asset', board_asset_id: asset.id, board_id: actor.boardId, title: asset.title || null })
           ]
         );
+        try {
+          const billingDocuments = require('../../lib/billing-documents');
+          await billingDocuments.issueDocumentsForSession(sessionId);
+        } catch (e) {
+          console.warn('Board asset checkout: invoice issue failed:', e.message);
+        }
       } catch (orderErr) {
         console.warn('Board asset checkout: order row insert failed (checkout continues):', orderErr.message);
       }
@@ -505,6 +511,12 @@ function addAssetRoutes(router, side) {
         )).rows[0];
         orderId = insert.id;
         reference = 'WTS-' + orderId.replace(/-/g, '').slice(0, 8).toUpperCase();
+        try {
+          const billingDocuments = require('../../lib/billing-documents');
+          await billingDocuments.issueDocumentsForOrder(orderId);
+        } catch (e) {
+          console.warn('Board asset BCEL invoice issue failed:', e.message);
+        }
         await db.query(
           'UPDATE orders SET metadata = metadata || $1 WHERE id = $2',
           [JSON.stringify({ reference }), orderId]

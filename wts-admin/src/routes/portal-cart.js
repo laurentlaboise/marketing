@@ -426,7 +426,6 @@ router.post('/checkout', async (req, res) => {
     const embedded = wantsJson && !!publishableKey;
 
     const sessionConfig = {
-      payment_method_types: ['card'],
       mode: hasSubs ? 'subscription' : 'payment',
       customer_email: customer.email,
       line_items: lineItems,
@@ -484,6 +483,13 @@ router.post('/checkout', async (req, res) => {
           }),
         ]
       );
+    }
+
+    try {
+      const billingDocuments = require('../lib/billing-documents');
+      await billingDocuments.issueDocumentsForSession(session.id);
+    } catch (e) {
+      console.warn('Invoice issue after cart checkout failed:', e.message);
     }
 
     if (embedded) return res.json({ clientSecret: session.client_secret, publishableKey });

@@ -138,6 +138,9 @@ app.use((req, res, next) => {
 
 // Static files
 app.use(express.static(path.join(__dirname, 'public')));
+app.get('/favicon.ico', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'favicon.ico'));
+});
 
 // The shared article-sidebar module (js/services/article-sidebar.js at the
 // repo root) is normally served from the committed copy in public/vendor/

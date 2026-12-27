@@ -8,7 +8,7 @@
     <div class="page-header">
       <div>
         <h1 class="page-title">Orders</h1>
-        <p class="page-subtitle">Stripe checkouts and BCEL OnePay transfers — match a transfer's reference in your BCEL One statement, then mark it paid</p>
+        <p class="page-subtitle">Open the invoice or receipt for any order. The receipt is ready once the payment is complete.</p>
       </div>
     </div>
 
@@ -54,6 +54,7 @@
                 <th>Reference</th>
                 <th>Customer</th>
                 <th>Status</th>
+                <th>Documents</th>
                 <th>Actions</th>
               </tr>
             </thead>
@@ -109,6 +110,14 @@
                   <span style="color:<%= statusColors[order.status] || '#64748b' %>;font-weight:600;font-size:0.85rem;white-space:nowrap;">
                     <%= order.status === 'awaiting_payment' ? 'Awaiting payment' : order.status.charAt(0).toUpperCase() + order.status.slice(1) %>
                   </span>
+                </td>
+                <td data-label="Documents" style="white-space:nowrap;">
+                  <a href="/business/orders/<%= order.id %>/invoice" class="btn btn-sm" style="background:#fff;color:#1f2933;border:1px solid #cbd5e1;" title="<%= order.invoice_number || 'Invoice' %>">Invoice</a>
+                  <% if (order.status === 'completed') { %>
+                    <a href="/business/orders/<%= order.id %>/receipt" class="btn btn-sm" style="background:#ecfdf5;color:#166534;border:1px solid #bbf7d0;" title="<%= order.receipt_number || 'Receipt' %>">Receipt</a>
+                  <% } else { %>
+                    <span class="btn btn-sm" style="background:#f8fafc;color:#94a3b8;border:1px solid #e2e8f0;cursor:not-allowed;" title="Issued after the payment is complete">Receipt</span>
+                  <% } %>
                 </td>
                 <td data-label="Actions" style="white-space:nowrap;">
                   <% if (order.status === 'awaiting_payment' || order.status === 'pending') { %>

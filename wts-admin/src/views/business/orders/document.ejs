@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <style>
+    :root { color-scheme: light; }
+    body { margin: 0; background: #f4f1ea; color: #1f2933; font-family: Georgia, "Times New Roman", serif; }
+    .toolbar { display: flex; gap: 0.6rem; justify-content: flex-end; padding: 1rem 1.25rem; background: #fff; border-bottom: 1px solid #e5e1d8; font-family: Inter, system-ui, sans-serif; }
+    .toolbar a, .toolbar button { border: 1px solid #d6d3cb; background: #fff; color: #1f2933; border-radius: 8px; padding: 0.45rem 0.8rem; text-decoration: none; cursor: pointer; font: inherit; }
+    .sheet { max-width: 820px; margin: 1.5rem auto 3rem; background: #fff; padding: 2.4rem 2.6rem; box-shadow: 0 10px 30px rgba(31, 41, 51, 0.08); }
+    .brand { display: flex; justify-content: space-between; gap: 1.5rem; align-items: flex-start; }
+    h1 { margin: 0; font-size: 1.8rem; letter-spacing: 0.04em; }
+    .muted { color: #667085; }
+    .meta { text-align: right; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 2rem 0 1.5rem; }
+    h2 { margin: 0 0 0.4rem; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: #667085; font-family: Inter, system-ui, sans-serif; }
+    table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; }
+    th, td { text-align: left; padding: 0.7rem 0.4rem; border-bottom: 1px solid #ece7dc; vertical-align: top; }
+    th { font-family: Inter, system-ui, sans-serif; font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: #667085; }
+    .num { text-align: right; white-space: nowrap; }
+    .totals { margin-top: 1rem; margin-left: auto; width: min(280px, 100%); }
+    .totals div { display: flex; justify-content: space-between; padding: 0.35rem 0; }
+    .totals .grand { border-top: 2px solid #1f2933; margin-top: 0.4rem; padding-top: 0.6rem; font-weight: 700; }
+    .record { margin-top: 1.8rem; padding-top: 1rem; border-top: 1px solid #ece7dc; font-family: Inter, system-ui, sans-serif; font-size: 0.88rem; }
+    .record code { font-size: 0.8rem; }
+    .stamp { display: inline-block; margin-top: 0.4rem; padding: 0.2rem 0.55rem; border: 1.5px solid #166534; color: #166534; font-family: Inter, system-ui, sans-serif; font-weight: 700; letter-spacing: 0.08em; }
+    @media print {
+      body { background: #fff; }
+      .toolbar { display: none; }
+      .sheet { margin: 0; box-shadow: none; max-width: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a href="/business/orders/<%= order.id %>">Back to order</a>
+    <button type="button" onclick="window.print()">Print</button>
+  </div>
+  <article class="sheet">
+    <div class="brand">
+      <div>
+        <h1><%= kind === 'receipt' ? 'Receipt' : 'Invoice' %></h1>
+        <p class="muted"><%= seller.brand %></p>
+      </div>
+      <div class="meta">
+        <strong><%= kind === 'receipt' ? order.receipt_number : order.invoice_number %></strong><br>
+        <span class="muted"><%= kind === 'receipt' ? 'Issued' : 'Invoiced' %>
+          <%= new Date(kind === 'receipt' ? (order.receipt_issued_at || order.updated_at) : (order.invoiced_at || order.created_at)).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) %>
+        </span>
+        <% if (kind === 'receipt') { %><div class="stamp">PAID</div><% } %>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div>
+        <h2>From</h2>
+        <strong><%= seller.name %></strong><br>
+        <%= seller.address %><br>
+        Tax ID: <%= seller.taxId %><br>
+        Reg ID: <%= seller.regId %><br>
+        <%= seller.email %>
+      </div>
+      <div>
+        <h2>Bill to</h2>
+        <strong><%= customerLabel %></strong><br>
+        <span class="muted">Order <%= order.id %></span>
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Description</th>
+          <th class="num">Qty</th>
+          <th class="num">Amount</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <strong><%= order.product_name || (order.metadata && order.metadata.title) || 'Order' %></strong>
+            <% if (order.sku) { %><br><span class="muted"><%= order.sku %></span><% } %>
+          </td>
+          <td class="num"><%= order.quantity || 1 %></td>
+          <td class="num"><%= amountLabel %></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="totals">
+      <div><span>Subtotal</span><span><%= amountLabel %></span></div>
+      <% if (lakLabel) { %><div><span>BCEL amount</span><span><%= lakLabel %></span></div><% } %>
+      <div class="grand"><span><%= kind === 'receipt' ? 'Amount paid' : 'Amount due' %></span><span><%= amountLabel %></span></div>
+    </div>
+
+    <div class="record">
+      <h2>Payment record</h2>
+      <div>Method: <strong><%= paymentMethodLabel %></strong></div>
+      <div>Status: <strong><%= order.status === 'awaiting_payment' ? 'Awaiting payment' : order.status %></strong></div>
+      <% if (order.metadata && order.metadata.reference) { %>
+        <div>BCEL reference: <code><%= order.metadata.reference %></code></div>
+      <% } %>
+      <% if (order.stripe_session_id) { %>
+        <div>Stripe checkout: <code><%= order.stripe_session_id %></code></div>
+      <% } %>
+      <% if (order.stripe_payment_intent) { %>
+        <div>Stripe payment: <code><%= order.stripe_payment_intent %></code></div>
+      <% } %>
+      <% if (order.stripe_charge_id) { %>
+        <div>Stripe charge: <code><%= order.stripe_charge_id %></code></div>
+      <% } %>
+      <% if (order.stripe_payment_status) { %>
+        <div>Stripe payment status: <strong><%= order.stripe_payment_status %></strong></div>
+      <% } %>
+      <% if (kind === 'receipt' && order.stripe_receipt_url) { %>
+        <div>Stripe receipt: <a href="<%= order.stripe_receipt_url %>"><%= order.stripe_receipt_url %></a></div>
+      <% } %>
+      <% if (kind === 'invoice' && order.receipt_number) { %>
+        <div>Receipt: <a href="/business/orders/<%= order.id %>/receipt"><%= order.receipt_number %></a></div>
+      <% } %>
+      <% if (kind === 'receipt' && order.invoice_number) { %>
+        <div>Invoice: <a href="/business/orders/<%= order.id %>/invoice"><%= order.invoice_number %></a></div>
+      <% } %>
+    </div>
+  </article>
+</body>
+</html>

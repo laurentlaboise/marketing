@@ -928,8 +928,35 @@ const db = {
           IF EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='orders' AND column_name='amount' AND is_nullable='NO') THEN
             ALTER TABLE orders ALTER COLUMN amount DROP NOT NULL;
           END IF;
+          -- Invoice and receipt numbers are assigned automatically: an invoice
+          -- when the order is recorded, a receipt when the payment completes.
+          IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='orders' AND column_name='invoice_number') THEN
+            ALTER TABLE orders ADD COLUMN invoice_number VARCHAR(40);
+          END IF;
+          IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='orders' AND column_name='receipt_number') THEN
+            ALTER TABLE orders ADD COLUMN receipt_number VARCHAR(40);
+          END IF;
+          IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='orders' AND column_name='invoiced_at') THEN
+            ALTER TABLE orders ADD COLUMN invoiced_at TIMESTAMP;
+          END IF;
+          IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='orders' AND column_name='receipt_issued_at') THEN
+            ALTER TABLE orders ADD COLUMN receipt_issued_at TIMESTAMP;
+          END IF;
+          IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='orders' AND column_name='stripe_charge_id') THEN
+            ALTER TABLE orders ADD COLUMN stripe_charge_id VARCHAR(255);
+          END IF;
+          IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='orders' AND column_name='stripe_receipt_url') THEN
+            ALTER TABLE orders ADD COLUMN stripe_receipt_url TEXT;
+          END IF;
+          IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='orders' AND column_name='stripe_payment_status') THEN
+            ALTER TABLE orders ADD COLUMN stripe_payment_status VARCHAR(40);
+          END IF;
         END $$;
       `);
+      await client.query(`CREATE SEQUENCE IF NOT EXISTS order_invoice_seq`);
+      await client.query(`CREATE SEQUENCE IF NOT EXISTS order_receipt_seq`);
+      await client.query(`CREATE UNIQUE INDEX IF NOT EXISTS idx_orders_invoice_number ON orders (invoice_number) WHERE invoice_number IS NOT NULL`);
+      await client.query(`CREATE UNIQUE INDEX IF NOT EXISTS idx_orders_receipt_number ON orders (receipt_number) WHERE receipt_number IS NOT NULL`);
 
       // Trail of received (signature-verified) payment webhooks — powers the
       // admin Payments panel's "last webhook received" and per-event outcome

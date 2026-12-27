@@ -25,7 +25,6 @@ async function createCheckout({ asset, boardId, boardTitle, customerEmail, baseU
 
   const session = await stripe.checkout.sessions.create({
     mode: 'payment',
-    payment_method_types: ['card'],
     customer_email: customerEmail || undefined,
     line_items: [{
       quantity: 1,
