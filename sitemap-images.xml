@@ -1941,12 +1941,12 @@
       <image:caption>vLLM logo</image:caption>
     </image:image>
   </url>
-  <url>
+    <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/weaviate/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Weaviate logo</image:title>
-      <image:caption>Weaviate logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/weaviate-featured.webp</image:loc>
+      <image:title>Weaviate Hybrid Vector Search Architecture</image:title>
+      <image:caption>An open graph visual for Weaviate featuring a code editor, vector cluster 2D projection, and hybrid search results highlighting AI retrieval capabilities.</image:caption>
     </image:image>
   </url>
   <url>
