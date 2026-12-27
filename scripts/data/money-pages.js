@@ -45,7 +45,7 @@ module.exports = [
     related: [
       ['/en/seo-agency-laos/', 'SEO agency in Laos'],
       ['/en/digital-marketing-vientiane/', 'Digital marketing in Vientiane'],
-      ['/en/articles/how-to-choose-a-digital-marketing-agency-in-vientiane.html', 'How to choose a digital marketing agency in Vientiane'],
+      ['/en/resources/articles/', 'Articles'],
     ],
   },
   {
@@ -83,7 +83,7 @@ module.exports = [
     related: [
       ['/en/seo-vientiane/', 'SEO in Vientiane'],
       ['/en/digital-marketing-services/content-creation/', 'SEO content creation'],
-      ['/en/articles/how-to-choose-an-seo-agency-in-vientiane.html', 'How to choose an SEO agency in Vientiane'],
+      ['/en/resources/articles/', 'Articles'],
     ],
   },
   {
@@ -115,7 +115,7 @@ module.exports = [
     faqs: [
       { q: 'Can I visit the Vientiane office?', a: 'Yes. The published address is 20 Rue Samsenthai, Vientiane. Contact us first so someone is ready to meet.' },
       { q: 'Do you manage Facebook for Vientiane SMEs?', a: 'Yes. Social media management is Facebook-first for Laos SMEs, with Messenger support as scoped in the package.' },
-      { q: 'Where can I read a hiring guide?', a: 'See How to Choose a Digital Marketing Agency in Vientiane on the articles hub.' },
+      { q: 'Where can I read published articles?', a: 'See the articles hub. Published pieces come from the WordsThatSells admin CMS.' },
       { q: 'How much does digital marketing cost in Vientiane?', a: 'WordsThatSells publishes monthly plans at $329, $649, and $1,099, with 20% off annual billing. Confirm the live quote before you buy.' },
     ],
     related: [

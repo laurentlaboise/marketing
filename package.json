@@ -26,7 +26,7 @@
     "test:article-seo": "node --test scripts/assert-article-seo.js scripts/lib/article-seo.test.js",
     "keywords:matrix": "node scripts/build-keyword-matrix.js --min=500",
     "test:keywords": "node --test scripts/build-keyword-matrix.test.js",
-    "articles:rank": "node scripts/generate-rank-articles.js && node scripts/generate-sitemap.js",
+    "articles:sync": "node scripts/sync-article-listing-from-cms.js",
     "pages:money": "node scripts/generate-money-pages.js && node scripts/generate-legacy-redirects.js && node scripts/generate-sitemap.js",
     "legacy-redirects": "node scripts/generate-legacy-redirects.js",
     "audit:hreflang": "node scripts/check-hreflang.js",

@@ -29,13 +29,10 @@ Email: info@wordsthatsells.com
 
 ## Resources
 
-- [Articles / Blog](https://wordsthatsells.com/en/resources/articles/): Digital marketing and AI insights for Southeast Asia.
-- [How to choose a digital marketing agency in Vientiane](https://wordsthatsells.com/en/articles/how-to-choose-a-digital-marketing-agency-in-vientiane.html)
-- [How to choose an SEO agency in Vientiane](https://wordsthatsells.com/en/articles/how-to-choose-an-seo-agency-in-vientiane.html)
-- [How to choose a social media marketing agency in Vientiane](https://wordsthatsells.com/en/articles/how-to-choose-a-social-media-marketing-agency-in-vientiane.html)
-- [How to choose an AI marketing agency in Vientiane](https://wordsthatsells.com/en/articles/how-to-choose-an-ai-marketing-agency-in-vientiane.html)
-- [How to choose a content marketing agency in Vientiane](https://wordsthatsells.com/en/articles/how-to-choose-a-content-marketing-agency-in-vientiane.html)
-- [How to choose a web development agency in Vientiane](https://wordsthatsells.com/en/articles/how-to-choose-a-web-development-agency-in-vientiane.html)
+- [Articles / Blog](https://wordsthatsells.com/en/resources/articles/): Published articles from the WordsThatSells admin CMS.
+- [AI Video Marketing in Southeast Asia](https://wordsthatsells.com/en/articles/ai-video-marketing-southeast-asia.html)
+- [Logo Design in Laos: The Data-Backed Guide for 2026](https://wordsthatsells.com/en/articles/logo-design-in-laos-the-data-backed-guide-for-2026.html)
+- [South Korea AI Law Compliance Guide](https://wordsthatsells.com/en/articles/south-korea-ai-law-compliance-what-marketers-need-to-know-in-2026.html)
 - [SEO Glossary for Southeast Asia](https://wordsthatsells.com/en/resources/glossary/): Free SEO glossary and digital marketing dictionary for Laos, Thailand, Vietnam, Indonesia, Singapore (82 terms + full guides).
 - [What is SEO](https://wordsthatsells.com/en/resources/glossary/search-engine-optimization-seo-2026.html): Search engine optimization guide 2026.
 - [Content Marketing SEO](https://wordsthatsells.com/en/resources/glossary/content-marketing-strategy-2026.html): Content marketing strategy for organic traffic.
