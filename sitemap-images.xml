@@ -1589,12 +1589,12 @@
       <image:caption>A promotional graphic for Relume showcasing its AI-powered sitemap generation and Webflow-ready page sections alongside a wireframe setup.</image:caption>
     </image:image>
   </url>
-  <url>
+    <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/remove-bg/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Remove.bg logo</image:title>
-      <image:caption>Remove.bg logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/remove-bg-featured.webp</image:loc>
+      <image:title>Remove.bg background removal tool preview</image:title>
+      <image:caption>An illustration showing a user utilizing an AI-powered background removal tool, demonstrating object isolation and image processing for digital marketing campaigns.</image:caption>
     </image:image>
   </url>
   <url>
