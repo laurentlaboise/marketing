@@ -1,0 +1,501 @@
+rank,keyword,type,opportunity,relevance,intent,locality,specificity,competition,page_target,cluster,source
+1,best social media marketing agency for smes in vientiane,long-tail,79.436,0.851,0.92,1,0.9,0.24,article,social__vientiane__guide,best-service-audience-location
+2,best ai marketing agency for smes in vientiane,long-tail,79.349,0.847,0.92,1,0.9,0.24,article,ai__vientiane__guide,best-service-audience-location
+3,best content marketing agency for smes in vientiane,long-tail,79.333,0.847,0.92,1,0.9,0.24,article,content__vientiane__guide,best-service-audience-location
+4,best digital marketing agency for smes in vientiane,long-tail,79.237,0.843,0.92,1,0.9,0.24,article,digital-marketing__vientiane__guide,best-service-audience-location
+5,best seo content agency for smes in vientiane,long-tail,79.213,0.842,0.92,1,0.9,0.24,article,content__vientiane__guide,best-service-audience-location
+6,best social media management agency for smes in vientiane,long-tail,79.141,0.839,0.92,1,0.9,0.24,article,social__vientiane__guide,best-service-audience-location
+7,best marketing automation agency for smes in vientiane,long-tail,79.136,0.839,0.92,1,0.9,0.24,article,ai__vientiane__guide,best-service-audience-location
+8,best ai automation agency for smes in vientiane,long-tail,79.08,0.837,0.92,1,0.9,0.24,article,ai__vientiane__guide,best-service-audience-location
+9,best business automation agency for smes in vientiane,long-tail,78.974,0.833,0.92,1,0.9,0.24,article,ai__vientiane__guide,best-service-audience-location
+10,best local seo agency for smes in vientiane,long-tail,78.921,0.831,0.92,1,0.9,0.24,article,seo__vientiane__guide,best-service-audience-location
+11,best seo agency for smes in vientiane,long-tail,78.887,0.829,0.92,1,0.9,0.24,article,seo__vientiane__guide,best-service-audience-location
+12,best content creation agency for smes in vientiane,long-tail,78.857,0.828,0.92,1,0.9,0.24,article,content__vientiane__guide,best-service-audience-location
+13,how to choose a social media marketing agency in vientiane,long-tail,78.85,0.828,0.92,1,0.9,0.24,article,social__vientiane__guide,how-to-choose
+14,best web development agency for smes in vientiane,long-tail,78.707,0.823,0.92,1,0.9,0.24,article,web__vientiane__guide,best-service-audience-location
+15,how to choose an ai marketing agency in vientiane,long-tail,78.645,0.82,0.92,1,0.9,0.24,article,ai__vientiane__guide,how-to-choose
+16,how to choose a content marketing agency in vientiane,long-tail,78.629,0.82,0.92,1,0.9,0.24,article,content__vientiane__guide,how-to-choose
+17,best web design agency for smes in vientiane,long-tail,78.571,0.817,0.92,1,0.9,0.24,article,web__vientiane__guide,best-service-audience-location
+18,best social media marketing agency for smes in laos,long-tail,78.558,0.858,0.92,0.95,0.9,0.24,article,social__laos__guide,best-service-audience-location
+19,how to choose a social media management agency in vientiane,long-tail,78.554,0.817,0.92,1,0.9,0.24,article,social__vientiane__guide,how-to-choose
+20,how to choose a digital marketing agency in vientiane,long-tail,78.533,0.816,0.92,1,0.9,0.24,article,digital-marketing__vientiane__guide,how-to-choose
+21,best ai marketing agency for smes in laos,long-tail,78.512,0.857,0.92,0.95,0.9,0.24,article,ai__laos__guide,best-service-audience-location
+22,how to choose an seo content agency in vientiane,long-tail,78.509,0.815,0.92,1,0.9,0.24,article,content__vientiane__guide,how-to-choose
+23,best content marketing agency for smes in laos,long-tail,78.497,0.856,0.92,0.95,0.9,0.24,article,content__laos__guide,best-service-audience-location
+24,best facebook marketing agency for smes in vientiane,long-tail,78.479,0.814,0.92,1,0.9,0.24,article,social__vientiane__guide,best-service-audience-location
+25,how to choose a marketing automation agency in vientiane,long-tail,78.432,0.812,0.92,1,0.9,0.24,article,ai__vientiane__guide,how-to-choose
+26,best digital marketing agency for smes in laos,long-tail,78.401,0.852,0.92,0.95,0.9,0.24,article,digital-marketing__laos__guide,best-service-audience-location
+27,best google business profile agency for smes in vientiane,long-tail,78.395,0.811,0.92,1,0.9,0.24,article,local__vientiane__guide,best-service-audience-location
+28,best seo content agency for smes in laos,long-tail,78.377,0.852,0.92,0.95,0.9,0.24,article,content__laos__guide,best-service-audience-location
+29,how to choose an ai automation agency in vientiane,long-tail,78.376,0.81,0.92,1,0.9,0.24,article,ai__vientiane__guide,how-to-choose
+30,best marketing automation agency for smes in laos,long-tail,78.299,0.849,0.92,0.95,0.9,0.24,article,ai__laos__guide,best-service-audience-location
+31,best social media marketing agency for hotels in vientiane,long-tail,78.272,0.806,0.92,1,0.9,0.24,article,social__vientiane__guide,best-service-audience-location
+32,best social media marketing agency for restaurants in vientiane,long-tail,78.272,0.806,0.92,1,0.9,0.24,article,social__vientiane__guide,best-service-audience-location
+33,how to choose a business automation agency in vientiane,long-tail,78.27,0.806,0.92,1,0.9,0.24,article,ai__vientiane__guide,how-to-choose
+34,best social media management agency for smes in laos,long-tail,78.263,0.847,0.92,0.95,0.9,0.24,article,social__laos__guide,best-service-audience-location
+35,best landing page design agency for smes in vientiane,long-tail,78.257,0.805,0.92,1,0.9,0.24,article,web__vientiane__guide,best-service-audience-location
+36,best ai automation agency for smes in laos,long-tail,78.244,0.846,0.92,0.95,0.9,0.24,article,ai__laos__guide,best-service-audience-location
+37,best graphic design agency for smes in vientiane,long-tail,78.224,0.804,0.92,1,0.9,0.24,article,brand__vientiane__guide,best-service-audience-location
+38,how to choose a local seo agency in vientiane,long-tail,78.217,0.804,0.92,1,0.9,0.24,article,seo__vientiane__guide,how-to-choose
+39,best social media marketing agency for small businesses in vientiane,long-tail,78.21,0.803,0.92,1,0.9,0.24,article,social__vientiane__guide,best-service-audience-location
+40,how to choose a content creation agency in vientiane,long-tail,78.153,0.801,0.92,1,0.9,0.24,article,content__vientiane__guide,how-to-choose
+41,best business automation agency for smes in laos,long-tail,78.137,0.842,0.92,0.95,0.9,0.24,article,ai__laos__guide,best-service-audience-location
+42,best seo agency for smes in laos,long-tail,78.112,0.841,0.92,0.95,0.9,0.24,article,seo__laos__guide,best-service-audience-location
+43,best local seo agency for smes in laos,long-tail,78.085,0.84,0.92,0.95,0.9,0.24,article,seo__laos__guide,best-service-audience-location
+44,best content creation agency for smes in laos,long-tail,78.02,0.838,0.92,0.95,0.9,0.24,article,content__laos__guide,best-service-audience-location
+45,how to choose an seo agency in vientiane,long-tail,78.007,0.796,0.92,1,0.9,0.24,article,seo__vientiane__guide,how-to-choose
+46,how to choose a web development agency in vientiane,long-tail,78.003,0.795,0.92,1,0.9,0.24,article,web__vientiane__guide,how-to-choose
+47,best social media management agency for hotels in vientiane,long-tail,77.977,0.794,0.92,1,0.9,0.24,article,social__vientiane__guide,best-service-audience-location
+48,best social media management agency for restaurants in vientiane,long-tail,77.977,0.794,0.92,1,0.9,0.24,article,social__vientiane__guide,best-service-audience-location
+49,local seo for smes in vientiane,long-tail,77.974,0.844,0.86,1,0.9,0.24,article,seo__vientiane__guide,service-audience-location
+50,how to choose a social media marketing agency in laos,long-tail,77.972,0.836,0.92,0.95,0.9,0.24,article,social__laos__guide,how-to-choose
+51,best social media management agency for small businesses in vientiane,long-tail,77.957,0.794,0.92,1,0.9,0.24,article,social__vientiane__guide,best-service-audience-location
+52,best ai marketing agency for hotels in vientiane,long-tail,77.951,0.794,0.92,1,0.9,0.24,article,ai__vientiane__guide,best-service-audience-location
+53,best ai marketing agency for restaurants in vientiane,long-tail,77.951,0.794,0.92,1,0.9,0.24,article,ai__vientiane__guide,best-service-audience-location
+54,best content marketing agency for hotels in vientiane,long-tail,77.936,0.793,0.92,1,0.9,0.24,article,content__vientiane__guide,best-service-audience-location
+55,best content marketing agency for restaurants in vientiane,long-tail,77.936,0.793,0.92,1,0.9,0.24,article,content__vientiane__guide,best-service-audience-location
+56,digital marketing for smes in vientiane,long-tail,77.935,0.86,0.84,1,0.9,0.24,article,digital-marketing__vientiane__guide,service-audience-location
+57,best ai marketing agency for small businesses in vientiane,long-tail,77.932,0.793,0.92,1,0.9,0.24,article,ai__vientiane__guide,best-service-audience-location
+58,best content marketing agency for small businesses in vientiane,long-tail,77.92,0.792,0.92,1,0.9,0.24,article,content__vientiane__guide,best-service-audience-location
+59,best web development agency for smes in laos,long-tail,77.87,0.832,0.92,0.95,0.9,0.24,article,web__laos__guide,best-service-audience-location
+60,how to choose a web design agency in vientiane,long-tail,77.867,0.79,0.92,1,0.9,0.24,article,web__vientiane__guide,how-to-choose
+61,best social media marketing agency for real estate companies in vientiane,long-tail,77.846,0.789,0.92,1,0.9,0.24,article,social__vientiane__guide,best-service-audience-location
+62,best digital marketing agency for hotels in vientiane,long-tail,77.84,0.789,0.92,1,0.9,0.24,article,digital-marketing__vientiane__guide,best-service-audience-location
+63,best digital marketing agency for restaurants in vientiane,long-tail,77.84,0.789,0.92,1,0.9,0.24,article,digital-marketing__vientiane__guide,best-service-audience-location
+64,best digital marketing agency for small businesses in vientiane,long-tail,77.84,0.789,0.92,1,0.9,0.24,article,digital-marketing__vientiane__guide,best-service-audience-location
+65,best seo content agency for small businesses in vientiane,long-tail,77.82,0.788,0.92,1,0.9,0.24,article,content__vientiane__guide,best-service-audience-location
+66,best seo content agency for hotels in vientiane,long-tail,77.816,0.788,0.92,1,0.9,0.24,article,content__vientiane__guide,best-service-audience-location
+67,best seo content agency for restaurants in vientiane,long-tail,77.816,0.788,0.92,1,0.9,0.24,article,content__vientiane__guide,best-service-audience-location
+68,how to choose a google business profile agency in vientiane,long-tail,77.808,0.788,0.92,1,0.9,0.24,article,local__vientiane__guide,how-to-choose
+69,how to choose an ai marketing agency in laos,long-tail,77.808,0.83,0.92,0.95,0.9,0.24,article,ai__laos__guide,how-to-choose
+70,how to choose a content marketing agency in laos,long-tail,77.793,0.829,0.92,0.95,0.9,0.24,article,content__laos__guide,how-to-choose
+71,how to choose a facebook marketing agency in vientiane,long-tail,77.775,0.787,0.92,1,0.9,0.24,article,social__vientiane__guide,how-to-choose
+72,best marketing automation agency for small businesses in vientiane,long-tail,77.755,0.786,0.92,1,0.9,0.24,article,ai__vientiane__guide,best-service-audience-location
+73,best marketing automation agency for hotels in vientiane,long-tail,77.738,0.785,0.92,1,0.9,0.24,article,ai__vientiane__guide,best-service-audience-location
+74,best marketing automation agency for restaurants in vientiane,long-tail,77.738,0.785,0.92,1,0.9,0.24,article,ai__vientiane__guide,best-service-audience-location
+75,best web design agency for smes in laos,long-tail,77.735,0.827,0.92,0.95,0.9,0.24,article,web__laos__guide,best-service-audience-location
+76,best logo design agency for smes in vientiane,long-tail,77.721,0.785,0.92,1,0.9,0.24,article,brand__vientiane__guide,best-service-audience-location
+77,best ai automation agency for small businesses in vientiane,long-tail,77.709,0.784,0.92,1,0.9,0.24,article,ai__vientiane__guide,best-service-audience-location
+78,best wordpress website agency for smes in vientiane,long-tail,77.7,0.784,0.92,1,0.9,0.24,article,web__vientiane__guide,best-service-audience-location
+79,how to choose a digital marketing agency in laos,long-tail,77.697,0.825,0.92,0.95,0.9,0.24,article,digital-marketing__laos__guide,how-to-choose
+80,best ai automation agency for hotels in vientiane,long-tail,77.683,0.783,0.92,1,0.9,0.24,article,ai__vientiane__guide,best-service-audience-location
+81,best ai automation agency for restaurants in vientiane,long-tail,77.683,0.783,0.92,1,0.9,0.24,article,ai__vientiane__guide,best-service-audience-location
+82,how to choose a social media management agency in laos,long-tail,77.676,0.825,0.92,0.95,0.9,0.24,article,social__laos__guide,how-to-choose
+83,how to choose an seo content agency in laos,long-tail,77.673,0.824,0.92,0.95,0.9,0.24,article,content__laos__guide,how-to-choose
+84,how to choose a landing page design agency in vientiane,long-tail,77.67,0.783,0.92,1,0.9,0.24,article,web__vientiane__guide,how-to-choose
+85,best facebook marketing agency for smes in laos,long-tail,77.643,0.823,0.92,0.95,0.9,0.24,article,social__laos__guide,best-service-audience-location
+86,best social media management agency for real estate companies in vientiane,long-tail,77.624,0.781,0.92,1,0.9,0.24,article,social__vientiane__guide,best-service-audience-location
+87,best business automation agency for small businesses in vientiane,long-tail,77.62,0.781,0.92,1,0.9,0.24,article,ai__vientiane__guide,best-service-audience-location
+88,how to choose a marketing automation agency in laos,long-tail,77.595,0.822,0.92,0.95,0.9,0.24,article,ai__laos__guide,how-to-choose
+89,best business automation agency for hotels in vientiane,long-tail,77.577,0.779,0.92,1,0.9,0.24,article,ai__vientiane__guide,best-service-audience-location
+90,best business automation agency for restaurants in vientiane,long-tail,77.577,0.779,0.92,1,0.9,0.24,article,ai__vientiane__guide,best-service-audience-location
+91,best local seo agency for small businesses in vientiane,long-tail,77.576,0.779,0.92,1,0.9,0.24,article,seo__vientiane__guide,best-service-audience-location
+92,best ai marketing agency for real estate companies in vientiane,long-tail,77.556,0.778,0.92,1,0.9,0.24,article,ai__vientiane__guide,best-service-audience-location
+93,best content marketing agency for real estate companies in vientiane,long-tail,77.545,0.778,0.92,1,0.9,0.24,article,content__vientiane__guide,best-service-audience-location
+94,how to choose an ai automation agency in laos,long-tail,77.54,0.819,0.92,0.95,0.9,0.24,article,ai__laos__guide,how-to-choose
+95,best local seo agency for hotels in vientiane,long-tail,77.524,0.777,0.92,1,0.9,0.24,article,seo__vientiane__guide,best-service-audience-location
+96,best local seo agency for restaurants in vientiane,long-tail,77.524,0.777,0.92,1,0.9,0.24,article,seo__vientiane__guide,best-service-audience-location
+97,best content creation agency for small businesses in vientiane,long-tail,77.522,0.777,0.92,1,0.9,0.24,article,content__vientiane__guide,best-service-audience-location
+98,how to choose a graphic design agency in vientiane,long-tail,77.52,0.777,0.92,1,0.9,0.24,article,brand__vientiane__guide,how-to-choose
+99,best google business profile agency for smes in laos,long-tail,77.517,0.819,0.92,0.95,0.9,0.24,article,local__laos__guide,best-service-audience-location
+100,best digital marketing agency for real estate companies in vientiane,long-tail,77.476,0.775,0.92,1,0.9,0.24,article,digital-marketing__vientiane__guide,best-service-audience-location
+101,best content creation agency for hotels in vientiane,long-tail,77.459,0.775,0.92,1,0.9,0.24,article,content__vientiane__guide,best-service-audience-location
+102,best content creation agency for restaurants in vientiane,long-tail,77.459,0.775,0.92,1,0.9,0.24,article,content__vientiane__guide,best-service-audience-location
+103,best seo content agency for real estate companies in vientiane,long-tail,77.459,0.775,0.92,1,0.9,0.24,article,content__vientiane__guide,best-service-audience-location
+104,how to choose a business automation agency in laos,long-tail,77.433,0.815,0.92,0.95,0.9,0.24,article,ai__laos__guide,how-to-choose
+105,best marketing automation agency for real estate companies in vientiane,long-tail,77.404,0.772,0.92,1,0.9,0.24,article,ai__vientiane__guide,best-service-audience-location
+106,best web development agency for small businesses in vientiane,long-tail,77.397,0.772,0.92,1,0.9,0.24,article,web__vientiane__guide,best-service-audience-location
+107,best social media marketing agency for hotels in laos,long-tail,77.394,0.814,0.92,0.95,0.9,0.24,article,social__laos__guide,best-service-audience-location
+108,best social media marketing agency for restaurants in laos,long-tail,77.394,0.814,0.92,0.95,0.9,0.24,article,social__laos__guide,best-service-audience-location
+109,best graphic design agency for smes in laos,long-tail,77.387,0.814,0.92,0.95,0.9,0.24,article,brand__laos__guide,best-service-audience-location
+110,how to choose a local seo agency in laos,long-tail,77.381,0.813,0.92,0.95,0.9,0.24,article,seo__laos__guide,how-to-choose
+111,best landing page design agency for smes in laos,long-tail,77.379,0.813,0.92,0.95,0.9,0.24,article,web__laos__guide,best-service-audience-location
+112,best ai automation agency for real estate companies in vientiane,long-tail,77.364,0.771,0.92,1,0.9,0.24,article,ai__vientiane__guide,best-service-audience-location
+113,best google business profile agency for small businesses in vientiane,long-tail,77.317,0.769,0.92,1,0.9,0.24,article,local__vientiane__guide,best-service-audience-location
+114,how to choose a content creation agency in laos,long-tail,77.316,0.811,0.92,0.95,0.9,0.24,article,content__laos__guide,how-to-choose
+115,best web development agency for hotels in vientiane,long-tail,77.309,0.769,0.92,1,0.9,0.24,article,web__vientiane__guide,best-service-audience-location
+116,best web development agency for restaurants in vientiane,long-tail,77.309,0.769,0.92,1,0.9,0.24,article,web__vientiane__guide,best-service-audience-location
+117,best social media marketing agency for small businesses in laos,long-tail,77.302,0.81,0.92,0.95,0.9,0.24,article,social__laos__guide,best-service-audience-location
+118,best business automation agency for real estate companies in vientiane,long-tail,77.288,0.768,0.92,1,0.9,0.24,article,ai__vientiane__guide,best-service-audience-location
+119,best web design agency for small businesses in vientiane,long-tail,77.285,0.768,0.92,1,0.9,0.24,article,web__vientiane__guide,best-service-audience-location
+120,best seo agency for small businesses in vientiane,long-tail,77.28,0.768,0.92,1,0.9,0.24,article,seo__vientiane__guide,best-service-audience-location
+121,best local seo agency for real estate companies in vientiane,long-tail,77.25,0.767,0.92,1,0.9,0.24,article,seo__vientiane__guide,best-service-audience-location
+122,how to choose an seo agency in laos,long-tail,77.232,0.808,0.92,0.95,0.9,0.24,article,seo__laos__guide,how-to-choose
+123,best google business profile agency for hotels in vientiane,long-tail,77.231,0.766,0.92,1,0.9,0.24,article,local__vientiane__guide,best-service-audience-location
+124,best google business profile agency for restaurants in vientiane,long-tail,77.231,0.766,0.92,1,0.9,0.24,article,local__vientiane__guide,best-service-audience-location
+125,social media marketing for smes in vientiane,long-tail,77.22,0.865,0.8,1,0.9,0.24,article,social__vientiane__guide,service-audience-location
+126,best facebook marketing agency for small businesses in vientiane,long-tail,77.208,0.765,0.92,1,0.9,0.24,article,social__vientiane__guide,best-service-audience-location
+127,ai marketing for smes in vientiane,long-tail,77.207,0.865,0.8,1,0.9,0.24,article,ai__vientiane__guide,service-audience-location
+128,best content creation agency for real estate companies in vientiane,long-tail,77.204,0.765,0.92,1,0.9,0.24,article,content__vientiane__guide,best-service-audience-location
+129,local seo for smes in laos,long-tail,77.2,0.856,0.86,0.95,0.9,0.24,article,seo__laos__guide,service-audience-location
+130,best landing page design agency for small businesses in vientiane,long-tail,77.199,0.765,0.92,1,0.9,0.24,article,web__vientiane__guide,best-service-audience-location
+131,content marketing for smes in vientiane,long-tail,77.188,0.864,0.8,1,0.9,0.24,article,content__vientiane__guide,service-audience-location
+132,seo for smes in vientiane,long-tail,77.179,0.847,0.82,1,0.9,0.24,article,seo__vientiane__guide,service-audience-location
+133,best web design agency for hotels in vientiane,long-tail,77.174,0.764,0.92,1,0.9,0.24,article,web__vientiane__guide,best-service-audience-location
+134,best web design agency for restaurants in vientiane,long-tail,77.174,0.764,0.92,1,0.9,0.24,article,web__vientiane__guide,best-service-audience-location
+135,how to choose a web development agency in laos,long-tail,77.166,0.805,0.92,0.95,0.9,0.24,article,web__laos__guide,how-to-choose
+136,digital marketing for smes in laos,long-tail,77.161,0.872,0.84,0.95,0.9,0.24,article,digital-marketing__laos__guide,service-audience-location
+137,best lead generation agency for smes in vientiane,long-tail,77.145,0.763,0.92,1,0.9,0.24,article,leads__vientiane__guide,best-service-audience-location
+138,best seo agency for hotels in vientiane,long-tail,77.14,0.762,0.92,1,0.9,0.24,article,seo__vientiane__guide,best-service-audience-location
+139,best seo agency for restaurants in vientiane,long-tail,77.14,0.762,0.92,1,0.9,0.24,article,seo__vientiane__guide,best-service-audience-location
+140,best ai marketing agency for hotels in laos,long-tail,77.115,0.803,0.92,0.95,0.9,0.24,article,ai__laos__guide,best-service-audience-location
+141,best ai marketing agency for restaurants in laos,long-tail,77.115,0.803,0.92,0.95,0.9,0.24,article,ai__laos__guide,best-service-audience-location
+142,best content marketing agency for hotels in laos,long-tail,77.099,0.802,0.92,0.95,0.9,0.24,article,content__laos__guide,best-service-audience-location
+143,best content marketing agency for restaurants in laos,long-tail,77.099,0.802,0.92,0.95,0.9,0.24,article,content__laos__guide,best-service-audience-location
+144,best social media management agency for hotels in laos,long-tail,77.099,0.802,0.92,0.95,0.9,0.24,article,social__laos__guide,best-service-audience-location
+145,best social media management agency for restaurants in laos,long-tail,77.099,0.802,0.92,0.95,0.9,0.24,article,social__laos__guide,best-service-audience-location
+146,best web development agency for real estate companies in vientiane,long-tail,77.097,0.761,0.92,1,0.9,0.24,article,web__vientiane__guide,best-service-audience-location
+147,best landing page design agency for hotels in vientiane,long-tail,77.092,0.761,0.92,1,0.9,0.24,article,web__vientiane__guide,best-service-audience-location
+148,best landing page design agency for restaurants in vientiane,long-tail,77.092,0.761,0.92,1,0.9,0.24,article,web__vientiane__guide,best-service-audience-location
+149,best facebook marketing agency for hotels in vientiane,long-tail,77.082,0.76,0.92,1,0.9,0.24,article,social__vientiane__guide,best-service-audience-location
+150,best facebook marketing agency for restaurants in vientiane,long-tail,77.082,0.76,0.92,1,0.9,0.24,article,social__vientiane__guide,best-service-audience-location
+151,best google business profile agency for real estate companies in vientiane,long-tail,77.065,0.759,0.92,1,0.9,0.24,article,local__vientiane__guide,best-service-audience-location
+152,best ai marketing agency for small businesses in laos,long-tail,77.054,0.801,0.92,0.95,0.9,0.24,article,ai__laos__guide,best-service-audience-location
+153,best social media management agency for small businesses in laos,long-tail,77.049,0.801,0.92,0.95,0.9,0.24,article,social__laos__guide,best-service-audience-location
+154,best content marketing agency for small businesses in laos,long-tail,77.042,0.8,0.92,0.95,0.9,0.24,article,content__laos__guide,best-service-audience-location
+155,seo content for smes in vientiane,long-tail,77.038,0.858,0.8,1,0.9,0.24,article,content__vientiane__guide,service-audience-location
+156,how to choose a web design agency in laos,long-tail,77.031,0.8,0.92,0.95,0.9,0.24,article,web__laos__guide,how-to-choose
+157,how to choose a logo design agency in vientiane,long-tail,77.017,0.758,0.92,1,0.9,0.24,article,brand__vientiane__guide,how-to-choose
+158,best white label marketing agency for smes in vientiane,long-tail,77.008,0.757,0.92,1,0.9,0.24,article,agency__vientiane__guide,best-service-audience-location
+159,best digital marketing agency for hotels in laos,long-tail,77.003,0.799,0.92,0.95,0.9,0.24,article,digital-marketing__laos__guide,best-service-audience-location
+160,best digital marketing agency for restaurants in laos,long-tail,77.003,0.799,0.92,0.95,0.9,0.24,article,digital-marketing__laos__guide,best-service-audience-location
+161,best web design agency for real estate companies in vientiane,long-tail,77,0.757,0.92,1,0.9,0.24,article,web__vientiane__guide,best-service-audience-location
+162,how to choose a wordpress website agency in vientiane,long-tail,76.996,0.757,0.92,1,0.9,0.24,article,web__vientiane__guide,how-to-choose
+163,best graphic design agency for small businesses in vientiane,long-tail,76.995,0.757,0.92,1,0.9,0.24,article,brand__vientiane__guide,best-service-audience-location
+164,best seo content agency for hotels in laos,long-tail,76.979,0.798,0.92,0.95,0.9,0.24,article,content__laos__guide,best-service-audience-location
+165,best seo content agency for restaurants in laos,long-tail,76.979,0.798,0.92,0.95,0.9,0.24,article,content__laos__guide,best-service-audience-location
+166,best digital marketing agency for small businesses in laos,long-tail,76.962,0.797,0.92,0.95,0.9,0.24,article,digital-marketing__laos__guide,best-service-audience-location
+167,best landing page design agency for real estate companies in vientiane,long-tail,76.961,0.755,0.92,1,0.9,0.24,article,web__vientiane__guide,best-service-audience-location
+168,best seo agency for real estate companies in vientiane,long-tail,76.949,0.755,0.92,1,0.9,0.24,article,seo__vientiane__guide,best-service-audience-location
+169,best seo content agency for small businesses in laos,long-tail,76.942,0.796,0.92,0.95,0.9,0.24,article,content__laos__guide,best-service-audience-location
+170,social media marketing cost for smes in vientiane,long-tail,76.942,0.821,0.84,1,0.9,0.24,article,social__vientiane__guide,cost-audience-location
+171,marketing automation for smes in vientiane,long-tail,76.941,0.855,0.8,1,0.9,0.24,article,ai__vientiane__guide,service-audience-location
+172,how to choose a facebook marketing agency in laos,long-tail,76.939,0.796,0.92,0.95,0.9,0.24,article,social__laos__guide,how-to-choose
+173,best facebook marketing agency for real estate companies in vientiane,long-tail,76.935,0.754,0.92,1,0.9,0.24,article,social__vientiane__guide,best-service-audience-location
+174,how to choose a google business profile agency in laos,long-tail,76.93,0.796,0.92,0.95,0.9,0.24,article,local__laos__guide,how-to-choose
+175,best social media marketing agency for real estate companies in laos,long-tail,76.916,0.795,0.92,0.95,0.9,0.24,article,social__laos__guide,best-service-audience-location
+176,best marketing automation agency for hotels in laos,long-tail,76.902,0.795,0.92,0.95,0.9,0.24,article,ai__laos__guide,best-service-audience-location
+177,best marketing automation agency for restaurants in laos,long-tail,76.902,0.795,0.92,0.95,0.9,0.24,article,ai__laos__guide,best-service-audience-location
+178,best logo design agency for smes in laos,long-tail,76.884,0.794,0.92,0.95,0.9,0.24,article,brand__laos__guide,best-service-audience-location
+179,best marketing automation agency for small businesses in laos,long-tail,76.877,0.794,0.92,0.95,0.9,0.24,article,ai__laos__guide,best-service-audience-location
+180,ai automation for smes in vientiane,long-tail,76.871,0.852,0.8,1,0.9,0.24,article,ai__vientiane__guide,service-audience-location
+181,social media management for smes in vientiane,long-tail,76.865,0.852,0.8,1,0.9,0.24,article,social__vientiane__guide,service-audience-location
+182,best wordpress website agency for smes in laos,long-tail,76.863,0.793,0.92,0.95,0.9,0.24,article,web__laos__guide,best-service-audience-location
+183,best ai automation agency for hotels in laos,long-tail,76.846,0.793,0.92,0.95,0.9,0.24,article,ai__laos__guide,best-service-audience-location
+184,best ai automation agency for restaurants in laos,long-tail,76.846,0.793,0.92,0.95,0.9,0.24,article,ai__laos__guide,best-service-audience-location
+185,best ai automation agency for small businesses in laos,long-tail,76.831,0.792,0.92,0.95,0.9,0.24,article,ai__laos__guide,best-service-audience-location
+186,best graphic design agency for hotels in vientiane,long-tail,76.827,0.75,0.92,1,0.9,0.24,article,brand__vientiane__guide,best-service-audience-location
+187,best graphic design agency for restaurants in vientiane,long-tail,76.827,0.75,0.92,1,0.9,0.24,article,brand__vientiane__guide,best-service-audience-location
+188,how to choose a landing page design agency in laos,long-tail,76.792,0.791,0.92,0.95,0.9,0.24,article,web__laos__guide,how-to-choose
+189,best graphic design agency for real estate companies in vientiane,long-tail,76.752,0.747,0.92,1,0.9,0.24,article,brand__vientiane__guide,best-service-audience-location
+190,best business automation agency for small businesses in laos,long-tail,76.742,0.789,0.92,0.95,0.9,0.24,article,ai__laos__guide,best-service-audience-location
+191,best business automation agency for hotels in laos,long-tail,76.74,0.789,0.92,0.95,0.9,0.24,article,ai__laos__guide,best-service-audience-location
+192,best business automation agency for restaurants in laos,long-tail,76.74,0.789,0.92,0.95,0.9,0.24,article,ai__laos__guide,best-service-audience-location
+193,business automation for smes in vientiane,long-tail,76.738,0.847,0.8,1,0.9,0.24,article,ai__vientiane__guide,service-audience-location
+194,local seo cost for smes in vientiane,long-tail,76.709,0.796,0.86,1,0.9,0.24,article,seo__vientiane__guide,cost-audience-location
+195,ai marketing cost for smes in vientiane,long-tail,76.703,0.812,0.84,1,0.9,0.24,article,ai__vientiane__guide,cost-audience-location
+196,best local seo agency for small businesses in laos,long-tail,76.698,0.787,0.92,0.95,0.9,0.24,article,seo__laos__guide,best-service-audience-location
+197,best social media management agency for real estate companies in laos,long-tail,76.694,0.787,0.92,0.95,0.9,0.24,article,social__laos__guide,best-service-audience-location
+198,best local seo agency for hotels in laos,long-tail,76.687,0.787,0.92,0.95,0.9,0.24,article,seo__laos__guide,best-service-audience-location
+199,best local seo agency for restaurants in laos,long-tail,76.687,0.787,0.92,0.95,0.9,0.24,article,seo__laos__guide,best-service-audience-location
+200,content marketing cost for smes in vientiane,long-tail,76.687,0.812,0.84,1,0.9,0.24,article,content__vientiane__guide,cost-audience-location
+201,how to choose a graphic design agency in laos,long-tail,76.683,0.786,0.92,0.95,0.9,0.24,article,brand__laos__guide,how-to-choose
+202,best ai marketing agency for real estate companies in laos,long-tail,76.648,0.785,0.92,0.95,0.9,0.24,article,ai__laos__guide,best-service-audience-location
+203,social media management cost for smes in vientiane,long-tail,76.647,0.81,0.84,1,0.9,0.24,article,social__vientiane__guide,cost-audience-location
+204,best content creation agency for small businesses in laos,long-tail,76.644,0.785,0.92,0.95,0.9,0.24,article,content__laos__guide,best-service-audience-location
+205,best content marketing agency for real estate companies in laos,long-tail,76.637,0.785,0.92,0.95,0.9,0.24,article,content__laos__guide,best-service-audience-location
+206,best content creation agency for hotels in laos,long-tail,76.623,0.784,0.92,0.95,0.9,0.24,article,content__laos__guide,best-service-audience-location
+207,best content creation agency for restaurants in laos,long-tail,76.623,0.784,0.92,0.95,0.9,0.24,article,content__laos__guide,best-service-audience-location
+208,content creation for smes in vientiane,long-tail,76.592,0.841,0.8,1,0.9,0.24,article,content__vientiane__guide,service-audience-location
+209,digital marketing cost for smes in vientiane,long-tail,76.591,0.808,0.84,1,0.9,0.24,article,digital-marketing__vientiane__guide,cost-audience-location
+210,best logo design agency for small businesses in vientiane,long-tail,76.576,0.741,0.92,1,0.9,0.24,article,brand__vientiane__guide,best-service-audience-location
+211,best digital marketing agency for real estate companies in laos,long-tail,76.569,0.782,0.92,0.95,0.9,0.24,article,digital-marketing__laos__guide,best-service-audience-location
+212,seo content cost for smes in vientiane,long-tail,76.567,0.807,0.84,1,0.9,0.24,article,content__vientiane__guide,cost-audience-location
+213,best wordpress website agency for small businesses in vientiane,long-tail,76.558,0.74,0.92,1,0.9,0.24,article,web__vientiane__guide,best-service-audience-location
+214,local seo checklist for businesses in vientiane,long-tail,76.558,0.79,0.86,1,0.9,0.24,article,seo__vientiane__guide,checklist
+215,best seo content agency for real estate companies in laos,long-tail,76.552,0.781,0.92,0.95,0.9,0.24,article,content__laos__guide,best-service-audience-location
+216,best web development agency for small businesses in laos,long-tail,76.519,0.78,0.92,0.95,0.9,0.24,article,web__laos__guide,best-service-audience-location
+217,seo for smes in laos,long-tail,76.508,0.863,0.82,0.95,0.9,0.24,article,seo__laos__guide,service-audience-location
+218,best marketing automation agency for real estate companies in laos,long-tail,76.496,0.779,0.92,0.95,0.9,0.24,article,ai__laos__guide,best-service-audience-location
+219,marketing automation cost for smes in vientiane,long-tail,76.49,0.804,0.84,1,0.9,0.24,article,ai__vientiane__guide,cost-audience-location
+220,what does social media marketing cost in vientiane,long-tail,76.486,0.804,0.84,1,0.9,0.24,article,social__vientiane__guide,what-cost
+221,best web development agency for hotels in laos,long-tail,76.473,0.778,0.92,0.95,0.9,0.24,article,web__laos__guide,best-service-audience-location
+222,best web development agency for restaurants in laos,long-tail,76.473,0.778,0.92,0.95,0.9,0.24,article,web__laos__guide,best-service-audience-location
+223,best ai automation agency for real estate companies in laos,long-tail,76.457,0.778,0.92,0.95,0.9,0.24,article,ai__laos__guide,best-service-audience-location
+224,best seo agency for small businesses in laos,long-tail,76.443,0.777,0.92,0.95,0.9,0.24,article,seo__laos__guide,best-service-audience-location
+225,how to choose a lead generation agency in vientiane,long-tail,76.441,0.736,0.92,1,0.9,0.24,article,leads__vientiane__guide,how-to-choose
+226,digital marketing checklist for businesses in vientiane,long-tail,76.44,0.802,0.84,1,0.9,0.24,article,digital-marketing__vientiane__guide,checklist
+227,ai automation cost for smes in vientiane,long-tail,76.434,0.802,0.84,1,0.9,0.24,article,ai__vientiane__guide,cost-audience-location
+228,ai marketing for smes in laos,long-tail,76.432,0.877,0.8,0.95,0.9,0.24,article,ai__laos__guide,service-audience-location
+229,how to choose a white label marketing agency in vientiane,long-tail,76.422,0.735,0.92,1,0.9,0.24,article,agency__vientiane__guide,how-to-choose
+230,content marketing for smes in laos,long-tail,76.413,0.876,0.8,0.95,0.9,0.24,article,content__laos__guide,service-audience-location
+231,best google business profile agency for small businesses in laos,long-tail,76.41,0.776,0.92,0.95,0.9,0.24,article,local__laos__guide,best-service-audience-location
+232,best web design agency for small businesses in laos,long-tail,76.407,0.776,0.92,0.95,0.9,0.24,article,web__laos__guide,best-service-audience-location
+233,google business profile for smes in vientiane,long-tail,76.404,0.817,0.82,1,0.9,0.24,article,local__vientiane__guide,service-audience-location
+234,web development for smes in vientiane,long-tail,76.404,0.834,0.8,1,0.9,0.24,article,web__vientiane__guide,service-audience-location
+235,best logo design agency for real estate companies in vientiane,long-tail,76.393,0.734,0.92,1,0.9,0.24,article,brand__vientiane__guide,best-service-audience-location
+236,social media marketing for smes in laos,long-tail,76.383,0.875,0.8,0.95,0.9,0.24,article,social__laos__guide,service-audience-location
+237,best business automation agency for real estate companies in laos,long-tail,76.381,0.775,0.92,0.95,0.9,0.24,article,ai__laos__guide,best-service-audience-location
+238,best wordpress website agency for real estate companies in vientiane,long-tail,76.378,0.733,0.92,1,0.9,0.24,article,web__vientiane__guide,best-service-audience-location
+239,best seo agency for hotels in laos,long-tail,76.366,0.774,0.92,0.95,0.9,0.24,article,seo__laos__guide,best-service-audience-location
+240,best seo agency for restaurants in laos,long-tail,76.366,0.774,0.92,0.95,0.9,0.24,article,seo__laos__guide,best-service-audience-location
+241,best google business profile agency for hotels in laos,long-tail,76.352,0.774,0.92,0.95,0.9,0.24,article,local__laos__guide,best-service-audience-location
+242,best google business profile agency for restaurants in laos,long-tail,76.352,0.774,0.92,0.95,0.9,0.24,article,local__laos__guide,best-service-audience-location
+243,best local seo agency for real estate companies in laos,long-tail,76.343,0.773,0.92,0.95,0.9,0.24,article,seo__laos__guide,best-service-audience-location
+244,best web design agency for hotels in laos,long-tail,76.337,0.773,0.92,0.95,0.9,0.24,article,web__laos__guide,best-service-audience-location
+245,best web design agency for restaurants in laos,long-tail,76.337,0.773,0.92,0.95,0.9,0.24,article,web__laos__guide,best-service-audience-location
+246,best facebook marketing agency for small businesses in laos,long-tail,76.33,0.773,0.92,0.95,0.9,0.24,article,social__laos__guide,best-service-audience-location
+247,business automation cost for smes in vientiane,long-tail,76.328,0.798,0.84,1,0.9,0.24,article,ai__vientiane__guide,cost-audience-location
+248,best logo design agency for hotels in vientiane,long-tail,76.324,0.731,0.92,1,0.9,0.24,article,brand__vientiane__guide,best-service-audience-location
+249,best logo design agency for restaurants in vientiane,long-tail,76.324,0.731,0.92,1,0.9,0.24,article,brand__vientiane__guide,best-service-audience-location
+250,best lead generation agency for smes in laos,long-tail,76.309,0.772,0.92,0.95,0.9,0.24,article,leads__laos__guide,best-service-audience-location
+251,best wordpress website agency for hotels in vientiane,long-tail,76.302,0.73,0.92,1,0.9,0.24,article,web__vientiane__guide,best-service-audience-location
+252,best wordpress website agency for restaurants in vientiane,long-tail,76.302,0.73,0.92,1,0.9,0.24,article,web__vientiane__guide,best-service-audience-location
+253,best content creation agency for real estate companies in laos,long-tail,76.297,0.772,0.92,0.95,0.9,0.24,article,content__laos__guide,best-service-audience-location
+254,best landing page design agency for small businesses in laos,long-tail,76.291,0.771,0.92,0.95,0.9,0.24,article,web__laos__guide,best-service-audience-location
+255,local seo for small businesses in vientiane,long-tail,76.289,0.78,0.86,1,0.9,0.24,article,seo__vientiane__guide,service-audience-location
+256,seo content for smes in laos,long-tail,76.263,0.87,0.8,0.95,0.9,0.24,article,content__laos__guide,service-audience-location
+257,best facebook marketing agency for hotels in laos,long-tail,76.245,0.77,0.92,0.95,0.9,0.24,article,social__laos__guide,best-service-audience-location
+258,best facebook marketing agency for restaurants in laos,long-tail,76.245,0.77,0.92,0.95,0.9,0.24,article,social__laos__guide,best-service-audience-location
+259,web design for smes in vientiane,long-tail,76.235,0.828,0.8,1,0.9,0.24,article,web__vientiane__guide,service-audience-location
+260,local seo for hotels in vientiane,long-tail,76.228,0.777,0.86,1,0.9,0.24,article,seo__vientiane__guide,service-audience-location
+261,digital marketing agency laos,three-keyword,72.903,0.861,0.92,0.95,0.76,0.42,location-service-page,digital-marketing__laos__hire,observed-serp-2026-12-27
+262,seo agency laos,three-keyword,72.606,0.849,0.92,0.95,0.76,0.42,location-service-page,seo__laos__hire,observed-serp-2026-12-27
+263,social media marketing agency vientiane,three-keyword,68.372,0.857,0.92,1,0.76,0.42,location-service-page,social__vientiane__hire,service-x-role-x-location
+264,ai marketing agency vientiane,three-keyword,68.312,0.854,0.92,1,0.76,0.42,location-service-page,ai__vientiane__hire,service-x-role-x-location
+265,content marketing agency vientiane,three-keyword,68.295,0.854,0.92,1,0.76,0.42,location-service-page,content__vientiane__hire,service-x-role-x-location
+266,digital marketing agency vientiane,three-keyword,68.189,0.849,0.92,1,0.76,0.42,location-service-page,digital-marketing__vientiane__hire,service-x-role-x-location
+267,seo content agency vientiane,three-keyword,68.162,0.848,0.92,1,0.76,0.42,location-service-page,content__vientiane__hire,service-x-role-x-location
+268,marketing automation agency vientiane,three-keyword,68.076,0.844,0.92,1,0.76,0.42,location-service-page,ai__vientiane__hire,service-x-role-x-location
+269,social media management agency vientiane,three-keyword,68.058,0.843,0.92,1,0.76,0.42,location-service-page,social__vientiane__hire,service-x-role-x-location
+270,ai automation agency vientiane,three-keyword,68.015,0.842,0.92,1,0.76,0.42,location-service-page,ai__vientiane__hire,service-x-role-x-location
+271,business automation agency vientiane,three-keyword,67.897,0.836,0.92,1,0.76,0.42,location-service-page,ai__vientiane__hire,service-x-role-x-location
+272,ai marketing services vientiane,three-keyword,67.86,0.868,0.88,1,0.76,0.42,location-service-page,ai__vientiane__hire,service-x-role-x-location
+273,social media marketing services vientiane,three-keyword,67.856,0.868,0.88,1,0.76,0.42,location-service-page,social__vientiane__hire,service-x-role-x-location
+274,content marketing services vientiane,three-keyword,67.843,0.867,0.88,1,0.76,0.42,location-service-page,content__vientiane__hire,service-x-role-x-location
+275,local seo agency vientiane,three-keyword,67.839,0.834,0.92,1,0.76,0.42,location-service-page,seo__vientiane__hire,service-x-role-x-location
+276,seo agency vientiane,three-keyword,67.822,0.833,0.92,1,0.76,0.42,location-service-page,seo__vientiane__hire,service-x-role-x-location
+277,content creation agency vientiane,three-keyword,67.767,0.831,0.92,1,0.76,0.42,location-service-page,content__vientiane__hire,service-x-role-x-location
+278,digital marketing services vientiane,three-keyword,67.737,0.863,0.88,1,0.76,0.42,location-service-page,digital-marketing__vientiane__hire,service-x-role-x-location
+279,seo content services vientiane,three-keyword,67.71,0.862,0.88,1,0.76,0.42,location-service-page,content__vientiane__hire,service-x-role-x-location
+280,social media marketing agency laos,three-keyword,67.631,0.867,0.92,0.95,0.76,0.42,location-service-page,social__laos__hire,service-x-role-x-location
+281,ai marketing agency laos,three-keyword,67.626,0.866,0.92,0.95,0.76,0.42,location-service-page,ai__laos__hire,service-x-role-x-location
+282,marketing automation services vientiane,three-keyword,67.624,0.858,0.88,1,0.76,0.42,location-service-page,ai__vientiane__hire,service-x-role-x-location
+283,content marketing agency laos,three-keyword,67.609,0.866,0.92,0.95,0.76,0.42,location-service-page,content__laos__hire,service-x-role-x-location
+284,web development agency vientiane,three-keyword,67.601,0.824,0.92,1,0.76,0.42,location-service-page,web__vientiane__hire,service-x-role-x-location
+285,ai automation services vientiane,three-keyword,67.563,0.855,0.88,1,0.76,0.42,location-service-page,ai__vientiane__hire,service-x-role-x-location
+286,social media management services vientiane,three-keyword,67.542,0.854,0.88,1,0.76,0.42,location-service-page,social__vientiane__hire,service-x-role-x-location
+287,seo content agency laos,three-keyword,67.476,0.86,0.92,0.95,0.76,0.42,location-service-page,content__laos__hire,service-x-role-x-location
+288,seo services vientiane,three-keyword,67.476,0.851,0.88,1,0.76,0.42,location-service-page,seo__vientiane__hire,service-x-role-x-location
+289,web design agency vientiane,three-keyword,67.451,0.817,0.92,1,0.76,0.42,location-service-page,web__vientiane__hire,service-x-role-x-location
+290,business automation services vientiane,three-keyword,67.445,0.85,0.88,1,0.76,0.42,location-service-page,ai__vientiane__hire,service-x-role-x-location
+291,marketing automation agency laos,three-keyword,67.39,0.856,0.92,0.95,0.76,0.42,location-service-page,ai__laos__hire,service-x-role-x-location
+292,local seo services vientiane,three-keyword,67.387,0.848,0.88,1,0.76,0.42,location-service-page,seo__vientiane__hire,service-x-role-x-location
+293,facebook marketing agency vientiane,three-keyword,67.349,0.813,0.92,1,0.76,0.42,location-service-page,social__vientiane__hire,service-x-role-x-location
+294,ai automation agency laos,three-keyword,67.329,0.853,0.92,0.95,0.76,0.42,location-service-page,ai__laos__hire,service-x-role-x-location
+295,social media management agency laos,three-keyword,67.317,0.853,0.92,0.95,0.76,0.42,location-service-page,social__laos__hire,service-x-role-x-location
+296,content creation services vientiane,three-keyword,67.315,0.845,0.88,1,0.76,0.42,location-service-page,content__vientiane__hire,service-x-role-x-location
+297,google business profile agency vientiane,three-keyword,67.265,0.809,0.92,1,0.76,0.42,location-service-page,local__vientiane__hire,service-x-role-x-location
+298,business automation agency laos,three-keyword,67.211,0.848,0.92,0.95,0.76,0.42,location-service-page,ai__laos__hire,service-x-role-x-location
+299,ai marketing services laos,three-keyword,67.174,0.88,0.88,0.95,0.76,0.42,location-service-page,ai__laos__hire,service-x-role-x-location
+300,ai marketing pricing vientiane,three-keyword,67.171,0.872,0.84,1,0.76,0.42,location-service-page,ai__vientiane__hire,service-x-role-x-location
+301,content marketing services laos,three-keyword,67.157,0.879,0.88,0.95,0.76,0.42,location-service-page,content__laos__hire,service-x-role-x-location
+302,content marketing pricing vientiane,three-keyword,67.154,0.871,0.84,1,0.76,0.42,location-service-page,content__vientiane__hire,service-x-role-x-location
+303,local seo agency laos,three-keyword,67.152,0.846,0.92,0.95,0.76,0.42,location-service-page,seo__laos__hire,service-x-role-x-location
+304,social media marketing pricing vientiane,three-keyword,67.151,0.871,0.84,1,0.76,0.42,location-service-page,social__vientiane__hire,service-x-role-x-location
+305,web development services vientiane,three-keyword,67.149,0.837,0.88,1,0.76,0.42,location-service-page,web__vientiane__hire,service-x-role-x-location
+306,landing page design agency vientiane,three-keyword,67.118,0.803,0.92,1,0.76,0.42,location-service-page,web__vientiane__hire,service-x-role-x-location
+307,social media marketing services laos,three-keyword,67.115,0.878,0.88,0.95,0.76,0.42,location-service-page,social__laos__hire,service-x-role-x-location
+308,local seo pricing vientiane,three-keyword,67.082,0.851,0.86,1,0.76,0.42,location-service-page,seo__vientiane__hire,service-x-role-x-location
+309,content creation agency laos,three-keyword,67.081,0.843,0.92,0.95,0.76,0.42,location-service-page,content__laos__hire,service-x-role-x-location
+310,graphic design agency vientiane,three-keyword,67.066,0.8,0.92,1,0.76,0.42,location-service-page,brand__vientiane__hire,service-x-role-x-location
+311,digital marketing services laos,three-keyword,67.05,0.875,0.88,0.95,0.76,0.42,location-service-page,digital-marketing__laos__hire,service-x-role-x-location
+312,digital marketing pricing vientiane,three-keyword,67.047,0.866,0.84,1,0.76,0.42,location-service-page,digital-marketing__vientiane__hire,service-x-role-x-location
+313,seo content services laos,three-keyword,67.024,0.874,0.88,0.95,0.76,0.42,location-service-page,content__laos__hire,service-x-role-x-location
+314,seo content pricing vientiane,three-keyword,67.021,0.865,0.84,1,0.76,0.42,location-service-page,content__vientiane__hire,service-x-role-x-location
+315,web design services vientiane,three-keyword,66.999,0.831,0.88,1,0.76,0.42,location-service-page,web__vientiane__hire,service-x-role-x-location
+316,marketing automation services laos,three-keyword,66.938,0.87,0.88,0.95,0.76,0.42,location-service-page,ai__laos__hire,service-x-role-x-location
+317,marketing automation pricing vientiane,three-keyword,66.935,0.861,0.84,1,0.76,0.42,location-service-page,ai__vientiane__hire,service-x-role-x-location
+318,social media marketing packages vientiane,three-keyword,66.92,0.861,0.84,1,0.76,0.42,location-service-page,social__vientiane__hire,service-x-role-x-location
+319,web development agency laos,three-keyword,66.915,0.836,0.92,0.95,0.76,0.42,location-service-page,web__laos__hire,service-x-role-x-location
+320,facebook marketing services vientiane,three-keyword,66.897,0.826,0.88,1,0.76,0.42,location-service-page,social__vientiane__hire,service-x-role-x-location
+321,ai marketing packages vientiane,three-keyword,66.882,0.859,0.84,1,0.76,0.42,location-service-page,ai__vientiane__hire,service-x-role-x-location
+322,seo services laos,three-keyword,66.881,0.867,0.88,0.95,0.76,0.42,location-service-page,seo__laos__hire,service-x-role-x-location
+323,ai automation services laos,three-keyword,66.877,0.867,0.88,0.95,0.76,0.42,location-service-page,ai__laos__hire,service-x-role-x-location
+324,ai automation pricing vientiane,three-keyword,66.874,0.859,0.84,1,0.76,0.42,location-service-page,ai__vientiane__hire,service-x-role-x-location
+325,content marketing packages vientiane,three-keyword,66.865,0.858,0.84,1,0.76,0.42,location-service-page,content__vientiane__hire,service-x-role-x-location
+326,social media management pricing vientiane,three-keyword,66.837,0.857,0.84,1,0.76,0.42,location-service-page,social__vientiane__hire,service-x-role-x-location
+327,seo pricing vientiane,three-keyword,66.813,0.856,0.84,1,0.76,0.42,location-service-page,seo__vientiane__hire,service-x-role-x-location
+328,social media management services laos,three-keyword,66.801,0.864,0.88,0.95,0.76,0.42,location-service-page,social__laos__hire,service-x-role-x-location
+329,local seo packages vientiane,three-keyword,66.793,0.839,0.86,1,0.76,0.42,location-service-page,seo__vientiane__hire,service-x-role-x-location
+330,web design agency laos,three-keyword,66.765,0.829,0.92,0.95,0.76,0.42,location-service-page,web__laos__hire,service-x-role-x-location
+331,business automation services laos,three-keyword,66.759,0.862,0.88,0.95,0.76,0.42,location-service-page,ai__laos__hire,service-x-role-x-location
+332,digital marketing packages vientiane,three-keyword,66.758,0.854,0.84,1,0.76,0.42,location-service-page,digital-marketing__vientiane__hire,service-x-role-x-location
+333,business automation pricing vientiane,three-keyword,66.756,0.854,0.84,1,0.76,0.42,location-service-page,ai__vientiane__hire,service-x-role-x-location
+334,google business profile services vientiane,three-keyword,66.749,0.82,0.88,1,0.76,0.42,location-service-page,local__vientiane__hire,service-x-role-x-location
+335,seo content packages vientiane,three-keyword,66.732,0.853,0.84,1,0.76,0.42,location-service-page,content__vientiane__hire,service-x-role-x-location
+336,social media marketing company vientiane,three-keyword,66.719,0.852,0.84,1,0.76,0.42,location-service-page,social__vientiane__hire,service-x-role-x-location
+337,local seo services laos,three-keyword,66.7,0.86,0.88,0.95,0.76,0.42,location-service-page,seo__laos__hire,service-x-role-x-location
+338,facebook marketing agency laos,three-keyword,66.663,0.825,0.92,0.95,0.76,0.42,location-service-page,social__laos__hire,service-x-role-x-location
+339,marketing automation packages vientiane,three-keyword,66.646,0.849,0.84,1,0.76,0.42,location-service-page,ai__vientiane__hire,service-x-role-x-location
+340,ai marketing company vientiane,three-keyword,66.63,0.848,0.84,1,0.76,0.42,location-service-page,ai__vientiane__hire,service-x-role-x-location
+341,content creation services laos,three-keyword,66.629,0.856,0.88,0.95,0.76,0.42,location-service-page,content__laos__hire,service-x-role-x-location
+342,content creation pricing vientiane,three-keyword,66.626,0.848,0.84,1,0.76,0.42,location-service-page,content__vientiane__hire,service-x-role-x-location
+343,graphic design services vientiane,three-keyword,66.614,0.814,0.88,1,0.76,0.42,location-service-page,brand__vientiane__hire,service-x-role-x-location
+344,content marketing company vientiane,three-keyword,66.613,0.847,0.84,1,0.76,0.42,location-service-page,content__vientiane__hire,service-x-role-x-location
+345,social media management packages vientiane,three-keyword,66.606,0.847,0.84,1,0.76,0.42,location-service-page,social__vientiane__hire,service-x-role-x-location
+346,landing page design services vientiane,three-keyword,66.602,0.814,0.88,1,0.76,0.42,location-service-page,web__vientiane__hire,service-x-role-x-location
+347,ai automation packages vientiane,three-keyword,66.585,0.846,0.84,1,0.76,0.42,location-service-page,ai__vientiane__hire,service-x-role-x-location
+348,local seo company vientiane,three-keyword,66.541,0.828,0.86,1,0.76,0.42,location-service-page,seo__vientiane__hire,service-x-role-x-location
+349,google business profile agency laos,three-keyword,66.523,0.819,0.92,0.95,0.76,0.42,location-service-page,local__laos__hire,service-x-role-x-location
+350,logo design agency vientiane,three-keyword,66.509,0.776,0.92,1,0.76,0.42,location-service-page,brand__vientiane__hire,service-x-role-x-location
+351,digital marketing company vientiane,three-keyword,66.506,0.843,0.84,1,0.76,0.42,location-service-page,digital-marketing__vientiane__hire,service-x-role-x-location
+352,wordpress website agency vientiane,three-keyword,66.486,0.775,0.92,1,0.76,0.42,location-service-page,web__vientiane__hire,service-x-role-x-location
+353,ai marketing pricing laos,three-keyword,66.484,0.884,0.84,0.95,0.76,0.42,location-service-page,ai__laos__hire,service-x-role-x-location
+354,seo content company vientiane,three-keyword,66.48,0.842,0.84,1,0.76,0.42,location-service-page,content__vientiane__hire,service-x-role-x-location
+355,content marketing pricing laos,three-keyword,66.468,0.883,0.84,0.95,0.76,0.42,location-service-page,content__laos__hire,service-x-role-x-location
+356,business automation packages vientiane,three-keyword,66.467,0.841,0.84,1,0.76,0.42,location-service-page,ai__vientiane__hire,service-x-role-x-location
+357,web development services laos,three-keyword,66.463,0.849,0.88,0.95,0.76,0.42,location-service-page,web__laos__hire,service-x-role-x-location
+358,web development pricing vientiane,three-keyword,66.46,0.841,0.84,1,0.76,0.42,location-service-page,web__vientiane__hire,service-x-role-x-location
+359,seo packages vientiane,three-keyword,66.428,0.839,0.84,1,0.76,0.42,location-service-page,seo__vientiane__hire,service-x-role-x-location
+360,social media marketing pricing laos,three-keyword,66.41,0.88,0.84,0.95,0.76,0.42,location-service-page,social__laos__hire,service-x-role-x-location
+361,social media management company vientiane,three-keyword,66.404,0.838,0.84,1,0.76,0.42,location-service-page,social__vientiane__hire,service-x-role-x-location
+362,local seo pricing laos,three-keyword,66.396,0.863,0.86,0.95,0.76,0.42,location-service-page,seo__laos__hire,service-x-role-x-location
+363,marketing automation company vientiane,three-keyword,66.394,0.838,0.84,1,0.76,0.42,location-service-page,ai__vientiane__hire,service-x-role-x-location
+364,graphic design agency laos,three-keyword,66.38,0.812,0.92,0.95,0.76,0.42,location-service-page,brand__laos__hire,service-x-role-x-location
+365,landing page design agency laos,three-keyword,66.377,0.812,0.92,0.95,0.76,0.42,location-service-page,web__laos__hire,service-x-role-x-location
+366,digital marketing pricing laos,three-keyword,66.361,0.878,0.84,0.95,0.76,0.42,location-service-page,digital-marketing__laos__hire,service-x-role-x-location
+367,content creation packages vientiane,three-keyword,66.337,0.835,0.84,1,0.76,0.42,location-service-page,content__vientiane__hire,service-x-role-x-location
+368,seo content pricing laos,three-keyword,66.335,0.877,0.84,0.95,0.76,0.42,location-service-page,content__laos__hire,service-x-role-x-location
+369,ai automation company vientiane,three-keyword,66.333,0.835,0.84,1,0.76,0.42,location-service-page,ai__vientiane__hire,service-x-role-x-location
+370,web design services laos,three-keyword,66.313,0.843,0.88,0.95,0.76,0.42,location-service-page,web__laos__hire,service-x-role-x-location
+371,web design pricing vientiane,three-keyword,66.31,0.834,0.84,1,0.76,0.42,location-service-page,web__vientiane__hire,service-x-role-x-location
+372,marketing automation pricing laos,three-keyword,66.249,0.873,0.84,0.95,0.76,0.42,location-service-page,ai__laos__hire,service-x-role-x-location
+373,seo pricing laos,three-keyword,66.218,0.872,0.84,0.95,0.76,0.42,location-service-page,seo__laos__hire,service-x-role-x-location
+374,business automation company vientiane,three-keyword,66.215,0.83,0.84,1,0.76,0.42,location-service-page,ai__vientiane__hire,service-x-role-x-location
+375,facebook marketing services laos,three-keyword,66.211,0.838,0.88,0.95,0.76,0.42,location-service-page,social__laos__hire,service-x-role-x-location
+376,facebook marketing pricing vientiane,three-keyword,66.208,0.83,0.84,1,0.76,0.42,location-service-page,social__vientiane__hire,service-x-role-x-location
+377,ai marketing packages laos,three-keyword,66.195,0.871,0.84,0.95,0.76,0.42,location-service-page,ai__laos__hire,service-x-role-x-location
+378,ai automation pricing laos,three-keyword,66.187,0.871,0.84,0.95,0.76,0.42,location-service-page,ai__laos__hire,service-x-role-x-location
+379,content marketing packages laos,three-keyword,66.179,0.87,0.84,0.95,0.76,0.42,location-service-page,content__laos__hire,service-x-role-x-location
+380,social media marketing packages laos,three-keyword,66.179,0.87,0.84,0.95,0.76,0.42,location-service-page,social__laos__hire,service-x-role-x-location
+381,web development packages vientiane,three-keyword,66.171,0.828,0.84,1,0.76,0.42,location-service-page,web__vientiane__hire,service-x-role-x-location
+382,local seo packages laos,three-keyword,66.107,0.85,0.86,0.95,0.76,0.42,location-service-page,seo__laos__hire,service-x-role-x-location
+383,social media management pricing laos,three-keyword,66.096,0.867,0.84,0.95,0.76,0.42,location-service-page,social__laos__hire,service-x-role-x-location
+384,seo company vientiane,three-keyword,66.092,0.825,0.84,1,0.76,0.42,location-service-page,seo__vientiane__hire,service-x-role-x-location
+385,content creation company vientiane,three-keyword,66.085,0.825,0.84,1,0.76,0.42,location-service-page,content__vientiane__hire,service-x-role-x-location
+386,digital marketing packages laos,three-keyword,66.072,0.866,0.84,0.95,0.76,0.42,location-service-page,digital-marketing__laos__hire,service-x-role-x-location
+387,business automation pricing laos,three-keyword,66.07,0.866,0.84,0.95,0.76,0.42,location-service-page,ai__laos__hire,service-x-role-x-location
+388,logo design services vientiane,three-keyword,66.057,0.79,0.88,1,0.76,0.42,location-service-page,brand__vientiane__hire,service-x-role-x-location
+389,seo content packages laos,three-keyword,66.046,0.865,0.84,0.95,0.76,0.42,location-service-page,content__laos__hire,service-x-role-x-location
+390,google business profile pricing vientiane,three-keyword,66.044,0.823,0.84,1,0.76,0.42,location-service-page,local__vientiane__hire,service-x-role-x-location
+391,wordpress website services vientiane,three-keyword,66.034,0.789,0.88,1,0.76,0.42,location-service-page,web__vientiane__hire,service-x-role-x-location
+392,web design packages vientiane,three-keyword,66.021,0.822,0.84,1,0.76,0.42,location-service-page,web__vientiane__hire,service-x-role-x-location
+393,google business profile services laos,three-keyword,66.008,0.83,0.88,0.95,0.76,0.42,location-service-page,local__laos__hire,service-x-role-x-location
+394,social media marketing company laos,three-keyword,65.977,0.862,0.84,0.95,0.76,0.42,location-service-page,social__laos__hire,service-x-role-x-location
+395,marketing automation packages laos,three-keyword,65.96,0.861,0.84,0.95,0.76,0.42,location-service-page,ai__laos__hire,service-x-role-x-location
+396,ai marketing company laos,three-keyword,65.943,0.86,0.84,0.95,0.76,0.42,location-service-page,ai__laos__hire,service-x-role-x-location
+397,content creation pricing laos,three-keyword,65.94,0.86,0.84,0.95,0.76,0.42,location-service-page,content__laos__hire,service-x-role-x-location
+398,graphic design services laos,three-keyword,65.928,0.826,0.88,0.95,0.76,0.42,location-service-page,brand__laos__hire,service-x-role-x-location
+399,content marketing company laos,three-keyword,65.927,0.859,0.84,0.95,0.76,0.42,location-service-page,content__laos__hire,service-x-role-x-location
+400,graphic design pricing vientiane,three-keyword,65.925,0.818,0.84,1,0.76,0.42,location-service-page,brand__vientiane__hire,service-x-role-x-location
+401,facebook marketing packages vientiane,three-keyword,65.919,0.817,0.84,1,0.76,0.42,location-service-page,social__vientiane__hire,service-x-role-x-location
+402,web development company vientiane,three-keyword,65.919,0.817,0.84,1,0.76,0.42,location-service-page,web__vientiane__hire,service-x-role-x-location
+403,ai automation packages laos,three-keyword,65.898,0.858,0.84,0.95,0.76,0.42,location-service-page,ai__laos__hire,service-x-role-x-location
+404,landing page design pricing vientiane,three-keyword,65.897,0.816,0.84,1,0.76,0.42,location-service-page,web__vientiane__hire,service-x-role-x-location
+405,lead generation agency vientiane,three-keyword,65.872,0.749,0.92,1,0.76,0.42,location-service-page,leads__vientiane__hire,service-x-role-x-location
+406,social media management packages laos,three-keyword,65.865,0.857,0.84,0.95,0.76,0.42,location-service-page,social__laos__hire,service-x-role-x-location
+407,landing page design services laos,three-keyword,65.861,0.823,0.88,0.95,0.76,0.42,location-service-page,web__laos__hire,service-x-role-x-location
+408,local seo company laos,three-keyword,65.855,0.84,0.86,0.95,0.76,0.42,location-service-page,seo__laos__hire,service-x-role-x-location
+409,seo packages laos,three-keyword,65.833,0.855,0.84,0.95,0.76,0.42,location-service-page,seo__laos__hire,service-x-role-x-location
+410,logo design agency laos,three-keyword,65.823,0.788,0.92,0.95,0.76,0.42,location-service-page,brand__laos__hire,service-x-role-x-location
+411,digital marketing company laos,three-keyword,65.82,0.855,0.84,0.95,0.76,0.42,location-service-page,digital-marketing__laos__hire,service-x-role-x-location
+412,google business profile packages vientiane,three-keyword,65.813,0.813,0.84,1,0.76,0.42,location-service-page,local__vientiane__hire,service-x-role-x-location
+413,wordpress website agency laos,three-keyword,65.8,0.787,0.92,0.95,0.76,0.42,location-service-page,web__laos__hire,service-x-role-x-location
+414,seo content company laos,three-keyword,65.794,0.854,0.84,0.95,0.76,0.42,location-service-page,content__laos__hire,service-x-role-x-location
+415,white label marketing agency vientiane,three-keyword,65.79,0.745,0.92,1,0.76,0.42,location-service-page,agency__vientiane__hire,service-x-role-x-location
+416,business automation packages laos,three-keyword,65.781,0.853,0.84,0.95,0.76,0.42,location-service-page,ai__laos__hire,service-x-role-x-location
+417,web development pricing laos,three-keyword,65.774,0.853,0.84,0.95,0.76,0.42,location-service-page,web__laos__hire,service-x-role-x-location
+418,web design company vientiane,three-keyword,65.769,0.811,0.84,1,0.76,0.42,location-service-page,web__vientiane__hire,service-x-role-x-location
+419,ai marketing agency southeast asia,three-keyword,62.79,0.85,0.92,0.66,0.76,0.5,location-service-page,ai__southeast-asia__hire,observed-serp-2026-12-27
+420,digital marketing thailand sme,three-keyword,62.671,0.828,0.84,0.76,0.76,0.5,location-service-page,digital-marketing__thailand__hire,observed-serp-2026-12-27
+421,digital marketing vientiane,two-keyword,61.633,0.873,0.84,1,0.58,0.58,location-service-page,digital-marketing__vientiane__hire,observed-serp-2026-12-27
+422,seo vientiane,two-keyword,61.008,0.862,0.82,1,0.58,0.58,location-service-page,seo__vientiane__hire,observed-serp-2026-12-27
+423,local seo vientiane,two-keyword,56.995,0.853,0.86,1,0.58,0.58,location-service-page,seo__vientiane__hire,service-x-location
+424,digital marketing laos,two-keyword,56.542,0.889,0.84,0.95,0.58,0.58,location-service-page,digital-marketing__laos__hire,site-meta
+425,ai marketing vientiane,two-keyword,56.533,0.88,0.8,1,0.58,0.58,location-service-page,ai__vientiane__hire,service-x-location
+426,vientiane seo,two-keyword,56.489,0.862,0.82,1,0.58,0.58,location-service-page,seo__vientiane__hire,site-meta
+427,local seo laos,two-keyword,56.469,0.869,0.86,0.95,0.58,0.58,location-service-page,seo__laos__hire,service-x-location
+428,seo laos,two-keyword,56.125,0.885,0.82,0.95,0.58,0.58,location-service-page,seo__laos__hire,site-meta
+429,social media management vientiane,two-keyword,56.118,0.86,0.8,1,0.58,0.58,location-service-page,social__vientiane__hire,service-x-location
+430,ai marketing laos,two-keyword,56.006,0.896,0.8,0.95,0.58,0.58,location-service-page,ai__laos__hire,service-x-location
+431,seo content vientiane,two-keyword,55.675,0.872,0.76,1,0.58,0.58,location-service-page,content__vientiane__hire,service-x-location
+432,google business profile vientiane,two-keyword,55.581,0.817,0.82,1,0.58,0.58,location-service-page,local__vientiane__hire,service-x-location
+433,social media management laos,two-keyword,55.511,0.872,0.8,0.95,0.58,0.58,location-service-page,social__laos__hire,site-meta
+434,ai automation vientiane,two-keyword,55.501,0.863,0.76,1,0.58,0.58,location-service-page,ai__vientiane__hire,service-x-location
+435,web development vientiane,two-keyword,55.353,0.839,0.78,1,0.58,0.58,location-service-page,web__vientiane__hire,service-x-location
+436,marketing automation vientiane,two-keyword,55.233,0.867,0.74,1,0.58,0.58,location-service-page,ai__vientiane__hire,service-x-location
+437,content marketing vientiane,two-keyword,55.151,0.879,0.72,1,0.58,0.58,location-service-page,content__vientiane__hire,service-x-location
+438,seo content laos,two-keyword,55.148,0.888,0.76,0.95,0.58,0.58,location-service-page,content__laos__hire,service-x-location
+439,social media marketing vientiane,two-keyword,55.104,0.877,0.72,1,0.58,0.58,location-service-page,social__vientiane__hire,service-x-location
+440,business automation vientiane,two-keyword,55.021,0.856,0.74,1,0.58,0.58,location-service-page,ai__vientiane__hire,service-x-location
+441,ai automation laos,two-keyword,54.974,0.879,0.76,0.95,0.58,0.58,location-service-page,ai__laos__hire,service-x-location
+442,google business profile laos,two-keyword,54.973,0.829,0.82,0.95,0.58,0.58,location-service-page,local__laos__hire,service-x-location
+443,content creation vientiane,two-keyword,54.868,0.849,0.74,1,0.58,0.58,location-service-page,content__vientiane__hire,service-x-location
+444,web design vientiane,two-keyword,54.835,0.831,0.76,1,0.58,0.58,location-service-page,web__vientiane__hire,service-x-location
+445,web development laos,two-keyword,54.826,0.855,0.78,0.95,0.58,0.58,location-service-page,web__laos__hire,site-meta
+446,marketing automation laos,two-keyword,54.706,0.883,0.74,0.95,0.58,0.58,location-service-page,ai__laos__hire,service-x-location
+447,content marketing laos,two-keyword,54.624,0.895,0.72,0.95,0.58,0.58,location-service-page,content__laos__hire,service-x-location
+448,social media marketing laos,two-keyword,54.496,0.889,0.72,0.95,0.58,0.58,location-service-page,social__laos__hire,service-x-location
+449,business automation laos,two-keyword,54.495,0.872,0.74,0.95,0.58,0.58,location-service-page,ai__laos__hire,service-x-location
+450,facebook marketing vientiane,two-keyword,54.374,0.825,0.74,1,0.58,0.58,location-service-page,social__vientiane__hire,service-x-location
+451,content creation laos,two-keyword,54.341,0.865,0.74,0.95,0.58,0.58,location-service-page,content__laos__hire,site-meta
+452,web design laos,two-keyword,54.309,0.847,0.76,0.95,0.58,0.58,location-service-page,web__laos__hire,service-x-location
+453,facebook marketing laos,two-keyword,53.848,0.841,0.74,0.95,0.58,0.58,location-service-page,social__laos__hire,service-x-location
+454,landing page design vientiane,two-keyword,53.716,0.809,0.72,1,0.58,0.58,location-service-page,web__vientiane__hire,service-x-location
+455,wordpress website vientiane,two-keyword,53.355,0.775,0.74,1,0.58,0.58,location-service-page,web__vientiane__hire,service-x-location
+456,lead generation vientiane,two-keyword,53.311,0.739,0.78,1,0.58,0.58,location-service-page,leads__vientiane__hire,service-x-location
+457,landing page design laos,two-keyword,53.108,0.821,0.72,0.95,0.58,0.58,location-service-page,web__laos__hire,service-x-location
+458,graphic design vientiane,two-keyword,53.019,0.808,0.68,1,0.58,0.58,location-service-page,brand__vientiane__hire,service-x-location
+459,white label marketing vientiane,two-keyword,52.927,0.737,0.76,1,0.58,0.58,location-service-page,agency__vientiane__hire,service-x-location
+460,wordpress website laos,two-keyword,52.829,0.791,0.74,0.95,0.58,0.58,location-service-page,web__laos__hire,service-x-location
+461,lead generation laos,two-keyword,52.785,0.755,0.78,0.95,0.58,0.58,location-service-page,leads__laos__hire,service-x-location
+462,logo design vientiane,two-keyword,52.702,0.776,0.7,1,0.58,0.58,location-service-page,brand__vientiane__hire,service-x-location
+463,graphic design laos,two-keyword,52.492,0.824,0.68,0.95,0.58,0.58,location-service-page,brand__laos__hire,service-x-location
+464,white label marketing laos,two-keyword,52.32,0.749,0.76,0.95,0.58,0.58,location-service-page,agency__laos__hire,service-x-location
+465,logo design laos,two-keyword,52.175,0.792,0.7,0.95,0.58,0.58,location-service-page,brand__laos__hire,service-x-location
+466,digital marketing thailand,two-keyword,47.548,0.857,0.84,0.76,0.58,0.7,location-service-page,digital-marketing__thailand__hire,service-x-location
+467,local seo thailand,two-keyword,47.483,0.837,0.86,0.76,0.58,0.7,location-service-page,seo__thailand__hire,service-x-location
+468,ai marketing thailand,two-keyword,47.065,0.864,0.8,0.76,0.58,0.7,location-service-page,ai__thailand__hire,service-x-location
+469,local seo luang prabang,two-keyword,46.888,0.705,0.86,0.88,0.58,0.7,location-service-page,seo__luang-prabang__hire,service-x-location
+470,seo thailand,two-keyword,46.876,0.837,0.82,0.76,0.58,0.7,location-service-page,seo__thailand__hire,service-x-location
+471,digital marketing luang prabang,two-keyword,46.86,0.72,0.84,0.88,0.58,0.7,location-service-page,digital-marketing__luang-prabang__hire,service-x-location
+472,social media management thailand,two-keyword,46.765,0.848,0.8,0.76,0.58,0.7,location-service-page,social__thailand__hire,service-x-location
+473,social media management luang prabang,two-keyword,46.617,0.74,0.8,0.88,0.58,0.7,location-service-page,social__luang-prabang__hire,service-x-location
+474,ai marketing luang prabang,two-keyword,46.344,0.725,0.8,0.88,0.58,0.7,location-service-page,ai__luang-prabang__hire,service-x-location
+475,google business profile luang prabang,two-keyword,46.291,0.706,0.82,0.88,0.58,0.7,location-service-page,local__luang-prabang__hire,service-x-location
+476,seo content thailand,two-keyword,46.29,0.856,0.76,0.76,0.58,0.7,location-service-page,content__thailand__hire,service-x-location
+477,google business profile thailand,two-keyword,46.28,0.805,0.82,0.76,0.58,0.7,location-service-page,local__thailand__hire,service-x-location
+478,local seo southeast asia,two-keyword,46.142,0.848,0.86,0.66,0.58,0.7,location-service-page,seo__southeast-asia__hire,service-x-location
+479,ai automation thailand,two-keyword,46.133,0.847,0.76,0.76,0.58,0.7,location-service-page,ai__thailand__hire,service-x-location
+480,digital marketing southeast asia,two-keyword,46.114,0.863,0.84,0.66,0.58,0.7,location-service-page,digital-marketing__southeast-asia__hire,service-x-location
+481,web development thailand,two-keyword,45.999,0.823,0.78,0.76,0.58,0.7,location-service-page,web__thailand__hire,service-x-location
+482,marketing automation thailand,two-keyword,45.891,0.851,0.74,0.76,0.58,0.7,location-service-page,ai__thailand__hire,service-x-location
+483,social media marketing thailand,two-keyword,45.849,0.865,0.72,0.76,0.58,0.7,location-service-page,social__thailand__hire,service-x-location
+484,content marketing thailand,two-keyword,45.817,0.863,0.72,0.76,0.58,0.7,location-service-page,content__thailand__hire,service-x-location
+485,digital marketing bangkok,two-keyword,45.752,0.776,0.84,0.74,0.58,0.7,location-service-page,digital-marketing__bangkok__hire,service-x-location
+486,business automation thailand,two-keyword,45.7,0.84,0.74,0.76,0.58,0.7,location-service-page,ai__thailand__hire,service-x-location
+487,local seo bangkok,two-keyword,45.687,0.756,0.86,0.74,0.58,0.7,location-service-page,seo__bangkok__hire,service-x-location
+488,social media marketing luang prabang,two-keyword,45.639,0.754,0.72,0.88,0.58,0.7,location-service-page,social__luang-prabang__hire,service-x-location
+489,seo content luang prabang,two-keyword,45.609,0.719,0.76,0.88,0.58,0.7,location-service-page,content__luang-prabang__hire,service-x-location
+490,ai marketing southeast asia,two-keyword,45.598,0.868,0.8,0.66,0.58,0.7,location-service-page,ai__southeast-asia__hire,service-x-location
+491,seo southeast asia,two-keyword,45.597,0.851,0.82,0.66,0.58,0.7,location-service-page,seo__southeast-asia__hire,service-x-location
+492,content creation thailand,two-keyword,45.561,0.833,0.74,0.76,0.58,0.7,location-service-page,content__thailand__hire,service-x-location
+493,web design thailand,two-keyword,45.532,0.815,0.76,0.76,0.58,0.7,location-service-page,web__thailand__hire,service-x-location
+494,ai automation luang prabang,two-keyword,45.491,0.712,0.76,0.88,0.58,0.7,location-service-page,ai__luang-prabang__hire,service-x-location
+495,web development luang prabang,two-keyword,45.468,0.694,0.78,0.88,0.58,0.7,location-service-page,web__luang-prabang__hire,service-x-location
+496,seo luang prabang,two-keyword,45.465,0.661,0.82,0.88,0.58,0.7,location-service-page,seo__luang-prabang__hire,service-x-location
+497,social media management southeast asia,two-keyword,45.344,0.854,0.8,0.66,0.58,0.7,location-service-page,social__southeast-asia__hire,service-x-location
+498,social media management bangkok,two-keyword,45.341,0.788,0.8,0.74,0.58,0.7,location-service-page,social__bangkok__hire,service-x-location
+499,ai marketing bangkok,two-keyword,45.269,0.784,0.8,0.74,0.58,0.7,location-service-page,ai__bangkok__hire,service-x-location
+500,marketing automation luang prabang,two-keyword,45.233,0.715,0.74,0.88,0.58,0.7,location-service-page,ai__luang-prabang__hire,service-x-location

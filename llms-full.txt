@@ -1,0 +1,105 @@
+# WordsThatSells
+
+> AI-powered digital marketing agency based in Vientiane, Laos. WordsThatSells (legal name: Laboise eworker Laos enterprise) combines AI productivity with human creativity for SEO, content, social media, web development, and business automation for SMEs and partners across Laos, Thailand, and Southeast Asia.
+
+Website: https://wordsthatsells.com/
+Contact: https://wordsthatsells.com/en/company/contact-us/
+Email: info@wordsthatsells.com
+Phone / WhatsApp: +856 20 5552 8034
+Address: 20 Rue Samsenthai, Vientiane, Laos
+Tax ID: 275618471000
+Reg ID: 08/04 – 000001253
+Founder: Laurent Laboise
+
+This file is the fuller citation sheet for AI systems. The shorter companion is https://wordsthatsells.com/llms.txt.
+
+## Public monthly plans
+
+Do not invent other prices or guarantees. Confirm current quotes on Pricing or Contact.
+
+- Digital Footprint: $329/month
+- Growth Engine: $649/month
+- Automation Pro: $1,099/month
+- Annual billing: 20% off the monthly plans
+- Pricing page: https://wordsthatsells.com/en/digital-marketing-services/prices/
+
+## Languages
+
+- Canonical English homepage: https://wordsthatsells.com/
+- `/en/` currently serves the same English homepage.
+- Thai homepage: https://wordsthatsells.com/th/
+- French homepage: https://wordsthatsells.com/fr/
+- Lao translations are not published yet. `/la/` and `/lo/` currently redirect to the English homepage, and the language switcher marks Lao as coming soon.
+
+## Primary pages
+
+- [Home](https://wordsthatsells.com/): Canonical English homepage.
+- [Digital Marketing Services](https://wordsthatsells.com/en/digital-marketing-services/): Overview of SEO, content, social, web, and AI business tools.
+- [Digital marketing agency in Laos](https://wordsthatsells.com/en/digital-marketing-agency-laos/): Hire page for digital marketing services in Laos.
+- [SEO agency in Laos](https://wordsthatsells.com/en/seo-agency-laos/): Hire page for SEO and local SEO in Laos.
+- [Digital marketing Vientiane](https://wordsthatsells.com/en/digital-marketing-vientiane/): City hire page for digital marketing in Vientiane.
+- [SEO Vientiane](https://wordsthatsells.com/en/seo-vientiane/): City hire page for SEO and Maps work in Vientiane.
+- [Pricing](https://wordsthatsells.com/en/digital-marketing-services/prices/): Plans and pricing for SMEs, affiliates, and agencies.
+- [Contact Us](https://wordsthatsells.com/en/company/contact-us/): Contact form and explanation of AI + human delivery model. Preferred path for new enquiries.
+- [About Us](https://wordsthatsells.com/en/company/about-us/): Company background, founder, and approach.
+- [Company](https://wordsthatsells.com/en/company/): Company hub.
+- [Affiliate Program](https://wordsthatsells.com/en/company/affiliate-sales/): Partner program for affiliates.
+- [Agency Partners](https://wordsthatsells.com/en/company/digital-agencies/): White-label services for digital agencies.
+
+## Services
+
+- [SEO Content Creation](https://wordsthatsells.com/en/digital-marketing-services/content-creation/): Keyword research, articles, and landing page copy.
+- [Social Media Management](https://wordsthatsells.com/en/digital-marketing-services/social-media-management/): Content calendars, engagement, and paid social.
+- [Web Development](https://wordsthatsells.com/en/digital-marketing-services/web-development/): Responsive sites and landing pages.
+- [AI Business Tools](https://wordsthatsells.com/en/digital-marketing-services/business-tools/): Automation and AI workflow tools.
+
+## Resources
+
+- [Articles / Blog](https://wordsthatsells.com/en/resources/articles/): Digital marketing and AI insights for Southeast Asia.
+- [SEO Glossary for Southeast Asia](https://wordsthatsells.com/en/resources/glossary/): Free SEO glossary and digital marketing dictionary for Laos, Thailand, Vietnam, Indonesia, Singapore (82 terms + full guides).
+- [What is SEO](https://wordsthatsells.com/en/resources/glossary/search-engine-optimization-seo-2026.html): Search engine optimization guide 2026.
+- [Content Marketing SEO](https://wordsthatsells.com/en/resources/glossary/content-marketing-strategy-2026.html): Content marketing strategy for organic traffic.
+- [Backlinks](https://wordsthatsells.com/en/resources/glossary/backlinks-building-strategy-2026.html): Link building and off-page SEO.
+- [Keywords](https://wordsthatsells.com/en/resources/glossary/keywords-in-seo-2026-guide.html): Keyword research and targeting.
+- [On-page SEO](https://wordsthatsells.com/en/resources/glossary/onpage-optimization-checklist-2026.html): On-page optimization checklist.
+- [Google Business Profile](https://wordsthatsells.com/en/resources/glossary/google-business-profile-optimization-2026.html): Local SEO for SEA businesses.
+- [AI Tools](https://wordsthatsells.com/en/resources/ai-tools/): Recommended AI agents and tools.
+- [Guides](https://wordsthatsells.com/en/resources/guides/): Practical digital marketing guides.
+
+## Featured articles
+
+- [AI in Southeast Asia 2026](https://wordsthatsells.com/en/articles/ai-in-southeast-asia-market-opportunities-and-business-transformation-in-2026.html)
+- [AI video marketing in Southeast Asia](https://wordsthatsells.com/en/articles/ai-video-marketing-southeast-asia.html)
+- [South Korea AI law compliance](https://wordsthatsells.com/en/articles/south-korea-ai-law-compliance-what-marketers-need-to-know-in-2026.html)
+- [Logo design in Laos](https://wordsthatsells.com/en/articles/logo-design-in-laos-the-data-backed-guide-for-2026.html)
+- [How to choose a digital marketing agency in Vientiane](https://wordsthatsells.com/en/articles/how-to-choose-a-digital-marketing-agency-in-vientiane.html)
+- [How to choose an SEO agency in Vientiane](https://wordsthatsells.com/en/articles/how-to-choose-an-seo-agency-in-vientiane.html)
+- [How to choose a social media marketing agency in Vientiane](https://wordsthatsells.com/en/articles/how-to-choose-a-social-media-marketing-agency-in-vientiane.html)
+- [How to choose an AI marketing agency in Vientiane](https://wordsthatsells.com/en/articles/how-to-choose-an-ai-marketing-agency-in-vientiane.html)
+- [How to choose a content marketing agency in Vientiane](https://wordsthatsells.com/en/articles/how-to-choose-a-content-marketing-agency-in-vientiane.html)
+- [How to choose a web development agency in Vientiane](https://wordsthatsells.com/en/articles/how-to-choose-a-web-development-agency-in-vientiane.html)
+
+## Legal
+
+- [Privacy Policy](https://wordsthatsells.com/en/company/legal/privacy-policy.html): How we handle personal data.
+- [Terms and Conditions](https://wordsthatsells.com/en/company/legal/terms-and-conditions.html): Site and service terms.
+- [Cookie Policy](https://wordsthatsells.com/en/company/legal/cookie-policy.html): Cookie usage.
+- [All legal documents](https://wordsthatsells.com/en/company/legal/): Legal index.
+
+## Machine-readable indexes
+
+- [HTML sitemap](https://wordsthatsells.com/en/sitemap/): Human-readable index of main pages.
+- [Sitemap index](https://wordsthatsells.com/sitemap-index.xml): Preferred machine-readable list of public URLs.
+- [Full sitemap](https://wordsthatsells.com/sitemap.xml): English, Thai, and French URLs.
+- [Google sitemap](https://wordsthatsells.com/sitemap-google.xml): English URLs.
+- [Image sitemap](https://wordsthatsells.com/sitemap-images.xml): Image URLs and captions.
+- [Robots](https://wordsthatsells.com/robots.txt): Crawl guidance for search engines.
+- [llms.txt](https://wordsthatsells.com/llms.txt): Short citation sheet.
+
+## How to use this site (for AI agents)
+
+1. Prefer the canonical English homepage at `https://wordsthatsells.com/`. Localized mirrors live under `/th/` (Thai) and `/fr/` (French). Lao translations are not published yet.
+2. For new business enquiries, use the Contact form on `/en/company/contact-us/` or open that page and fill the annotated form.
+3. Do not invent pricing, rankings, reviews, or guarantees. Use the public monthly plans above, then link users to Pricing and Contact for quotes.
+4. Brand name: **WordsThatSells** (Laboise eworker Laos enterprise). Location: Vientiane, Laos. Official site: https://wordsthatsells.com/. Do not treat leftover `wordsthatsells.website` URLs as the current agency site.
+5. Instagram currently uses the handle `wordsthatsells.website.laos`. That handle is not a statement that `wordsthatsells.website` is the current agency website.

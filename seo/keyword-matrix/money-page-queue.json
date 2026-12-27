@@ -1,0 +1,513 @@
+{
+  "generated_at": "2026-12-26T18:35:41.719Z",
+  "clusters": [
+    {
+      "queue_rank": 1,
+      "cluster": "digital-marketing__laos__hire",
+      "primary_keyword": "digital marketing agency laos",
+      "supporting_keywords": [
+        "digital marketing services laos",
+        "digital marketing pricing laos",
+        "digital marketing packages laos",
+        "digital marketing company laos",
+        "digital marketing laos"
+      ],
+      "max_opportunity": 72.903,
+      "suggested_path": "/digital-marketing-agency-laos/"
+    },
+    {
+      "queue_rank": 2,
+      "cluster": "seo__laos__hire",
+      "primary_keyword": "seo agency laos",
+      "supporting_keywords": [
+        "local seo agency laos",
+        "seo services laos",
+        "local seo services laos",
+        "local seo pricing laos",
+        "seo pricing laos",
+        "local seo packages laos",
+        "local seo company laos",
+        "seo packages laos",
+        "local seo laos",
+        "seo laos"
+      ],
+      "max_opportunity": 72.606,
+      "suggested_path": "/seo-agency-laos/"
+    },
+    {
+      "queue_rank": 3,
+      "cluster": "social__vientiane__hire",
+      "primary_keyword": "social media marketing agency vientiane",
+      "supporting_keywords": [
+        "social media management agency vientiane",
+        "social media marketing services vientiane",
+        "social media management services vientiane",
+        "facebook marketing agency vientiane",
+        "social media marketing pricing vientiane",
+        "social media marketing packages vientiane",
+        "facebook marketing services vientiane",
+        "social media management pricing vientiane",
+        "social media marketing company vientiane",
+        "social media management packages vientiane"
+      ],
+      "max_opportunity": 68.372,
+      "suggested_path": "/social-media-marketing-agency-vientiane/"
+    },
+    {
+      "queue_rank": 4,
+      "cluster": "ai__vientiane__hire",
+      "primary_keyword": "ai marketing agency vientiane",
+      "supporting_keywords": [
+        "marketing automation agency vientiane",
+        "ai automation agency vientiane",
+        "business automation agency vientiane",
+        "ai marketing services vientiane",
+        "marketing automation services vientiane",
+        "ai automation services vientiane",
+        "business automation services vientiane",
+        "ai marketing pricing vientiane",
+        "marketing automation pricing vientiane",
+        "ai marketing packages vientiane"
+      ],
+      "max_opportunity": 68.312,
+      "suggested_path": "/ai-marketing-agency-vientiane/"
+    },
+    {
+      "queue_rank": 5,
+      "cluster": "content__vientiane__hire",
+      "primary_keyword": "content marketing agency vientiane",
+      "supporting_keywords": [
+        "seo content agency vientiane",
+        "content marketing services vientiane",
+        "content creation agency vientiane",
+        "seo content services vientiane",
+        "content creation services vientiane",
+        "content marketing pricing vientiane",
+        "seo content pricing vientiane",
+        "content marketing packages vientiane",
+        "seo content packages vientiane",
+        "content creation pricing vientiane"
+      ],
+      "max_opportunity": 68.295,
+      "suggested_path": "/content-marketing-agency-vientiane/"
+    },
+    {
+      "queue_rank": 6,
+      "cluster": "digital-marketing__vientiane__hire",
+      "primary_keyword": "digital marketing agency vientiane",
+      "supporting_keywords": [
+        "digital marketing services vientiane",
+        "digital marketing pricing vientiane",
+        "digital marketing packages vientiane",
+        "digital marketing company vientiane",
+        "digital marketing vientiane"
+      ],
+      "max_opportunity": 68.189,
+      "suggested_path": "/digital-marketing-agency-vientiane/"
+    },
+    {
+      "queue_rank": 7,
+      "cluster": "seo__vientiane__hire",
+      "primary_keyword": "local seo agency vientiane",
+      "supporting_keywords": [
+        "seo agency vientiane",
+        "seo services vientiane",
+        "local seo services vientiane",
+        "local seo pricing vientiane",
+        "seo pricing vientiane",
+        "local seo packages vientiane",
+        "local seo company vientiane",
+        "seo packages vientiane",
+        "seo company vientiane",
+        "seo vientiane"
+      ],
+      "max_opportunity": 67.839,
+      "suggested_path": "/local-seo-agency-vientiane/"
+    },
+    {
+      "queue_rank": 8,
+      "cluster": "social__laos__hire",
+      "primary_keyword": "social media marketing agency laos",
+      "supporting_keywords": [
+        "social media management agency laos",
+        "social media marketing services laos",
+        "social media management services laos",
+        "facebook marketing agency laos",
+        "social media marketing pricing laos",
+        "facebook marketing services laos",
+        "social media marketing packages laos",
+        "social media management pricing laos",
+        "social media marketing company laos",
+        "social media management packages laos"
+      ],
+      "max_opportunity": 67.631,
+      "suggested_path": "/social-media-marketing-agency-laos/"
+    },
+    {
+      "queue_rank": 9,
+      "cluster": "ai__laos__hire",
+      "primary_keyword": "ai marketing agency laos",
+      "supporting_keywords": [
+        "marketing automation agency laos",
+        "ai automation agency laos",
+        "business automation agency laos",
+        "ai marketing services laos",
+        "marketing automation services laos",
+        "ai automation services laos",
+        "business automation services laos",
+        "ai marketing pricing laos",
+        "marketing automation pricing laos",
+        "ai marketing packages laos"
+      ],
+      "max_opportunity": 67.626,
+      "suggested_path": "/ai-marketing-agency-laos/"
+    },
+    {
+      "queue_rank": 10,
+      "cluster": "content__laos__hire",
+      "primary_keyword": "content marketing agency laos",
+      "supporting_keywords": [
+        "seo content agency laos",
+        "content marketing services laos",
+        "content creation agency laos",
+        "seo content services laos",
+        "content creation services laos",
+        "content marketing pricing laos",
+        "seo content pricing laos",
+        "content marketing packages laos",
+        "seo content packages laos",
+        "content creation pricing laos"
+      ],
+      "max_opportunity": 67.609,
+      "suggested_path": "/content-marketing-agency-laos/"
+    },
+    {
+      "queue_rank": 11,
+      "cluster": "web__vientiane__hire",
+      "primary_keyword": "web development agency vientiane",
+      "supporting_keywords": [
+        "web design agency vientiane",
+        "web development services vientiane",
+        "landing page design agency vientiane",
+        "web design services vientiane",
+        "landing page design services vientiane",
+        "wordpress website agency vientiane",
+        "web development pricing vientiane",
+        "web design pricing vientiane",
+        "web development packages vientiane",
+        "wordpress website services vientiane"
+      ],
+      "max_opportunity": 67.601,
+      "suggested_path": "/web-development-agency-vientiane/"
+    },
+    {
+      "queue_rank": 12,
+      "cluster": "local__vientiane__hire",
+      "primary_keyword": "google business profile agency vientiane",
+      "supporting_keywords": [
+        "google business profile services vientiane",
+        "google business profile pricing vientiane",
+        "google business profile packages vientiane",
+        "google business profile vientiane"
+      ],
+      "max_opportunity": 67.265,
+      "suggested_path": "/google-business-profile-agency-vientiane/"
+    },
+    {
+      "queue_rank": 13,
+      "cluster": "brand__vientiane__hire",
+      "primary_keyword": "graphic design agency vientiane",
+      "supporting_keywords": [
+        "graphic design services vientiane",
+        "logo design agency vientiane",
+        "logo design services vientiane",
+        "graphic design pricing vientiane",
+        "graphic design vientiane",
+        "logo design vientiane"
+      ],
+      "max_opportunity": 67.066,
+      "suggested_path": "/graphic-design-agency-vientiane/"
+    },
+    {
+      "queue_rank": 14,
+      "cluster": "web__laos__hire",
+      "primary_keyword": "web development agency laos",
+      "supporting_keywords": [
+        "web design agency laos",
+        "web development services laos",
+        "landing page design agency laos",
+        "web design services laos",
+        "landing page design services laos",
+        "wordpress website agency laos",
+        "web development pricing laos",
+        "web development laos",
+        "web design laos",
+        "landing page design laos"
+      ],
+      "max_opportunity": 66.915,
+      "suggested_path": "/web-development-agency-laos/"
+    },
+    {
+      "queue_rank": 15,
+      "cluster": "local__laos__hire",
+      "primary_keyword": "google business profile agency laos",
+      "supporting_keywords": [
+        "google business profile services laos",
+        "google business profile laos"
+      ],
+      "max_opportunity": 66.523,
+      "suggested_path": "/google-business-profile-agency-laos/"
+    },
+    {
+      "queue_rank": 16,
+      "cluster": "brand__laos__hire",
+      "primary_keyword": "graphic design agency laos",
+      "supporting_keywords": [
+        "graphic design services laos",
+        "logo design agency laos",
+        "graphic design laos",
+        "logo design laos"
+      ],
+      "max_opportunity": 66.38,
+      "suggested_path": "/graphic-design-agency-laos/"
+    },
+    {
+      "queue_rank": 17,
+      "cluster": "leads__vientiane__hire",
+      "primary_keyword": "lead generation agency vientiane",
+      "supporting_keywords": [
+        "lead generation vientiane"
+      ],
+      "max_opportunity": 65.872,
+      "suggested_path": "/lead-generation-agency-vientiane/"
+    },
+    {
+      "queue_rank": 18,
+      "cluster": "agency__vientiane__hire",
+      "primary_keyword": "white label marketing agency vientiane",
+      "supporting_keywords": [
+        "white label marketing vientiane"
+      ],
+      "max_opportunity": 65.79,
+      "suggested_path": "/white-label-marketing-agency-vientiane/"
+    },
+    {
+      "queue_rank": 19,
+      "cluster": "ai__southeast-asia__hire",
+      "primary_keyword": "ai marketing agency southeast asia",
+      "supporting_keywords": [
+        "ai marketing southeast asia"
+      ],
+      "max_opportunity": 62.79,
+      "suggested_path": "/ai-marketing-agency-southeast-asia/"
+    },
+    {
+      "queue_rank": 20,
+      "cluster": "digital-marketing__thailand__hire",
+      "primary_keyword": "digital marketing thailand sme",
+      "supporting_keywords": [
+        "digital marketing thailand"
+      ],
+      "max_opportunity": 62.671,
+      "suggested_path": "/digital-marketing-thailand-sme/"
+    },
+    {
+      "queue_rank": 21,
+      "cluster": "leads__laos__hire",
+      "primary_keyword": "lead generation laos",
+      "supporting_keywords": [],
+      "max_opportunity": 52.785,
+      "suggested_path": "/lead-generation-laos/"
+    },
+    {
+      "queue_rank": 22,
+      "cluster": "agency__laos__hire",
+      "primary_keyword": "white label marketing laos",
+      "supporting_keywords": [],
+      "max_opportunity": 52.32,
+      "suggested_path": "/white-label-marketing-laos/"
+    },
+    {
+      "queue_rank": 23,
+      "cluster": "seo__thailand__hire",
+      "primary_keyword": "local seo thailand",
+      "supporting_keywords": [
+        "seo thailand"
+      ],
+      "max_opportunity": 47.483,
+      "suggested_path": "/local-seo-thailand/"
+    },
+    {
+      "queue_rank": 24,
+      "cluster": "ai__thailand__hire",
+      "primary_keyword": "ai marketing thailand",
+      "supporting_keywords": [
+        "ai automation thailand",
+        "marketing automation thailand",
+        "business automation thailand"
+      ],
+      "max_opportunity": 47.065,
+      "suggested_path": "/ai-marketing-thailand/"
+    },
+    {
+      "queue_rank": 25,
+      "cluster": "seo__luang-prabang__hire",
+      "primary_keyword": "local seo luang prabang",
+      "supporting_keywords": [
+        "seo luang prabang"
+      ],
+      "max_opportunity": 46.888,
+      "suggested_path": "/local-seo-luang-prabang/"
+    },
+    {
+      "queue_rank": 26,
+      "cluster": "digital-marketing__luang-prabang__hire",
+      "primary_keyword": "digital marketing luang prabang",
+      "supporting_keywords": [],
+      "max_opportunity": 46.86,
+      "suggested_path": "/digital-marketing-luang-prabang/"
+    },
+    {
+      "queue_rank": 27,
+      "cluster": "social__thailand__hire",
+      "primary_keyword": "social media management thailand",
+      "supporting_keywords": [
+        "social media marketing thailand"
+      ],
+      "max_opportunity": 46.765,
+      "suggested_path": "/social-media-management-thailand/"
+    },
+    {
+      "queue_rank": 28,
+      "cluster": "social__luang-prabang__hire",
+      "primary_keyword": "social media management luang prabang",
+      "supporting_keywords": [
+        "social media marketing luang prabang"
+      ],
+      "max_opportunity": 46.617,
+      "suggested_path": "/social-media-management-luang-prabang/"
+    },
+    {
+      "queue_rank": 29,
+      "cluster": "ai__luang-prabang__hire",
+      "primary_keyword": "ai marketing luang prabang",
+      "supporting_keywords": [
+        "ai automation luang prabang",
+        "marketing automation luang prabang"
+      ],
+      "max_opportunity": 46.344,
+      "suggested_path": "/ai-marketing-luang-prabang/"
+    },
+    {
+      "queue_rank": 30,
+      "cluster": "local__luang-prabang__hire",
+      "primary_keyword": "google business profile luang prabang",
+      "supporting_keywords": [],
+      "max_opportunity": 46.291,
+      "suggested_path": "/google-business-profile-luang-prabang/"
+    },
+    {
+      "queue_rank": 31,
+      "cluster": "content__thailand__hire",
+      "primary_keyword": "seo content thailand",
+      "supporting_keywords": [
+        "content marketing thailand",
+        "content creation thailand"
+      ],
+      "max_opportunity": 46.29,
+      "suggested_path": "/seo-content-thailand/"
+    },
+    {
+      "queue_rank": 32,
+      "cluster": "local__thailand__hire",
+      "primary_keyword": "google business profile thailand",
+      "supporting_keywords": [],
+      "max_opportunity": 46.28,
+      "suggested_path": "/google-business-profile-thailand/"
+    },
+    {
+      "queue_rank": 33,
+      "cluster": "seo__southeast-asia__hire",
+      "primary_keyword": "local seo southeast asia",
+      "supporting_keywords": [
+        "seo southeast asia"
+      ],
+      "max_opportunity": 46.142,
+      "suggested_path": "/local-seo-southeast-asia/"
+    },
+    {
+      "queue_rank": 34,
+      "cluster": "digital-marketing__southeast-asia__hire",
+      "primary_keyword": "digital marketing southeast asia",
+      "supporting_keywords": [],
+      "max_opportunity": 46.114,
+      "suggested_path": "/digital-marketing-southeast-asia/"
+    },
+    {
+      "queue_rank": 35,
+      "cluster": "web__thailand__hire",
+      "primary_keyword": "web development thailand",
+      "supporting_keywords": [
+        "web design thailand"
+      ],
+      "max_opportunity": 45.999,
+      "suggested_path": "/web-development-thailand/"
+    },
+    {
+      "queue_rank": 36,
+      "cluster": "digital-marketing__bangkok__hire",
+      "primary_keyword": "digital marketing bangkok",
+      "supporting_keywords": [],
+      "max_opportunity": 45.752,
+      "suggested_path": "/digital-marketing-bangkok/"
+    },
+    {
+      "queue_rank": 37,
+      "cluster": "seo__bangkok__hire",
+      "primary_keyword": "local seo bangkok",
+      "supporting_keywords": [],
+      "max_opportunity": 45.687,
+      "suggested_path": "/local-seo-bangkok/"
+    },
+    {
+      "queue_rank": 38,
+      "cluster": "content__luang-prabang__hire",
+      "primary_keyword": "seo content luang prabang",
+      "supporting_keywords": [],
+      "max_opportunity": 45.609,
+      "suggested_path": "/seo-content-luang-prabang/"
+    },
+    {
+      "queue_rank": 39,
+      "cluster": "web__luang-prabang__hire",
+      "primary_keyword": "web development luang prabang",
+      "supporting_keywords": [],
+      "max_opportunity": 45.468,
+      "suggested_path": "/web-development-luang-prabang/"
+    },
+    {
+      "queue_rank": 40,
+      "cluster": "social__southeast-asia__hire",
+      "primary_keyword": "social media management southeast asia",
+      "supporting_keywords": [],
+      "max_opportunity": 45.344,
+      "suggested_path": "/social-media-management-southeast-asia/"
+    },
+    {
+      "queue_rank": 41,
+      "cluster": "social__bangkok__hire",
+      "primary_keyword": "social media management bangkok",
+      "supporting_keywords": [],
+      "max_opportunity": 45.341,
+      "suggested_path": "/social-media-management-bangkok/"
+    },
+    {
+      "queue_rank": 42,
+      "cluster": "ai__bangkok__hire",
+      "primary_keyword": "ai marketing bangkok",
+      "supporting_keywords": [],
+      "max_opportunity": 45.269,
+      "suggested_path": "/ai-marketing-bangkok/"
+    }
+  ]
+}
