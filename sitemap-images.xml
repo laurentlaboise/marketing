@@ -1085,12 +1085,12 @@
       <image:caption>Krea logo</image:caption>
     </image:image>
   </url>
-  <url>
+    <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/langchain/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>LangChain logo</image:title>
-      <image:caption>LangChain logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/langchain-featured.webp</image:loc>
+      <image:title>LangChain LLM App Framework Diagram</image:title>
+      <image:caption>An architectural diagram of LangChain, the LLM application framework, showing connected chain links with AI agents, retrievers, models, tools, prompts, and application traces.</image:caption>
     </image:image>
   </url>
   <url>
