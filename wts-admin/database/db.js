@@ -993,6 +993,45 @@ const db = {
         END $$;
       `);
 
+      // Customer portal accounts — completely separate from the admin `users`
+      // table. Passwordless: customers sign in via emailed magic links, so
+      // there is no password column at all.
+      await client.query(`
+        CREATE TABLE IF NOT EXISTS customers (
+          id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+          email VARCHAR(255) NOT NULL UNIQUE,
+          name VARCHAR(255),
+          status VARCHAR(30) DEFAULT 'active',
+          last_login_at TIMESTAMP,
+          created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+          updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )
+      `);
+
+      // Profile + optional password. password_hash stays NULL until the
+      // customer chooses to set one in their profile — magic links always
+      // keep working either way.
+      await client.query(`
+        DO $$
+        BEGIN
+          IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='customers' AND column_name='password_hash') THEN
+            ALTER TABLE customers ADD COLUMN password_hash VARCHAR(255);
+          END IF;
+          IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='customers' AND column_name='company') THEN
+            ALTER TABLE customers ADD COLUMN company VARCHAR(255);
+          END IF;
+          IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='customers' AND column_name='phone') THEN
+            ALTER TABLE customers ADD COLUMN phone VARCHAR(50);
+          END IF;
+          IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='customers' AND column_name='role') THEN
+            ALTER TABLE customers ADD COLUMN role VARCHAR(20) DEFAULT 'client';
+          END IF;
+          IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='customers' AND column_name='preferred_language') THEN
+            ALTER TABLE customers ADD COLUMN preferred_language VARCHAR(8);
+          END IF;
+        END $$;
+      `);
+
       // Finance board: one local copy of the billing objects the CMS needs
       // to show customers, invoices, quotes, subscriptions, adjustments,
       // and the ledger. Stripe remains the payment processor; these rows
@@ -1182,45 +1221,6 @@ const db = {
           value JSONB DEFAULT '{}',
           updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         )
-      `);
-
-      // Customer portal accounts — completely separate from the admin `users`
-      // table. Passwordless: customers sign in via emailed magic links, so
-      // there is no password column at all.
-      await client.query(`
-        CREATE TABLE IF NOT EXISTS customers (
-          id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-          email VARCHAR(255) NOT NULL UNIQUE,
-          name VARCHAR(255),
-          status VARCHAR(30) DEFAULT 'active',
-          last_login_at TIMESTAMP,
-          created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-          updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-        )
-      `);
-
-      // Profile + optional password. password_hash stays NULL until the
-      // customer chooses to set one in their profile — magic links always
-      // keep working either way.
-      await client.query(`
-        DO $$
-        BEGIN
-          IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='customers' AND column_name='password_hash') THEN
-            ALTER TABLE customers ADD COLUMN password_hash VARCHAR(255);
-          END IF;
-          IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='customers' AND column_name='company') THEN
-            ALTER TABLE customers ADD COLUMN company VARCHAR(255);
-          END IF;
-          IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='customers' AND column_name='phone') THEN
-            ALTER TABLE customers ADD COLUMN phone VARCHAR(50);
-          END IF;
-          IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='customers' AND column_name='role') THEN
-            ALTER TABLE customers ADD COLUMN role VARCHAR(20) DEFAULT 'client';
-          END IF;
-          IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='customers' AND column_name='preferred_language') THEN
-            ALTER TABLE customers ADD COLUMN preferred_language VARCHAR(8);
-          END IF;
-        END $$;
       `);
 
       // Magic-link login tokens: single-use, short-lived, stored hashed so a
