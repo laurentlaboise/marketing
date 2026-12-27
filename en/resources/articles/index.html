@@ -927,10 +927,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
                 <!-- Featured Posts Section -->
                 <h2 class="text-center reveal" style="margin-top: var(--spacing-3xl);">Featured Articles</h2>
-                <div id="featured-posts-container" class="featured-blogs">
-                    <a class="featured-post-card" href="/en/articles/logo-design-in-laos-the-data-backed-guide-for-2026.html"><strong>Logo Design in Laos: The Data-Backed Guide for 2026</strong></a>
-                    <a class="featured-post-card" href="/en/articles/south-korea-ai-law-compliance-what-marketers-need-to-know-in-2026.html"><strong>South Korea AI Law Compliance Guide 2026</strong></a>
-                </div>
+                <div id="featured-posts-container" class="featured-blogs"></div>
 
                 <h2 class="text-center reveal" style="margin-top: var(--spacing-3xl);">All Articles</h2>
                 <!-- Blog Posts List. Static hrefs stay in the HTML so Googlebot
@@ -938,30 +935,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                      replaces this on load for visitors. -->
                 <div id="blog-posts-container" class="blog-list" style="margin-top: var(--spacing-xl);">
                     <ul class="article-crawl-list">
-                        <li><a href="/en/articles/how-to-choose-a-web-development-agency-in-vientiane.html">How to Choose a Web Development Agency in Vientiane</a></li>
-                        <li><a href="/en/articles/how-to-choose-a-content-marketing-agency-in-vientiane.html">How to Choose a Content Marketing Agency in Vientiane</a></li>
-                        <li><a href="/en/articles/how-to-choose-an-ai-marketing-agency-in-vientiane.html">How to Choose an AI Marketing Agency in Vientiane</a></li>
-                        <li><a href="/en/articles/how-to-choose-a-social-media-marketing-agency-in-vientiane.html">How to Choose a Social Media Marketing Agency in Vientiane</a></li>
-                        <li><a href="/en/articles/how-to-choose-an-seo-agency-in-vientiane.html">How to Choose an SEO Agency in Vientiane</a></li>
-                        <li><a href="/en/articles/how-to-choose-a-digital-marketing-agency-in-vientiane.html">How to Choose a Digital Marketing Agency in Vientiane</a></li>
                         <li><a href="/en/articles/ai-video-marketing-southeast-asia.html">AI Video Marketing in Southeast Asia</a></li>
                         <li><a href="/en/articles/logo-design-in-laos-the-data-backed-guide-for-2026.html">Logo Design in Laos: The Data-Backed Guide for 2026</a></li>
-                        <li><a href="/en/articles/ai-in-southeast-asia-market-opportunities-and-business-transformation-in-2026.html">AI in Southeast Asia 2026: Market Opportunities &amp; Business Transformation</a></li>
-                        <li><a href="/en/articles/south-korea-ai-law-compliance-what-marketers-need-to-know-in-2026.html">South Korea AI Law Compliance: What Marketers Need to Know in 2026</a></li>
+                        <li><a href="/en/articles/south-korea-ai-law-compliance-what-marketers-need-to-know-in-2026.html">South Korea AI Law Compliance Guide </a></li>
                     </ul>
                 </div>
                 <noscript>
                     <ul class="article-crawl-list">
-                        <li><a href="/en/articles/how-to-choose-a-web-development-agency-in-vientiane.html">How to Choose a Web Development Agency in Vientiane</a></li>
-                        <li><a href="/en/articles/how-to-choose-a-content-marketing-agency-in-vientiane.html">How to Choose a Content Marketing Agency in Vientiane</a></li>
-                        <li><a href="/en/articles/how-to-choose-an-ai-marketing-agency-in-vientiane.html">How to Choose an AI Marketing Agency in Vientiane</a></li>
-                        <li><a href="/en/articles/how-to-choose-a-social-media-marketing-agency-in-vientiane.html">How to Choose a Social Media Marketing Agency in Vientiane</a></li>
-                        <li><a href="/en/articles/how-to-choose-an-seo-agency-in-vientiane.html">How to Choose an SEO Agency in Vientiane</a></li>
-                        <li><a href="/en/articles/how-to-choose-a-digital-marketing-agency-in-vientiane.html">How to Choose a Digital Marketing Agency in Vientiane</a></li>
                         <li><a href="/en/articles/ai-video-marketing-southeast-asia.html">AI Video Marketing in Southeast Asia</a></li>
                         <li><a href="/en/articles/logo-design-in-laos-the-data-backed-guide-for-2026.html">Logo Design in Laos: The Data-Backed Guide for 2026</a></li>
-                        <li><a href="/en/articles/ai-in-southeast-asia-market-opportunities-and-business-transformation-in-2026.html">AI in Southeast Asia 2026: Market Opportunities &amp; Business Transformation</a></li>
-                        <li><a href="/en/articles/south-korea-ai-law-compliance-what-marketers-need-to-know-in-2026.html">South Korea AI Law Compliance: What Marketers Need to Know in 2026</a></li>
+                        <li><a href="/en/articles/south-korea-ai-law-compliance-what-marketers-need-to-know-in-2026.html">South Korea AI Law Compliance Guide </a></li>
                     </ul>
                 </noscript>
             </div>
@@ -1000,136 +983,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         const ARTICLES_URL = `${API_BASE_URL}/articles`;
         const SITE_BASE_URL = 'https://wordsthatsells.com';
 
-        // STATIC FALLBACK ENTRIES — these two articles exist only as static
-        // HTML pages (en/articles/*.html), not in the CMS, so they're listed
-        // here to keep the blog populated if the API lags. Editing them in
-        // the admin does nothing until they're imported. To import (from the
-        // wts-admin/ directory, as documented in MACHINE_API.md):
-        //   cd wts-admin
-        //   ./scripts/machine-api.sh create-article @scripts/payloads/korea-ai-law-article.json
-        //   ./scripts/machine-api.sh create-article @scripts/payloads/sea-ai-2026-article.json
-        // After import, mergeStaticArticles() below automatically prefers the
-        // CMS version (deduped by slug) — these entries then act purely as
-        // offline fallbacks and can eventually be deleted.
-        const STATIC_ARTICLES = [
-            {
-                id: 'static-how-to-choose-a-web-development-agency-in-vientiane',
-                title: 'How to Choose a Web Development Agency in Vientiane',
-                slug: 'how-to-choose-a-web-development-agency-in-vientiane',
-                categories: ['Web Development', 'Vientiane', 'SME'],
-                image: 'https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.webp',
-                short_description: 'A practical SME guide to choosing a web development agency in Vientiane: WordPress, mobile speed, lead forms, SEO basics, pricing, and ownership.',
-                date: '2026-12-27',
-                featured: false,
-                published_url: 'https://wordsthatsells.com/en/articles/how-to-choose-a-web-development-agency-in-vientiane.html',
-                sidebar_content: '<p>A practical SME guide to choosing a web development agency in Vientiane: WordPress, mobile speed, lead forms, SEO basics, pricing, and ownership.</p>',
-                full_article_content: ''
-            },
-            {
-                id: 'static-how-to-choose-a-content-marketing-agency-in-vientiane',
-                title: 'How to Choose a Content Marketing Agency in Vientiane',
-                slug: 'how-to-choose-a-content-marketing-agency-in-vientiane',
-                categories: ['Content Marketing', 'Vientiane', 'SME'],
-                image: 'https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.webp',
-                short_description: 'A practical SME guide to choosing a content marketing agency in Vientiane: briefs, SEO pages, languages, pricing, and questions to ask before you sign.',
-                date: '2026-12-27',
-                featured: false,
-                published_url: 'https://wordsthatsells.com/en/articles/how-to-choose-a-content-marketing-agency-in-vientiane.html',
-                sidebar_content: '<p>A practical SME guide to choosing a content marketing agency in Vientiane: briefs, SEO pages, languages, pricing, and questions to ask before you sign.</p>',
-                full_article_content: ''
-            },
-            {
-                id: 'static-how-to-choose-an-ai-marketing-agency-in-vientiane',
-                title: 'How to Choose an AI Marketing Agency in Vientiane',
-                slug: 'how-to-choose-an-ai-marketing-agency-in-vientiane',
-                categories: ['AI Marketing', 'Vientiane', 'SME'],
-                image: 'https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.webp',
-                short_description: 'A practical SME guide to choosing an AI marketing agency in Vientiane: automation scope, human review, pricing, and questions to ask before you sign.',
-                date: '2026-12-27',
-                featured: false,
-                published_url: 'https://wordsthatsells.com/en/articles/how-to-choose-an-ai-marketing-agency-in-vientiane.html',
-                sidebar_content: '<p>A practical SME guide to choosing an AI marketing agency in Vientiane: automation scope, human review, pricing, and questions to ask before you sign.</p>',
-                full_article_content: ''
-            },
-            {
-                id: 'static-how-to-choose-a-social-media-marketing-agency-in-vientiane',
-                title: 'How to Choose a Social Media Marketing Agency in Vientiane',
-                slug: 'how-to-choose-a-social-media-marketing-agency-in-vientiane',
-                categories: ['Social Media', 'Vientiane', 'SME'],
-                image: 'https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.webp',
-                short_description: 'A Vientiane SME guide to hiring social media help: Facebook-first channels, posting scope, Messenger replies, paid ads, and what to measure.',
-                date: '2026-12-27',
-                featured: false,
-                published_url: 'https://wordsthatsells.com/en/articles/how-to-choose-a-social-media-marketing-agency-in-vientiane.html',
-                sidebar_content: '<p>A Vientiane SME guide to hiring social media help: Facebook-first channels, posting scope, Messenger replies, paid ads, and what to measure.</p>',
-                full_article_content: ''
-            },
-            {
-                id: 'static-how-to-choose-an-seo-agency-in-vientiane',
-                title: 'How to Choose an SEO Agency in Vientiane',
-                slug: 'how-to-choose-an-seo-agency-in-vientiane',
-                categories: ['SEO', 'Vientiane', 'SME'],
-                image: 'https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.webp',
-                short_description: 'How Laos SMEs can choose an SEO agency in Vientiane: local search, Google Business Profile, on-page work, reporting, and red flags to avoid.',
-                date: '2026-12-27',
-                featured: false,
-                published_url: 'https://wordsthatsells.com/en/articles/how-to-choose-an-seo-agency-in-vientiane.html',
-                sidebar_content: '<p>How Laos SMEs can choose an SEO agency in Vientiane: local search, Google Business Profile, on-page work, reporting, and red flags to avoid.</p>',
-                full_article_content: ''
-            },
-            {
-                id: 'static-how-to-choose-a-digital-marketing-agency-in-vientiane',
-                title: 'How to Choose a Digital Marketing Agency in Vientiane',
-                slug: 'how-to-choose-a-digital-marketing-agency-in-vientiane',
-                categories: ['Digital Marketing', 'Vientiane', 'SME'],
-                image: 'https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.webp',
-                short_description: 'A practical SME guide to choosing a digital marketing agency in Vientiane: scope, local SEO, reporting, pricing, and questions to ask before you sign.',
-                date: '2026-12-27',
-                featured: false,
-                published_url: 'https://wordsthatsells.com/en/articles/how-to-choose-a-digital-marketing-agency-in-vientiane.html',
-                sidebar_content: '<p>A practical SME guide to choosing a digital marketing agency in Vientiane: scope, local SEO, reporting, pricing, and questions to ask before you sign.</p>',
-                full_article_content: ''
-            },
-            {
-                id: 'static-ai-video-marketing-southeast-asia',
-                title: 'AI Video Marketing in Southeast Asia',
-                slug: 'ai-video-marketing-southeast-asia',
-                categories: ['AI', 'Video', 'Southeast Asia'],
-                image: 'https://wordsthatsells.com/images/og/ai-video-marketing-southeast-asia-featured.jpg',
-                short_description: 'A bank generated an entire travel campaign with AI — no crew, no flights. Discover what this means for brands across Laos and Southeast Asia.',
-                date: '2026-09-09',
-                featured: false,
-                published_url: 'https://wordsthatsells.com/en/articles/ai-video-marketing-southeast-asia.html',
-                sidebar_content: '<p>A bank generated an entire travel campaign with AI — no crew, no flights. Discover what this means for brands across Laos and Southeast Asia.</p>',
-                full_article_content: ''
-            },
-            {
-                id: 'static-korea-ai-law',
-                title: 'South Korea AI Law Compliance: What Marketers Need to Know in 2026',
-                slug: 'south-korea-ai-law-compliance-what-marketers-need-to-know-in-2026',
-                categories: ['AI', 'Compliance', 'Marketing Strategy'],
-                image: 'https://wordsthatsells.com/images/south-korea-ai-law-compliance-2026-1200.jpg',
-                short_description: 'South Korea’s AI Basic Act is live. Practical compliance steps for marketers and SEA teams targeting Korean markets.',
-                date: '2026-01-27',
-                featured: true,
-                published_url: 'https://wordsthatsells.com/en/articles/south-korea-ai-law-compliance-what-marketers-need-to-know-in-2026.html',
-                sidebar_content: '<p>Risk classes, labeling, fines, and a practical roadmap for marketers.</p>',
-                full_article_content: ''
-            },
-            {
-                id: 'static-sea-ai',
-                title: 'AI in Southeast Asia: Market Opportunities and Business Transformation in 2026',
-                slug: 'ai-in-southeast-asia-market-opportunities-and-business-transformation-in-2026',
-                categories: ['AI', 'Southeast Asia', 'Marketing Strategy'],
-                image: 'https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.webp',
-                short_description: 'Where AI creates real ROI for SMEs across Laos, Thailand, Vietnam, Indonesia, and Singapore—and a 90-day playbook.',
-                date: '2026-01-26',
-                featured: true,
-                published_url: 'https://wordsthatsells.com/en/articles/ai-in-southeast-asia-market-opportunities-and-business-transformation-in-2026.html',
-                sidebar_content: '<p>Opportunities, risks, SEO/content use cases, and a practical adoption plan.</p>',
-                full_article_content: ''
-            }
-        ];
 
         // Global state
         let blogPosts = [];
@@ -1162,9 +1015,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             if (/south korea/.test(t) && /ai/.test(t) && /law|compliance|act/.test(t)) {
                 return 'south-korea-ai-law-compliance-what-marketers-need-to-know-in-2026';
             }
-            if (/southeast asia/.test(t) && /ai/.test(t) && /opportunit|transform|2026/.test(t)) {
-                return 'ai-in-southeast-asia-market-opportunities-and-business-transformation-in-2026';
-            }
             return s;
         }
 
@@ -1182,63 +1032,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 return url + '.html';
             }
             return url;
-        }
-
-        function mergeStaticArticles(apiPosts) {
-            // One entry per canonical slug (prevents duplicate Korea cards when API
-            // uses a short slug like south-korea-ai-law-compliance-guide).
-            const bySlug = new Map();
-
-            function upsert(post, preferStaticMeta) {
-                if (!post) return;
-                const key = canonicalSlug(post.slug, post.title);
-                if (!key) return;
-                const incoming = Object.assign({}, post, {
-                    slug: key,
-                    published_url: normalizeArticleUrl(post.published_url, key)
-                });
-                const existing = bySlug.get(key);
-                if (!existing) {
-                    bySlug.set(key, incoming);
-                    return;
-                }
-                // Merge: keep best fields; prefer API content when present, static URL/image fallbacks
-                const merged = Object.assign({}, existing, incoming);
-                if (preferStaticMeta) {
-                    if (post.published_url) merged.published_url = normalizeArticleUrl(post.published_url, key);
-                    if (post.image && (!existing.image || String(existing.image).indexOf('placehold') !== -1)) {
-                        merged.image = post.image;
-                    }
-                    if (post.short_description && !existing.short_description) {
-                        merged.short_description = post.short_description;
-                    }
-                    if (post.featured) merged.featured = true;
-                    if (post.title && post.title.length > String(existing.title || '').length) {
-                        merged.title = post.title;
-                    }
-                } else {
-                    // API over static content, but keep good static image/url if API is weak
-                    if (!merged.image || String(merged.image).indexOf('placehold') !== -1) {
-                        merged.image = existing.image;
-                    }
-                    if (!merged.short_description) merged.short_description = existing.short_description;
-                    if (!merged.published_url || /ai-in-southeast-asia/.test(merged.published_url) && /korea/i.test(merged.title || '')) {
-                        merged.published_url = existing.published_url || normalizeArticleUrl('', key);
-                    }
-                    // Prefer longer, more descriptive title from static when API title is short
-                    if (existing.title && String(existing.title).length > String(merged.title || '').length + 10) {
-                        merged.title = existing.title;
-                    }
-                    if (existing.featured) merged.featured = true;
-                }
-                bySlug.set(key, merged);
-            }
-
-            (apiPosts || []).forEach(p => upsert(p, false));
-            STATIC_ARTICLES.forEach(s => upsert(s, true));
-
-            // Final safety: unique by canonical slug only (Map already unique)
-            return [...bySlug.values()].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
         }
 
         // Fetch data from API
@@ -1259,7 +1052,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
                 // Transform API data to match expected format
                 // Note: API already returns only published articles
-                blogPosts = mergeStaticArticles(list.map(article => transformArticle(article))).map(post => window.WTSArticlePreview.normalizeListingArticle(post));
+                blogPosts = list.map(article => transformArticle(article)).map(post => window.WTSArticlePreview.normalizeListingArticle(post));
 
                 // Extract unique categories from all articles
                 categories = [...new Set(blogPosts.flatMap(post => post.categories))].filter(cat => cat && cat.trim()).sort();
@@ -1271,13 +1064,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 hasError = false;
             } catch (error) {
                 console.error('Error fetching data:', error);
-                // Fallback: still show static articles so the blog is never empty
-                blogPosts = mergeStaticArticles([]).map(post => window.WTSArticlePreview.normalizeListingArticle(post));
-                categories = [...new Set(blogPosts.flatMap(post => post.categories))].filter(Boolean).sort();
-                featuredPosts = blogPosts.filter(post => post.featured);
+                blogPosts = [];
+                categories = [];
+                featuredPosts = [];
                 isLoading = false;
-                hasError = blogPosts.length === 0;
-                if (hasError) showErrorState(error.message);
+                hasError = true;
+                showErrorState(error.message);
             }
         }
 
@@ -1471,6 +1263,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
             // Render featured posts
             featuredContainer.innerHTML = '';
+            const featuredHeading = featuredContainer.previousElementSibling;
             const currentFeatured = posts.filter(post => post.featured);
             if (currentFeatured.length === 0 && featuredPosts.length > 0) {
                 // Show all featured posts if filtering removed them
@@ -1483,6 +1276,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     const postCard = createPostCard(post, 'featured-post-card');
                     featuredContainer.appendChild(postCard);
                 });
+            }
+
+            if (featuredHeading && featuredHeading.tagName === 'H2') {
+                featuredHeading.style.display = featuredContainer.children.length ? '' : 'none';
             }
 
             // Render all other posts

@@ -42,8 +42,7 @@ test('at least one real article HTML file exists', () => {
   assert.ok(articleFiles.length >= 1, 'en/articles has no indexable article files');
 });
 
-test('each indexable article is in both sitemaps, has SOS Article schema, and is linked from the listing', () => {
-  const listing = fs.readFileSync(LISTING, 'utf8');
+test('each indexable article is in both sitemaps and has SOS Article schema', () => {
   const googleXml = fs.readFileSync(GOOGLE, 'utf8');
   const fullXml = fs.readFileSync(FULL, 'utf8');
   for (const rel of articleFiles) {
@@ -54,8 +53,28 @@ test('each indexable article is in both sitemaps, has SOS Article schema, and is
     assert.deepEqual(headErrors, [], `${rel}: ${headErrors.join('; ')}`);
     assert.ok(sitemapHasLoc(googleXml, url), `${rel} missing from sitemap-google.xml`);
     assert.ok(sitemapHasLoc(fullXml, url), `${rel} missing from sitemap.xml`);
+  }
+});
+
+test('listing crawl links come from the CMS article set, not generated hire articles', () => {
+  const listing = fs.readFileSync(LISTING, 'utf8');
+  for (const slug of [
+    'ai-video-marketing-southeast-asia',
+    'logo-design-in-laos-the-data-backed-guide-for-2026',
+    'south-korea-ai-law-compliance-what-marketers-need-to-know-in-2026',
+  ]) {
     assert.ok(listing.includes(`/en/articles/${slug}.html`), `listing does not link ${slug}.html`);
   }
+  assert.doesNotMatch(listing, /how-to-choose-/);
+});
+
+test('article listing reads the CMS and does not hardcode fallback articles', () => {
+  const listing = fs.readFileSync(LISTING, 'utf8');
+  assert.match(listing, /https:\/\/admin\.wordsthatsells\.com\/api\/public/);
+  assert.match(listing, /ARTICLES_URL/);
+  assert.doesNotMatch(listing, /STATIC_ARTICLES/);
+  assert.doesNotMatch(listing, /mergeStatic/);
+  assert.doesNotMatch(listing, /how-to-choose-/);
 });
 
 test('article hub SPA stays noindex so Google does not index Loading article...', () => {
