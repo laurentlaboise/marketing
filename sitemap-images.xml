@@ -133,12 +133,12 @@
       <image:caption>ActiveCampaign logo</image:caption>
     </image:image>
   </url>
-  <url>
+    <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/activepieces/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Activepieces logo</image:title>
-      <image:caption>Activepieces logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/activepieces-featured.webp</image:loc>
+      <image:title>Activepieces Open-Source AI Automation Platform</image:title>
+      <image:caption>A promotional banner for Activepieces showcasing open-source AI automation, connected apps, run history, and workflow integrations with tools like OpenAI, Google Sheets, and Slack.</image:caption>
     </image:image>
   </url>
       <url>
