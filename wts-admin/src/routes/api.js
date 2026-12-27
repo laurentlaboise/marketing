@@ -1,6 +1,7 @@
 const express = require('express');
 const { ensureAuthenticated } = require('../middleware/auth');
 const db = require('../../database/db');
+const { withResolvedSubmissionLinks } = require('../lib/submission-links');
 const rateLimit = require('express-rate-limit');
 
 const router = express.Router();
@@ -185,9 +186,10 @@ router.get('/notifications', async (req, res) => {
       'SELECT id, type, title, message, link, read, created_at FROM notifications WHERE user_id = $1 ORDER BY created_at DESC LIMIT 10',
       [userId]
     );
+    const notifications = await withResolvedSubmissionLinks(db, recentResult.rows);
     respond(res, {
       unreadCount: parseInt(countResult.rows[0].count) || 0,
-      notifications: recentResult.rows
+      notifications
     });
   } catch (error) {
     respond(res, { error: 'Failed to load notifications' }, 500);

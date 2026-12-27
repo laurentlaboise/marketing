@@ -8,12 +8,22 @@
     <div class="page-header">
       <div>
         <h1 class="page-title">Leads CRM</h1>
-        <p class="page-subtitle">The single system of record — only entered, de-duplicated, real records count and pay.</p>
+        <p class="page-subtitle">Website inquiries land here so you can read the full message. Pay worker and Mark sale are payout steps for a verifier, not the way to open a message.</p>
       </div>
       <div class="page-actions">
         <button type="button" class="btn btn-secondary" id="importBtn" title="Pull new form submissions in as leads">
           <i class="fas fa-inbox"></i> Import Submissions<%= pendingSubmissions ? ' (' + pendingSubmissions + ')' : '' %>
         </button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:1rem;">
+      <div class="card-body">
+        <p style="margin:0 0 0.75rem; color: var(--gray-600);">
+          <strong>Pay worker</strong> credits a verifier after the lead was entered, called, or qualified.
+          <strong>Mark sale</strong> closes the lead as a won sale and can add a conversion bonus.
+          Neither button is needed to read what the person wrote.
+        </p>
       </div>
     </div>
 
@@ -40,7 +50,12 @@
                 <td data-label="Lead">
                   <strong><%= l.name || l.company || '—' %></strong>
                   <br><span style="color:var(--gray-500); font-size:0.8rem;"><%= l.source %><%= l.category ? ' · ' + l.category : '' %></span>
-                  <% if (l.interest) { %><br><span style="font-size:0.8rem;"><%= l.interest.slice(0, 80) %></span><% } %>
+                  <% if (l.interest) { %>
+                  <div style="margin-top:0.4rem; font-size:0.85rem; white-space:pre-wrap; max-width:36rem;"><%= l.interest %></div>
+                  <% } %>
+                  <% if (l.form_submission_id) { %>
+                  <div style="margin-top:0.4rem;"><a href="/webdev/submissions/<%= l.form_submission_id %>">Read full message</a></div>
+                  <% } %>
                 </td>
                 <td data-label="Contact"><%= l.phone || '—' %><% if (l.email) { %><br><span style="color:var(--gray-500); font-size:0.8rem;"><%= l.email %></span><% } %></td>
                 <td data-label="Worker">
@@ -61,8 +76,11 @@
                 <td data-label="Actions">
                   <div class="table-actions">
                     <% if (l.status !== 'junk' && l.status !== 'converted') { %>
-                      <button type="button" class="btn btn-sm btn-primary lead-action" data-action="approve" title="Credit all reached, unpaid milestones (entry / call / qualified tier)"><i class="fas fa-coins"></i> Approve &amp; credit</button>
-                      <button type="button" class="btn btn-sm btn-secondary lead-action" data-action="convert"><i class="fas fa-handshake"></i> Converted</button>
+                      <% if (l.form_submission_id) { %>
+                      <a href="/webdev/submissions/<%= l.form_submission_id %>" class="btn btn-sm btn-primary"><i class="fas fa-envelope-open-text"></i> Read message</a>
+                      <% } %>
+                      <button type="button" class="btn btn-sm btn-secondary lead-action" data-action="approve" title="Pay the assigned worker for entry, call, or qualified milestones already reached"><i class="fas fa-coins"></i> Pay worker</button>
+                      <button type="button" class="btn btn-sm btn-secondary lead-action" data-action="convert" title="Close this lead as a won sale"><i class="fas fa-handshake"></i> Mark sale</button>
                       <button type="button" class="btn btn-sm btn-danger lead-action" data-action="junk" title="Unreachable / fake / duplicate — pays nothing"><i class="fas fa-ban"></i></button>
                     <% } else if (l.status === 'converted') { %>
                       <span style="color:var(--gray-500); font-size:0.8rem;">closed<%= l.converted_at ? ' ' + new Date(l.converted_at).toLocaleDateString() : '' %></span>

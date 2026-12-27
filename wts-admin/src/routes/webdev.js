@@ -5,6 +5,7 @@ const db = require('../../database/db');
 const rateLimit = require('express-rate-limit');
 const taxonomy = require('../config/product-taxonomy');
 const { rewriteSiteUrl } = require('../lib/canonical-site-url');
+const { isUuid, withResolvedSubmissionLinks } = require('../lib/submission-links');
 
 // Pages that actually have a button slot (.form-buttons-section) on the live
 // site, so a button targeted here will really render. Derived from the taxonomy
@@ -373,10 +374,11 @@ router.get('/notifications', async (req, res) => {
       'SELECT * FROM notifications WHERE user_id = $1 ORDER BY created_at DESC LIMIT 20',
       [req.user.id]
     );
+    const notifications = await withResolvedSubmissionLinks(db, result.rows);
     res.render('webdev/notifications', {
       title: 'Notifications - WTS Admin',
       currentPage: 'notifications',
-      notifications: result.rows,
+      notifications,
     });
   } catch (error) {
     console.error('Notifications error:', error);
@@ -1605,6 +1607,38 @@ router.get('/submissions', async (req, res) => {
   }
 });
 
+router.get('/submissions/:id', async (req, res) => {
+  try {
+    if (!isUuid(req.params.id)) {
+      req.session.errorMessage = 'Submission not found';
+      return res.redirect('/webdev/submissions');
+    }
+    const result = await db.query('SELECT * FROM form_submissions WHERE id = $1', [req.params.id]);
+    if (!result.rows.length) {
+      req.session.errorMessage = 'Submission not found';
+      return res.redirect('/webdev/submissions');
+    }
+    const lead = await db.query(
+      'SELECT id, status FROM leads WHERE form_submission_id = $1 LIMIT 1',
+      [req.params.id]
+    );
+    res.render('webdev/submissions/detail', {
+      title: 'Submission - WTS Admin',
+      currentPage: 'submissions',
+      submission: result.rows[0],
+      lead: lead.rows[0] || null,
+      successMessage: req.session.successMessage,
+      errorMessage: req.session.errorMessage
+    });
+    req.session.successMessage = null;
+    req.session.errorMessage = null;
+  } catch (error) {
+    console.error('Submissions list error:', error);
+    req.session.errorMessage = 'Failed to load submissions';
+    res.redirect('/dashboard');
+  }
+});
+
 router.post('/submissions/:id/status', async (req, res) => {
   try {
     const { status } = req.body;
@@ -1620,6 +1654,10 @@ router.post('/submissions/:id/status', async (req, res) => {
     req.session.successMessage = 'Status updated';
   } catch (error) {
     req.session.errorMessage = 'Failed to update status';
+  }
+  const next = String(req.body.return_to || '');
+  if (next === `/webdev/submissions/${req.params.id}`) {
+    return res.redirect(next);
   }
   res.redirect('/webdev/submissions');
 });
