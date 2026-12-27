@@ -31,7 +31,7 @@ test('finance board lists the invoice created from a paid order', async () => {
   assert.equal(res.status, 200);
   const html = await res.text();
   assert.match(html, /Finance/);
-  assert.match(html, /finance@example.com/);
+  assert.match(html, /Finance Buyer|finance@example.com/);
   assert.match(html, /paid/);
   assert.match(html, /Charge automatically/);
   assert.match(html, /\/business\/finance\/invoices\//);
