@@ -741,12 +741,12 @@
       <image:caption>Figma AI logo</image:caption>
     </image:image>
   </url>
-  <url>
+    <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/firebase/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Firebase logo</image:title>
-      <image:caption>Firebase logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/firebase-featured.webp</image:loc>
+      <image:title>Firebase App Platform Core Dashboard</image:title>
+      <image:caption>An analytical dashboard visual highlighting Firebase platform core features like Firestore, Auth, and Hosting with real-time app metrics.</image:caption>
     </image:image>
   </url>
     <url>
