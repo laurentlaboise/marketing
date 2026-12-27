@@ -213,12 +213,12 @@
       <image:caption>Amplitude AI logo</image:caption>
     </image:image>
   </url>
-  <url>
+    <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/anthropic-api/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Anthropic API logo</image:title>
-      <image:caption>Anthropic API logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/anthropic-api-featured.webp</image:loc>
+      <image:title>Anthropic API Developer Integration</image:title>
+      <image:caption>An illustration showing a developer interacting with the Anthropic Claude API, demonstrating how system prompts, documents, and tool schemas flow into an AI brain to produce structured answers, summaries, and integration traces.</image:caption>
     </image:image>
   </url>
     <url>
