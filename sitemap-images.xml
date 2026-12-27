@@ -1757,12 +1757,12 @@
       <image:caption>Speechify logo</image:caption>
     </image:image>
   </url>
-  <url>
+    <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/stable-diffusion/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Stable Diffusion logo</image:title>
-      <image:caption>Stable Diffusion logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/stable-diffusion-featured.webp</image:loc>
+      <image:title>Stable Diffusion Open Image Models and Generative AI Stills</image:title>
+      <image:caption>An promotional visualization for Stable Diffusion AI models, featuring a crystal sculpture containing a mountain landscape, a laptop with code, prompt notes, and generated still variations.</image:caption>
     </image:image>
   </url>
     <url>
