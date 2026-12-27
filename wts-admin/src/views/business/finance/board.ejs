@@ -1,0 +1,308 @@
+<%- include('../../partials/head', { title, bodyClass: 'dashboard-layout' }) %>
+<%- include('../../partials/sidebar', { currentPage, user }) %>
+
+<%
+  const tabs = [
+    ['overview', 'Overview'],
+    ['invoices', 'Invoices'],
+    ['recurring', 'Recurring'],
+    ['quotes', 'Quotes'],
+    ['adjustments', 'Adjustments'],
+    ['ledger', 'Ledger'],
+    ['stripe', 'Stripe'],
+  ];
+  const money = (amount, currency) => {
+    if (amount == null || amount === '') return '—';
+    return Number(amount).toFixed(2) + ' ' + (currency || 'USD');
+  };
+  const when = (value) => value ? new Date(value).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : '—';
+  const who = (row) => row.customer_name || row.customer_email || row.email || row.name || 'Customer';
+%>
+
+<main class="main-content">
+  <%- include('../../partials/header', { user, messages }) %>
+
+  <div class="page-content">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Finance</h1>
+        <p class="page-subtitle">Invoices, subscriptions, quotes, settlement, the ledger, and Stripe wiring in one board.</p>
+      </div>
+      <div class="page-actions">
+        <form method="POST" action="/business/finance/sync">
+          <input type="hidden" name="_csrf" value="<%= typeof csrfToken !== 'undefined' ? csrfToken : '' %>">
+          <button type="submit" class="btn btn-primary">Sync Stripe</button>
+        </form>
+      </div>
+    </div>
+
+    <style>
+      .finance-tabs { display:flex; gap:0.4rem; flex-wrap:wrap; margin-bottom:1rem; }
+      .finance-tabs a {
+        display:inline-flex; align-items:center; padding:0.4rem 0.75rem;
+        border-radius:8px; border:1px solid #cbd5e1; background:#fff; color:#1f2933;
+        text-decoration:none; font-size:0.85rem; font-weight:600;
+      }
+      .finance-tabs a.active { background:#1d4ed8; border-color:#1d4ed8; color:#fff; }
+    </style>
+    <div class="finance-tabs">
+      <% tabs.forEach(function (entry) { %>
+        <a href="/business/finance?tab=<%= entry[0] %>" class="<%= tab === entry[0] ? 'active' : '' %>"><%= entry[1] %></a>
+      <% }) %>
+    </div>
+
+    <% if (tab === 'overview') { %>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:0.75rem;margin-bottom:1rem;">
+      <div class="card"><div class="card-body"><div style="color:#64748b;font-size:0.8rem;">Open</div><strong><%= stats.open_count %></strong><div><%= money(stats.open_amount) %></div></div></div>
+      <div class="card"><div class="card-body"><div style="color:#64748b;font-size:0.8rem;">Paid</div><strong><%= stats.paid_count %></strong><div><%= money(stats.paid_amount) %></div></div></div>
+      <div class="card"><div class="card-body"><div style="color:#64748b;font-size:0.8rem;">Uncollectible</div><strong><%= stats.uncollectible_count %></strong></div></div>
+      <div class="card"><div class="card-body"><div style="color:#64748b;font-size:0.8rem;">Void</div><strong><%= stats.void_count %></strong></div></div>
+      <div class="card"><div class="card-body"><div style="color:#64748b;font-size:0.8rem;">Dunning</div><strong><%= dunning.length %></strong></div></div>
+      <div class="card"><div class="card-body"><div style="color:#64748b;font-size:0.8rem;">Subscriptions</div><strong><%= subscriptions.length %></strong></div></div>
+    </div>
+
+    <div class="card" style="margin-bottom:1rem;">
+      <div class="card-header"><h2 class="card-title">What this board holds</h2></div>
+      <div class="card-body">
+        <p style="margin:0 0 0.5rem;">Each order becomes an invoice with line items, a customer, a collection method, and a receipt once paid. Stripe sync adds saved payment methods, subscriptions, quotes, tax rates, coupons, refunds, disputes, fees, and payouts. Clients live under Commerce → Clients. Products and packages live under Commerce → Products.</p>
+        <p style="margin:0;color:#64748b;">Invoice status moves Draft → Open → Paid, or to Uncollectible / Void. Paid invoices stay paid; adjustments use credit notes and refunds. Card numbers stay in Stripe. This board stores brand and last four digits only.</p>
+        <% if (typeof stripe !== 'undefined' && stripe) { %>
+          <p style="margin:0.75rem 0 0;">
+            Stripe:
+            <% if (stripe.apiReachable) { %>
+              <strong style="color:#16a34a;">connected</strong> · <%= stripe.apiLivemode ? 'live' : 'test' %>
+            <% } else { %>
+              <strong style="color:#b91c1c;">not connected</strong>
+            <% } %>
+            · <a href="/business/finance?tab=stripe">Open Stripe health</a>
+          </p>
+        <% } %>
+        <% if (sync) { %>
+          <p style="margin:0.75rem 0 0;color:#64748b;">Last Stripe sync: <%= when(sync.updated_at) %></p>
+        <% } %>
+      </div>
+    </div>
+
+    <% if (dunning.length) { %>
+    <div class="card" style="margin-bottom:1rem;">
+      <div class="card-header"><h2 class="card-title">Failed payments and retries</h2></div>
+      <div class="card-body" style="padding:0;">
+        <table class="table">
+          <thead><tr><th>Invoice</th><th>Customer</th><th>Attempts</th><th>Next retry</th><th>Due</th></tr></thead>
+          <tbody>
+            <% dunning.forEach(function (row) { %>
+            <tr>
+              <td><a href="/business/finance/invoices/<%= row.id %>"><%= row.invoice_number || 'Invoice' %></a></td>
+              <td><%= row.customer_email || '—' %></td>
+              <td><%= row.attempt_count || 0 %></td>
+              <td><%= when(row.next_payment_attempt) %></td>
+              <td><%= money(row.amount_due, row.currency) %></td>
+            </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <% } %>
+    <% } %>
+
+    <% if (tab === 'overview' || tab === 'invoices') { %>
+    <div class="card" style="margin-bottom:1rem;">
+      <div class="card-header"><h2 class="card-title">Invoices</h2></div>
+      <div class="card-body" style="padding:0;">
+        <% if (!invoices.length) { %>
+          <p style="padding:1rem;color:#64748b;">No invoices yet. Orders create them automatically.</p>
+        <% } else { %>
+        <table class="table table-responsive-cards">
+          <thead>
+            <tr>
+              <th>Number</th><th>Customer</th><th>Issued</th><th>Due</th><th>Status</th><th>Collection</th><th>Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% invoices.forEach(function (row) { %>
+            <tr>
+              <td><a href="/business/finance/invoices/<%= row.id %>"><%= row.invoice_number || 'Draft' %></a></td>
+              <td><%= who(row) %></td>
+              <td><%= when(row.issue_date) %></td>
+              <td><%= when(row.due_date) %></td>
+              <td><%= row.status %></td>
+              <td><%= row.collection_method === 'send_invoice' ? 'Send invoice' : 'Charge automatically' %></td>
+              <td><%= money(row.total, row.currency) %></td>
+            </tr>
+            <% }) %>
+          </tbody>
+        </table>
+        <% } %>
+      </div>
+    </div>
+    <% } %>
+
+    <% if (tab === 'stripe') { %>
+      <%- include('../payments/_stripe-health', { stripeReturnTo: '/business/finance?tab=stripe' }) %>
+      <div class="card" style="margin-top:1rem;">
+        <div class="card-header"><h2 class="card-title">Tax rates, coupons, and discounts</h2></div>
+        <div class="card-body" style="padding:0;">
+          <% if (!modifiers.length) { %>
+            <p style="padding:1rem;color:#64748b;">No Stripe tax rates or coupons synced yet. Sync Stripe to load them. Invoice totals already show tax and discount when a bill includes them.</p>
+          <% } else { %>
+          <table class="table">
+            <thead><tr><th>Type</th><th>Name</th><th>Amount</th><th>Active</th></tr></thead>
+            <tbody>
+              <% modifiers.forEach(function (row) { %>
+              <tr>
+                <td><%= row.kind === 'tax_rate' ? 'Tax rate' : 'Coupon' %></td>
+                <td><%= row.name %></td>
+                <td><%= row.percent != null ? row.percent + '%' : money(row.amount, row.currency) %></td>
+                <td><%= row.active ? 'Yes' : 'No' %></td>
+              </tr>
+              <% }) %>
+            </tbody>
+          </table>
+          <% } %>
+        </div>
+      </div>
+    <% } %>
+
+    <% if (tab === 'recurring') { %>
+    <div class="card">
+      <div class="card-header"><h2 class="card-title">Subscriptions and billing cycles</h2></div>
+      <div class="card-body" style="padding:0;">
+        <% if (!subscriptions.length) { %>
+          <p style="padding:1rem;color:#64748b;">No Stripe subscriptions synced yet. Recurring products still appear under Products. Sync Stripe after a subscription checkout to see cycle dates and renewals. Mid-cycle plan changes stay in Stripe and land here on the next sync or webhook.</p>
+        <% } else { %>
+        <table class="table">
+          <thead><tr><th>Customer</th><th>Status</th><th>Cycle</th><th>Amount</th><th>Period end</th></tr></thead>
+          <tbody>
+            <% subscriptions.forEach(function (row) { %>
+            <tr>
+              <td><%= who(row) %></td>
+              <td><%= row.status %><% if (row.cancel_at_period_end) { %> · cancels at period end<% } %></td>
+              <td><%= row.interval || '—' %></td>
+              <td><%= money(row.amount, row.currency) %></td>
+              <td><%= when(row.current_period_end) %></td>
+            </tr>
+            <% }) %>
+          </tbody>
+        </table>
+        <% } %>
+      </div>
+    </div>
+    <% } %>
+
+    <% if (tab === 'quotes') { %>
+    <div class="card">
+      <div class="card-header"><h2 class="card-title">Quotes</h2></div>
+      <div class="card-body" style="padding:0;">
+        <% if (!quotes.length) { %>
+          <p style="padding:1rem;color:#64748b;">No quotes yet. Cart quote requests and Stripe quotes appear here. An accepted quote converts into an invoice or subscription.</p>
+        <% } else { %>
+        <table class="table">
+          <thead><tr><th>Quote</th><th>Customer</th><th>Status</th><th>Amount</th><th>Requested</th></tr></thead>
+          <tbody>
+            <% quotes.forEach(function (row) { %>
+            <tr>
+              <td><%= row.quote_number || row.description || 'Quote' %></td>
+              <td><%= who(row) %></td>
+              <td><%= row.status %></td>
+              <td><%= money(row.amount, row.currency) %></td>
+              <td><%= when(row.created_at) %></td>
+            </tr>
+            <% }) %>
+          </tbody>
+        </table>
+        <% } %>
+      </div>
+    </div>
+    <% } %>
+
+    <% if (tab === 'adjustments') { %>
+    <div class="card">
+      <div class="card-header"><h2 class="card-title">Credit notes, refunds, and disputes</h2></div>
+      <div class="card-body" style="padding:0;">
+        <% if (!adjustments.length) { %>
+          <p style="padding:1rem;color:#64748b;">No adjustments yet. Credit notes change an invoice without rewriting it. Refunds return a settled charge. Disputes show the contested amount and evidence deadline.</p>
+        <% } else { %>
+        <table class="table">
+          <thead><tr><th>Type</th><th>Status</th><th>Amount</th><th>Reason</th><th>Evidence due</th></tr></thead>
+          <tbody>
+            <% adjustments.forEach(function (row) { %>
+            <tr>
+              <td><%= row.kind.replace('_', ' ') %></td>
+              <td><%= row.status || '—' %></td>
+              <td><%= money(row.amount, row.currency) %></td>
+              <td><%= row.reason || '—' %></td>
+              <td><%= when(row.evidence_due_by) %></td>
+            </tr>
+            <% }) %>
+          </tbody>
+        </table>
+        <% } %>
+      </div>
+    </div>
+    <% } %>
+
+    <% if (tab === 'ledger') { %>
+    <div class="card" style="margin-bottom:1rem;">
+      <div class="card-header"><h2 class="card-title">Accounts</h2></div>
+      <div class="card-body" style="padding:0;">
+        <table class="table">
+          <thead><tr><th>Account</th><th>Debit</th><th>Credit</th></tr></thead>
+          <tbody>
+            <% ledgerTotals.forEach(function (row) { %>
+            <tr>
+              <td><%= row.account.replace(/_/g, ' ') %></td>
+              <td><%= money(row.debit) %></td>
+              <td><%= money(row.credit) %></td>
+            </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:1rem;">
+      <div class="card-header"><h2 class="card-title">Ledger</h2></div>
+      <div class="card-body" style="padding:0;">
+        <% if (!ledger.length) { %>
+          <p style="padding:1rem;color:#64748b;">Paid invoices post here. Stripe sync adds processing fees and payouts.</p>
+        <% } else { %>
+        <table class="table">
+          <thead><tr><th>When</th><th>Account</th><th>Debit</th><th>Credit</th><th>Description</th></tr></thead>
+          <tbody>
+            <% ledger.forEach(function (row) { %>
+            <tr>
+              <td><%= when(row.occurred_at) %></td>
+              <td><%= row.account.replace(/_/g, ' ') %></td>
+              <td><%= Number(row.debit) ? money(row.debit, row.currency) : '—' %></td>
+              <td><%= Number(row.credit) ? money(row.credit, row.currency) : '—' %></td>
+              <td><%= row.description %></td>
+            </tr>
+            <% }) %>
+          </tbody>
+        </table>
+        <% } %>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><h2 class="card-title">Audit log</h2></div>
+      <div class="card-body" style="padding:0;">
+        <table class="table">
+          <thead><tr><th>When</th><th>Record</th><th>Action</th><th>By</th></tr></thead>
+          <tbody>
+            <% audit.forEach(function (row) { %>
+            <tr>
+              <td><%= when(row.created_at) %></td>
+              <td><%= row.entity_type %></td>
+              <td><%= row.action.replace(/_/g, ' ') %></td>
+              <td><%= row.actor || 'system' %></td>
+            </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <% } %>
+  </div>
+</main>
+
+<%- include('../../partials/footer') %>

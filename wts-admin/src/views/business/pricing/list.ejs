@@ -7,8 +7,8 @@
   <div class="page-content">
     <div class="page-header">
       <div>
-        <h1 class="page-title">Packages</h1>
-        <p class="page-subtitle">Manage subscription tiers, pricing plans, and feature catalog</p>
+        <h1 class="page-title">Products</h1>
+        <p class="page-subtitle">Packages, subscription tiers, and the feature catalog</p>
       </div>
       <div class="page-actions" id="packagesActions" style="display:flex;gap:0.5rem;flex-wrap:wrap;">
         <form action="/business/pricing/seed-defaults" method="POST" style="display:inline;"
@@ -21,6 +21,15 @@
       <div class="page-actions" id="featuresActions" style="display: none;">
         <a href="/business/pricing-features/new" class="btn btn-primary"><i class="fas fa-plus"></i> Add Feature</a>
       </div>
+    </div>
+
+    <div class="tabs" style="margin-bottom: 1rem; display: flex; gap: 0; border-bottom: 2px solid var(--gray-200);">
+      <a href="/business/products" style="padding: 0.75rem 1.5rem; border-bottom: 2px solid transparent; margin-bottom: -2px; font-weight: 500; color: var(--gray-500); text-decoration: none;">
+        <i class="fas fa-box"></i> Products
+      </a>
+      <a href="/business/pricing" style="padding: 0.75rem 1.5rem; border-bottom: 2px solid var(--primary); margin-bottom: -2px; font-weight: 600; color: var(--primary); text-decoration: none;">
+        <i class="fas fa-tags"></i> Packages
+      </a>
     </div>
 
     <!-- Tabs -->

@@ -10,6 +10,7 @@ const { sendEmail } = require('../utils/mailer');
 const { translate } = require('../lib/i18n');
 const { upsertCustomer, linkOrdersByEmail } = require('./portal');
 const billingDocuments = require('../lib/billing-documents');
+const finance = require('../lib/finance');
 
 const router = express.Router();
 
@@ -562,6 +563,14 @@ router.post('/webhook', express.raw({ type: 'application/json' }), async (req, r
         console.warn('Receipt issue after Stripe payment failed:', e.message);
       }
       try {
+        const paidOrders = await db.query('SELECT id FROM orders WHERE stripe_session_id = $1', [session.id]);
+        for (const row of paidOrders.rows) {
+          await finance.upsertInvoiceFromOrder(row.id);
+        }
+      } catch (e) {
+        console.warn('Finance invoice sync after payment failed:', e.message);
+      }
+      try {
         await db.query(
           'INSERT INTO payment_webhook_events (event_type, stripe_session_id, outcome) VALUES ($1, $2, $3)',
           [event.type, session.id, outcome.slice(0, 200)]
@@ -601,9 +610,23 @@ router.post('/webhook', express.raw({ type: 'application/json' }), async (req, r
       break;
     }
 
-    default:
-      // Unhandled event type
+    default: {
+      try {
+        const outcome = await finance.applyStripeEvent(event);
+        if (outcome) {
+          const objectId = event.data && event.data.object && event.data.object.id
+            ? event.data.object.id
+            : null;
+          await db.query(
+            'INSERT INTO payment_webhook_events (event_type, stripe_session_id, stripe_object_id, outcome) VALUES ($1, $2, $3, $4)',
+            [event.type, objectId, objectId, String(outcome).slice(0, 200)]
+          );
+        }
+      } catch (e) {
+        console.warn('Finance webhook sync failed:', e.message);
+      }
       break;
+    }
   }
 
   res.json({ received: true });
