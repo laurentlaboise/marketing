@@ -55,6 +55,7 @@ Email: info@wordsthatsells.com
 
 ## Optional
 
+- [HTML sitemap](https://wordsthatsells.com/en/sitemap/): Human-readable index of public English pages.
 - [Sitemap](https://wordsthatsells.com/sitemap.xml): Machine-readable list of public URLs.
 - [Robots](https://wordsthatsells.com/robots.txt): Crawl guidance for search engines.
 
