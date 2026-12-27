@@ -11,6 +11,7 @@ const { upsertCustomer, linkOrdersByEmail, issueLoginLink } = require('./portal'
 const { sendEmail } = require('../utils/mailer');
 const { translate } = require('../lib/i18n');
 const billingDocuments = require('../lib/billing-documents');
+const finance = require('../lib/finance');
 const { formatMoney } = require('../lib/format');
 const multer = require('multer');
 const escapeHtml = require('escape-html');
@@ -906,80 +907,92 @@ router.post('/products/:id/duplicate', async (req, res) => {
 // alongside for one view of everything sold.
 const ORDER_STATUSES = ['pending', 'awaiting_payment', 'completed', 'expired', 'cancelled'];
 
+async function loadPaymentsHealth() {
+  const key = process.env.STRIPE_SECRET_KEY || '';
+  const whsec = process.env.STRIPE_WEBHOOK_SECRET || '';
+  // Publishable key powers the cart's in-page payment panel. It is public
+  // by design (it ships to every browser), so a DB-backed setting the
+  // admin pastes here is fine — the env var, when set AND valid, wins.
+  // A malformed env value (e.g. a secret key pasted by mistake) is never
+  // used or echoed; the panel calls it out so it gets fixed.
+  const PK_RE = /^pk_(live|test)_[A-Za-z0-9]{10,}$/;
+  const envPkRaw = process.env.STRIPE_PUBLISHABLE_KEY || '';
+  const envPk = PK_RE.test(envPkRaw) ? envPkRaw : '';
+  let dbPk = '';
+  try {
+    const r = await db.query("SELECT value FROM site_settings WHERE key = 'stripe_publishable_key'");
+    const v = (r.rows[0] && r.rows[0].value) || '';
+    if (PK_RE.test(v)) dbPk = v;
+  } catch (e) { /* settings table missing = not configured */ }
+  const stripeLive = await billingDocuments.checkStripeConnection();
+  const stripe = {
+    keyPresent: !!key,
+    keyMode: key.startsWith('sk_live') ? 'live' : (key.startsWith('sk_test') ? 'test' : (key ? 'unknown' : null)),
+    keyLast4: key ? key.slice(-4) : null,
+    webhookSecretPresent: !!whsec,
+    webhookSecretLast4: whsec ? whsec.slice(-4) : null,
+    apiReachable: stripeLive.apiReachable,
+    apiLivemode: stripeLive.livemode,
+    apiError: stripeLive.error,
+    publishable: {
+      value: envPk || dbPk,
+      source: envPk ? 'env' : (dbPk ? 'admin' : null),
+      envInvalid: !!envPkRaw && !envPk
+    }
+  };
+
+  const lastEvents = (await db.query(
+    'SELECT event_type, stripe_session_id, outcome, received_at FROM payment_webhook_events ORDER BY received_at DESC LIMIT 10'
+  )).rows;
+
+  const funnel = (await db.query(
+    `SELECT status, COUNT(*)::int AS n, COALESCE(SUM(amount), 0) AS total
+     FROM orders
+     WHERE metadata->>'kind' = 'board_asset' AND created_at > NOW() - INTERVAL '30 days'
+     GROUP BY status`
+  )).rows;
+
+  const pendingBank = (await db.query(
+    `SELECT id, customer_email, customer_name, amount, currency, created_at,
+            metadata->>'reference' AS reference, metadata->>'title' AS asset_title,
+            metadata->>'board_asset_id' AS board_asset_id
+     FROM orders
+     WHERE payment_method = 'bcel_qr' AND status = 'awaiting_payment'
+       AND metadata->>'kind' = 'board_asset'
+     ORDER BY created_at DESC LIMIT 50`
+  )).rows;
+
+  const recent = (await db.query(
+    `SELECT id, customer_email, amount, currency, status, payment_method, created_at, updated_at,
+            stripe_session_id, metadata->>'title' AS asset_title, metadata->>'reference' AS reference
+     FROM orders
+     WHERE metadata->>'kind' = 'board_asset'
+     ORDER BY created_at DESC LIMIT 15`
+  )).rows;
+
+  return {
+    stripe, lastEvents, funnel, pendingBank, recent,
+    bcelConfigured: !!(process.env.BCEL_QR_URL || process.env.BCEL_ACCOUNT_NOTE)
+  };
+}
+
+function paymentsReturnPath(req) {
+  const next = String(req.body.return_to || '');
+  if (next === '/business/finance?tab=stripe') return next;
+  return '/business/payments';
+}
+
 // Payments panel: is Stripe wired, what did the last webhook do, which bank
 // transfers are waiting for confirmation, and how the deliverable funnel
-// converts. The single place to look when "payments aren't working".
+// converts. Kept at the old URL; Commerce now opens this from Finance.
 router.get('/payments', async (req, res) => {
   try {
-    const key = process.env.STRIPE_SECRET_KEY || '';
-    const whsec = process.env.STRIPE_WEBHOOK_SECRET || '';
-    // Publishable key powers the cart's in-page payment panel. It is public
-    // by design (it ships to every browser), so a DB-backed setting the
-    // admin pastes here is fine — the env var, when set AND valid, wins.
-    // A malformed env value (e.g. a secret key pasted by mistake) is never
-    // used or echoed; the panel calls it out so it gets fixed.
-    const PK_RE = /^pk_(live|test)_[A-Za-z0-9]{10,}$/;
-    const envPkRaw = process.env.STRIPE_PUBLISHABLE_KEY || '';
-    const envPk = PK_RE.test(envPkRaw) ? envPkRaw : '';
-    let dbPk = '';
-    try {
-      const r = await db.query("SELECT value FROM site_settings WHERE key = 'stripe_publishable_key'");
-      const v = (r.rows[0] && r.rows[0].value) || '';
-      if (PK_RE.test(v)) dbPk = v;
-    } catch (e) { /* settings table missing = not configured */ }
-    const stripeLive = await billingDocuments.checkStripeConnection();
-    const stripe = {
-      keyPresent: !!key,
-      keyMode: key.startsWith('sk_live') ? 'live' : (key.startsWith('sk_test') ? 'test' : (key ? 'unknown' : null)),
-      keyLast4: key ? key.slice(-4) : null,
-      webhookSecretPresent: !!whsec,
-      webhookSecretLast4: whsec ? whsec.slice(-4) : null,
-      apiReachable: stripeLive.apiReachable,
-      apiLivemode: stripeLive.livemode,
-      apiError: stripeLive.error,
-      publishable: {
-        value: envPk || dbPk,
-        source: envPk ? 'env' : (dbPk ? 'admin' : null),
-        envInvalid: !!envPkRaw && !envPk
-      }
-    };
-
-    const lastEvents = (await db.query(
-      'SELECT event_type, stripe_session_id, outcome, received_at FROM payment_webhook_events ORDER BY received_at DESC LIMIT 10'
-    )).rows;
-
-    const funnel = (await db.query(
-      `SELECT status, COUNT(*)::int AS n, COALESCE(SUM(amount), 0) AS total
-       FROM orders
-       WHERE metadata->>'kind' = 'board_asset' AND created_at > NOW() - INTERVAL '30 days'
-       GROUP BY status`
-    )).rows;
-
-    const pendingBank = (await db.query(
-      `SELECT id, customer_email, customer_name, amount, currency, created_at,
-              metadata->>'reference' AS reference, metadata->>'title' AS asset_title,
-              metadata->>'board_asset_id' AS board_asset_id
-       FROM orders
-       WHERE payment_method = 'bcel_qr' AND status = 'awaiting_payment'
-         AND metadata->>'kind' = 'board_asset'
-       ORDER BY created_at DESC LIMIT 50`
-    )).rows;
-
-    const recent = (await db.query(
-      `SELECT id, customer_email, amount, currency, status, payment_method, created_at, updated_at,
-              stripe_session_id, metadata->>'title' AS asset_title, metadata->>'reference' AS reference
-       FROM orders
-       WHERE metadata->>'kind' = 'board_asset'
-       ORDER BY created_at DESC LIMIT 15`
-    )).rows;
-
+    const health = await loadPaymentsHealth();
     res.render('business/payments/status', {
       title: 'Payments',
       currentPage: 'payments',
       user: req.user,
-      // messages comes from res.locals (session success/error, set globally)
-      stripe, lastEvents, funnel, pendingBank, recent,
-      bcelConfigured: !!(process.env.BCEL_QR_URL || process.env.BCEL_ACCOUNT_NOTE)
+      ...health,
     });
   } catch (error) {
     console.error('Payments panel error:', error);
@@ -995,7 +1008,7 @@ router.post('/payments/publishable-key', async (req, res) => {
     const value = String(req.body.publishable_key || '').trim();
     if (value && !/^pk_(live|test)_[A-Za-z0-9]{10,}$/.test(value)) {
       req.session.errorMessage = 'That does not look like a Stripe publishable key — it starts with pk_live_ or pk_test_ (the secret key sk_… does NOT belong here).';
-      return res.redirect('/business/payments');
+      return res.redirect(paymentsReturnPath(req));
     }
     if (value) {
       await db.query(
@@ -1012,11 +1025,11 @@ router.post('/payments/publishable-key', async (req, res) => {
         ? 'Admin-saved key cleared — STRIPE_PUBLISHABLE_KEY from the environment is still active, so the in-page panel stays on.'
         : 'Publishable key cleared — checkout falls back to the Stripe-hosted page.';
     }
-    res.redirect('/business/payments');
+    res.redirect(paymentsReturnPath(req));
   } catch (error) {
     console.error('Publishable key save error:', error);
     req.session.errorMessage = 'Could not save the key — try again.';
-    res.redirect('/business/payments');
+    res.redirect(paymentsReturnPath(req));
   }
 });
 
@@ -1033,12 +1046,17 @@ router.post('/payments/orders/:id/confirm', async (req, res) => {
     )).rows[0];
     if (!order) {
       req.flash && req.flash('error', 'Order not found or already confirmed.');
-      return res.redirect('/business/payments');
+      return res.redirect('/business/orders');
     }
     try {
       await billingDocuments.issueDocumentsForOrder(order.id);
     } catch (e) {
       console.warn('Receipt issue after BCEL confirm failed:', e.message);
+    }
+    try {
+      await finance.upsertInvoiceFromOrder(order.id);
+    } catch (e) {
+      console.warn('Finance invoice after BCEL confirm failed:', e.message);
     }
     const meta = order.metadata || {};
     if (meta.kind === 'board_asset' && meta.board_asset_id && process.env.FEATURE_WHITEBOARD === '1') {
@@ -1050,7 +1068,7 @@ router.post('/payments/orders/:id/confirm', async (req, res) => {
       }
     }
     req.flash && req.flash('success', 'Payment confirmed — the download is unlocked.');
-    res.redirect('/business/payments');
+    res.redirect('/business/orders');
   } catch (error) {
     console.error('BCEL confirm error:', error);
     res.status(500).send('Failed to confirm the payment');
@@ -1081,6 +1099,11 @@ router.get('/orders', async (req, res) => {
     } catch (e) {
       console.warn('Order document backfill failed:', e.message);
     }
+    try {
+      await finance.backfillFromCms();
+    } catch (e) {
+      console.warn('Finance backfill failed:', e.message);
+    }
     const result = await db.query(
       `SELECT o.*, p.name AS product_name, p.slug AS product_slug
        FROM orders o LEFT JOIN products p ON o.product_id = p.id
@@ -1089,12 +1112,24 @@ router.get('/orders', async (req, res) => {
        LIMIT 200`,
       params
     );
+    let pendingBank = [];
+    try {
+      pendingBank = (await db.query(
+        `SELECT id, customer_email, customer_name, amount, currency, created_at,
+                metadata->>'reference' AS reference, metadata->>'title' AS asset_title
+         FROM orders
+         WHERE payment_method = 'bcel_qr' AND status = 'awaiting_payment'
+           AND metadata->>'kind' = 'board_asset'
+         ORDER BY created_at DESC LIMIT 50`
+      )).rows;
+    } catch (e) { /* board orders are optional */ }
     res.render('business/orders/list', {
       title: 'Orders - WTS Admin',
       orders: result.rows,
       currentPage: 'orders',
       filter_status: status || '',
-      filter_method: method || ''
+      filter_method: method || '',
+      pendingBank
     });
   } catch (error) {
     console.error('Orders list error:', error);
@@ -1104,6 +1139,7 @@ router.get('/orders', async (req, res) => {
       currentPage: 'orders',
       filter_status: status || '',
       filter_method: method || '',
+      pendingBank: [],
       error: 'Failed to load orders'
     });
   }
@@ -1116,14 +1152,28 @@ router.post('/orders/:id/status', async (req, res) => {
     return res.redirect('/business/orders');
   }
   try {
-    await db.query(
-      'UPDATE orders SET status = $1, updated_at = CURRENT_TIMESTAMP WHERE id = $2',
+    const updated = (await db.query(
+      'UPDATE orders SET status = $1, updated_at = CURRENT_TIMESTAMP WHERE id = $2 RETURNING id, metadata',
       [next, req.params.id]
-    );
+    )).rows[0];
     try {
       await billingDocuments.issueDocumentsForOrder(req.params.id, { syncStripe: next === 'completed' });
     } catch (e) {
       console.warn('Billing documents after status change failed:', e.message);
+    }
+    try {
+      await finance.upsertInvoiceFromOrder(req.params.id);
+    } catch (e) {
+      console.warn('Finance invoice after status change failed:', e.message);
+    }
+    const meta = (updated && updated.metadata) || {};
+    if (next === 'completed' && meta.kind === 'board_asset' && meta.board_asset_id && process.env.FEATURE_WHITEBOARD === '1') {
+      try {
+        const { unlockBoardAsset } = require('../modules/whiteboard/assets');
+        await unlockBoardAsset(meta.board_asset_id);
+      } catch (e) {
+        console.warn('Order mark-paid: board asset unlock failed:', e.message);
+      }
     }
     req.session.successMessage = next === 'completed'
       ? 'Order marked as paid'
@@ -1860,6 +1910,78 @@ router.post('/pricing-features/:id/delete', async (req, res) => {
     req.session.errorMessage = 'Failed to delete pricing feature';
   }
   res.redirect('/business/pricing?tab=features');
+});
+
+// ==================== FINANCE BOARD ====================
+
+router.get('/finance', async (req, res) => {
+  try {
+    const board = await finance.loadBoard(req.query.tab);
+    let health = {};
+    if (board.tab === 'stripe' || board.tab === 'overview') {
+      try {
+        health = await loadPaymentsHealth();
+      } catch (e) {
+        console.warn('Stripe health for finance board failed:', e.message);
+      }
+    }
+    res.render('business/finance/board', {
+      title: 'Finance - WTS Admin',
+      currentPage: 'finance',
+      user: req.user,
+      ...board,
+      ...health,
+    });
+  } catch (error) {
+    console.error('Finance board error:', error);
+    res.status(500).send('Failed to load the finance board');
+  }
+});
+
+router.post('/finance/sync', async (req, res) => {
+  try {
+    await finance.backfillFromCms();
+    const result = await finance.syncFromStripe();
+    if (result.ok) {
+      req.session.successMessage = 'Finance board synced with Stripe.';
+    } else {
+      req.session.errorMessage = result.errors[0] || 'Stripe sync finished with errors.';
+    }
+  } catch (error) {
+    console.error('Finance sync error:', error);
+    req.session.errorMessage = 'Could not sync the finance board.';
+  }
+  res.redirect('/business/finance');
+});
+
+router.get('/finance/invoices/:id', async (req, res) => {
+  if (!/^[0-9a-f-]{36}$/i.test(req.params.id)) {
+    return res.status(404).send('Invoice not found');
+  }
+  try {
+    const detail = await finance.loadInvoice(req.params.id);
+    if (!detail) return res.status(404).send('Invoice not found');
+    res.render('business/finance/invoice', {
+      title: `${detail.invoice.invoice_number || 'Invoice'} - WTS Admin`,
+      currentPage: 'finance',
+      user: req.user,
+      ...detail,
+    });
+  } catch (error) {
+    console.error('Finance invoice error:', error);
+    res.status(500).send('Failed to load the invoice');
+  }
+});
+
+router.post('/finance/invoices/:id/status', async (req, res) => {
+  try {
+    const actor = req.user && req.user.email ? req.user.email : 'admin';
+    await finance.setInvoiceStatus(req.params.id, req.body.status, actor);
+    req.session.successMessage = 'Invoice status updated.';
+  } catch (error) {
+    req.session.errorMessage = error.message || 'Could not update the invoice.';
+  }
+  res.redirect('/business/finance/invoices/' + req.params.id);
 });
 
 module.exports = router;

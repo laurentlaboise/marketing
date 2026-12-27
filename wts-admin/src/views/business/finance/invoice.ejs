@@ -1,0 +1,172 @@
+<%- include('../../partials/head', { title, bodyClass: 'dashboard-layout' }) %>
+<%- include('../../partials/sidebar', { currentPage, user }) %>
+
+<%
+  const money = (amount, currency) => {
+    if (amount == null || amount === '') return '—';
+    return Number(amount).toFixed(2) + ' ' + (currency || invoice.currency || 'USD');
+  };
+  const when = (value) => value ? new Date(value).toLocaleString('en-GB') : '—';
+%>
+
+<main class="main-content">
+  <%- include('../../partials/header', { user, messages }) %>
+
+  <div class="page-content">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title"><%= invoice.invoice_number || 'Invoice' %></h1>
+        <p class="page-subtitle"><%= invoice.status %> · <%= invoice.collection_method === 'send_invoice' ? 'Send invoice' : 'Charge automatically' %> · <%= invoice.payment_terms || 'Due on receipt' %></p>
+      </div>
+      <div class="page-actions">
+        <a href="/business/finance?tab=invoices" class="btn btn-secondary">Back to Finance</a>
+        <% if (invoice.order_id) { %>
+          <a href="/business/orders/<%= invoice.order_id %>/invoice" class="btn btn-secondary">Printable invoice</a>
+          <% if (invoice.status === 'paid') { %>
+            <a href="/business/orders/<%= invoice.order_id %>/receipt" class="btn btn-secondary">Receipt</a>
+          <% } %>
+        <% } %>
+        <% if (invoice.hosted_invoice_url) { %>
+          <a href="<%= invoice.hosted_invoice_url %>" class="btn btn-secondary" target="_blank" rel="noopener">Hosted invoice</a>
+        <% } %>
+        <% if (invoice.invoice_pdf) { %>
+          <a href="<%= invoice.invoice_pdf %>" class="btn btn-secondary" target="_blank" rel="noopener">Invoice PDF</a>
+        <% } %>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:1rem;">
+      <div class="card-body">
+        <table class="data-table">
+          <tbody>
+            <tr><td>Customer</td><td><%= invoice.customer_name || invoice.customer_email || 'Customer' %><% if (invoice.customer_email) { %> · <%= invoice.customer_email %><% } %></td></tr>
+            <tr><td>Billing</td><td><%= [invoice.billing_line1, invoice.billing_city, invoice.billing_country].filter(Boolean).join(', ') || '—' %></td></tr>
+            <tr><td>Saved payment method</td><td><%= invoice.payment_method_last4 ? ((invoice.payment_method_brand || 'Card') + ' ···· ' + invoice.payment_method_last4) : '—' %></td></tr>
+            <tr><td>Issued</td><td><%= when(invoice.issue_date) %></td></tr>
+            <tr><td>Due</td><td><%= when(invoice.due_date) %></td></tr>
+            <tr><td>Currency</td><td><%= invoice.currency || 'USD' %></td></tr>
+            <tr><td>Subtotal</td><td><%= money(invoice.subtotal) %></td></tr>
+            <tr><td>Tax</td><td><%= money(invoice.tax_amount) %></td></tr>
+            <tr><td>Discount</td><td><%= money(invoice.discount_amount) %></td></tr>
+            <tr><td>Total</td><td><%= money(invoice.total) %></td></tr>
+            <tr><td>Paid</td><td><%= money(invoice.amount_paid) %></td></tr>
+            <tr><td>Amount due</td><td><%= money(invoice.amount_due) %></td></tr>
+            <tr><td>Receipt</td><td><%= invoice.receipt_number || 'Issued when paid' %></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:1rem;">
+      <div class="card-header"><h2 class="card-title">Line items</h2></div>
+      <div class="card-body" style="padding:0;">
+        <table class="table">
+          <thead><tr><th>Description</th><th>Qty</th><th>Unit</th><th>Tax</th><th>Discount</th><th>Amount</th></tr></thead>
+          <tbody>
+            <% items.forEach(function (item) { %>
+            <tr>
+              <td><%= item.description %></td>
+              <td><%= item.quantity %></td>
+              <td><%= money(item.unit_amount) %></td>
+              <td><%= money(item.tax_amount) %></td>
+              <td><%= money(item.discount_amount) %></td>
+              <td><%= money(item.amount) %></td>
+            </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:1rem;">
+      <div class="card-header"><h2 class="card-title">Payment record</h2></div>
+      <div class="card-body">
+        <table class="data-table">
+          <tbody>
+            <tr><td>Payment intent</td><td><%= invoice.stripe_payment_intent || '—' %></td></tr>
+            <tr><td>Charge</td><td><%= invoice.stripe_charge_id || '—' %></td></tr>
+            <tr><td>Stripe invoice</td><td><%= invoice.stripe_invoice_id || '—' %></td></tr>
+            <tr><td>Stripe customer</td><td><%= invoice.stripe_customer_id || '—' %></td></tr>
+            <tr><td>Attempts</td><td><%= invoice.attempt_count || 0 %></td></tr>
+            <tr><td>Next retry</td><td><%= when(invoice.next_payment_attempt) %></td></tr>
+            <tr><td>Stripe receipt</td><td><% if (invoice.receipt_url) { %><a href="<%= invoice.receipt_url %>" target="_blank" rel="noopener">Open receipt</a><% } else { %>—<% } %></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <% if (invoice.metadata && Object.keys(invoice.metadata).length) { %>
+    <div class="card" style="margin-bottom:1rem;">
+      <div class="card-header"><h2 class="card-title">Metadata</h2></div>
+      <div class="card-body">
+        <table class="data-table">
+          <tbody>
+            <% Object.keys(invoice.metadata).forEach(function (key) { %>
+            <tr><td><%= key %></td><td><%= invoice.metadata[key] %></td></tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <% } %>
+
+    <% if (adjustments.length) { %>
+    <div class="card" style="margin-bottom:1rem;">
+      <div class="card-header"><h2 class="card-title">Adjustments</h2></div>
+      <div class="card-body" style="padding:0;">
+        <table class="table">
+          <thead><tr><th>Type</th><th>Status</th><th>Amount</th><th>Reason</th></tr></thead>
+          <tbody>
+            <% adjustments.forEach(function (row) { %>
+            <tr>
+              <td><%= row.kind.replace('_', ' ') %></td>
+              <td><%= row.status || '—' %></td>
+              <td><%= money(row.amount, row.currency) %></td>
+              <td><%= row.reason || '—' %></td>
+            </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <% } %>
+
+    <% if (invoice.status === 'open' || invoice.status === 'draft') { %>
+    <div class="card" style="margin-bottom:1rem;">
+      <div class="card-header"><h2 class="card-title">Close this invoice</h2></div>
+      <div class="card-body" style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+        <form method="POST" action="/business/finance/invoices/<%= invoice.id %>/status">
+          <input type="hidden" name="_csrf" value="<%= typeof csrfToken !== 'undefined' ? csrfToken : '' %>">
+          <input type="hidden" name="status" value="void">
+          <button type="submit" class="btn btn-secondary">Void</button>
+        </form>
+        <form method="POST" action="/business/finance/invoices/<%= invoice.id %>/status">
+          <input type="hidden" name="_csrf" value="<%= typeof csrfToken !== 'undefined' ? csrfToken : '' %>">
+          <input type="hidden" name="status" value="uncollectible">
+          <button type="submit" class="btn btn-secondary">Mark uncollectible</button>
+        </form>
+      </div>
+    </div>
+    <% } %>
+
+    <div class="card">
+      <div class="card-header"><h2 class="card-title">History</h2></div>
+      <div class="card-body" style="padding:0;">
+        <table class="table">
+          <thead><tr><th>When</th><th>Action</th><th>By</th></tr></thead>
+          <tbody>
+            <% audit.forEach(function (row) { %>
+            <tr>
+              <td><%= when(row.created_at) %></td>
+              <td><%= row.action.replace(/_/g, ' ') %></td>
+              <td><%= row.actor || 'system' %></td>
+            </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+
+<%- include('../../partials/footer') %>

@@ -974,6 +974,24 @@ const db = {
         CREATE INDEX IF NOT EXISTS idx_webhook_events_received
         ON payment_webhook_events (received_at DESC)
       `);
+      await client.query(`
+        DO $$
+        BEGIN
+          IF EXISTS (
+            SELECT 1 FROM information_schema.columns
+            WHERE table_name='payment_webhook_events' AND column_name='event_type'
+              AND character_maximum_length IS NOT NULL AND character_maximum_length < 80
+          ) THEN
+            ALTER TABLE payment_webhook_events ALTER COLUMN event_type TYPE VARCHAR(80);
+          END IF;
+          IF NOT EXISTS (
+            SELECT 1 FROM information_schema.columns
+            WHERE table_name='payment_webhook_events' AND column_name='stripe_object_id'
+          ) THEN
+            ALTER TABLE payment_webhook_events ADD COLUMN stripe_object_id VARCHAR(255);
+          END IF;
+        END $$;
+      `);
 
       // Customer portal accounts — completely separate from the admin `users`
       // table. Passwordless: customers sign in via emailed magic links, so
@@ -1012,6 +1030,197 @@ const db = {
             ALTER TABLE customers ADD COLUMN preferred_language VARCHAR(8);
           END IF;
         END $$;
+      `);
+
+      // Finance board: one local copy of the billing objects the CMS needs
+      // to show customers, invoices, quotes, subscriptions, adjustments,
+      // and the ledger. Stripe remains the payment processor; these rows
+      // keep the admin board readable without opening the Stripe Dashboard.
+      await client.query(`
+        CREATE TABLE IF NOT EXISTS finance_customers (
+          id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+          customer_id UUID REFERENCES customers(id) ON DELETE SET NULL,
+          stripe_customer_id VARCHAR(255) UNIQUE,
+          email VARCHAR(255),
+          name VARCHAR(255),
+          company VARCHAR(255),
+          phone VARCHAR(50),
+          billing_line1 TEXT,
+          billing_city VARCHAR(120),
+          billing_country VARCHAR(80),
+          payment_method_brand VARCHAR(40),
+          payment_method_last4 VARCHAR(8),
+          metadata JSONB DEFAULT '{}',
+          created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+          updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )
+      `);
+      await client.query(`
+        CREATE UNIQUE INDEX IF NOT EXISTS idx_finance_customers_cms
+        ON finance_customers (customer_id) WHERE customer_id IS NOT NULL
+      `);
+      await client.query(`
+        CREATE TABLE IF NOT EXISTS finance_invoices (
+          id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+          invoice_number VARCHAR(40) UNIQUE,
+          customer_id UUID,
+          finance_customer_id UUID REFERENCES finance_customers(id) ON DELETE SET NULL,
+          order_id UUID,
+          stripe_invoice_id VARCHAR(255) UNIQUE,
+          stripe_payment_intent VARCHAR(255),
+          stripe_charge_id VARCHAR(255),
+          status VARCHAR(30) NOT NULL DEFAULT 'open',
+          collection_method VARCHAR(40) NOT NULL DEFAULT 'charge_automatically',
+          currency VARCHAR(10) DEFAULT 'USD',
+          issue_date TIMESTAMP,
+          due_date TIMESTAMP,
+          payment_terms VARCHAR(80) DEFAULT 'Due on receipt',
+          subtotal DECIMAL(12,2),
+          tax_amount DECIMAL(12,2) DEFAULT 0,
+          discount_amount DECIMAL(12,2) DEFAULT 0,
+          total DECIMAL(12,2),
+          amount_paid DECIMAL(12,2) DEFAULT 0,
+          amount_due DECIMAL(12,2) DEFAULT 0,
+          hosted_invoice_url TEXT,
+          invoice_pdf TEXT,
+          receipt_number VARCHAR(40),
+          receipt_url TEXT,
+          attempt_count INTEGER DEFAULT 0,
+          next_payment_attempt TIMESTAMP,
+          metadata JSONB DEFAULT '{}',
+          created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+          updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )
+      `);
+      await client.query(`
+        CREATE UNIQUE INDEX IF NOT EXISTS idx_finance_invoices_order
+        ON finance_invoices (order_id) WHERE order_id IS NOT NULL
+      `);
+      await client.query(`
+        CREATE INDEX IF NOT EXISTS idx_finance_invoices_status
+        ON finance_invoices (status, issue_date DESC)
+      `);
+      await client.query(`
+        CREATE TABLE IF NOT EXISTS finance_invoice_items (
+          id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+          invoice_id UUID NOT NULL REFERENCES finance_invoices(id) ON DELETE CASCADE,
+          product_id UUID,
+          description TEXT NOT NULL,
+          quantity INTEGER DEFAULT 1,
+          unit_amount DECIMAL(12,2),
+          amount DECIMAL(12,2),
+          tax_amount DECIMAL(12,2) DEFAULT 0,
+          discount_amount DECIMAL(12,2) DEFAULT 0,
+          metadata JSONB DEFAULT '{}'
+        )
+      `);
+      await client.query(`
+        CREATE TABLE IF NOT EXISTS finance_quotes (
+          id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+          quote_number VARCHAR(40),
+          customer_id UUID,
+          finance_customer_id UUID REFERENCES finance_customers(id) ON DELETE SET NULL,
+          stripe_quote_id VARCHAR(255) UNIQUE,
+          status VARCHAR(30) DEFAULT 'draft',
+          currency VARCHAR(10) DEFAULT 'USD',
+          amount DECIMAL(12,2),
+          description TEXT,
+          accepted_invoice_id UUID,
+          metadata JSONB DEFAULT '{}',
+          created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+          updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )
+      `);
+      await client.query(`
+        CREATE TABLE IF NOT EXISTS finance_subscriptions (
+          id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+          customer_id UUID,
+          finance_customer_id UUID REFERENCES finance_customers(id) ON DELETE SET NULL,
+          product_id UUID,
+          stripe_subscription_id VARCHAR(255) UNIQUE,
+          status VARCHAR(40) DEFAULT 'incomplete',
+          interval VARCHAR(20),
+          amount DECIMAL(12,2),
+          currency VARCHAR(10) DEFAULT 'USD',
+          current_period_start TIMESTAMP,
+          current_period_end TIMESTAMP,
+          cancel_at_period_end BOOLEAN DEFAULT FALSE,
+          metadata JSONB DEFAULT '{}',
+          created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+          updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )
+      `);
+      await client.query(`
+        CREATE TABLE IF NOT EXISTS finance_modifiers (
+          id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+          kind VARCHAR(20) NOT NULL,
+          stripe_id VARCHAR(255) UNIQUE,
+          name VARCHAR(255),
+          percent DECIMAL(8,4),
+          amount DECIMAL(12,2),
+          currency VARCHAR(10),
+          active BOOLEAN DEFAULT TRUE,
+          metadata JSONB DEFAULT '{}',
+          updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )
+      `);
+      await client.query(`
+        CREATE TABLE IF NOT EXISTS finance_adjustments (
+          id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+          kind VARCHAR(20) NOT NULL,
+          stripe_id VARCHAR(255) UNIQUE,
+          invoice_id UUID REFERENCES finance_invoices(id) ON DELETE SET NULL,
+          stripe_charge_id VARCHAR(255),
+          amount DECIMAL(12,2),
+          currency VARCHAR(10) DEFAULT 'USD',
+          status VARCHAR(40),
+          reason TEXT,
+          evidence_due_by TIMESTAMP,
+          metadata JSONB DEFAULT '{}',
+          created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+          updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )
+      `);
+      await client.query(`
+        CREATE TABLE IF NOT EXISTS finance_ledger (
+          id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+          entry_group UUID NOT NULL,
+          account VARCHAR(60) NOT NULL,
+          debit DECIMAL(12,2) DEFAULT 0,
+          credit DECIMAL(12,2) DEFAULT 0,
+          currency VARCHAR(10) DEFAULT 'USD',
+          description TEXT,
+          source_type VARCHAR(40),
+          source_id VARCHAR(80),
+          occurred_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )
+      `);
+      await client.query(`
+        CREATE UNIQUE INDEX IF NOT EXISTS idx_finance_ledger_source
+        ON finance_ledger (source_type, source_id, account)
+        WHERE source_type IS NOT NULL AND source_id IS NOT NULL
+      `);
+      await client.query(`
+        CREATE TABLE IF NOT EXISTS finance_audit_log (
+          id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+          entity_type VARCHAR(40) NOT NULL,
+          entity_id VARCHAR(80),
+          action VARCHAR(60) NOT NULL,
+          actor VARCHAR(120),
+          details JSONB DEFAULT '{}',
+          created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )
+      `);
+      await client.query(`
+        CREATE INDEX IF NOT EXISTS idx_finance_audit_created
+        ON finance_audit_log (created_at DESC)
+      `);
+      await client.query(`
+        CREATE TABLE IF NOT EXISTS finance_sync_state (
+          key VARCHAR(60) PRIMARY KEY,
+          value JSONB DEFAULT '{}',
+          updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )
       `);
 
       // Magic-link login tokens: single-use, short-lived, stored hashed so a

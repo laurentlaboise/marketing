@@ -29,7 +29,7 @@
       content: ['articles', 'seo-terms', 'ai-tools', 'glossary', 'guides'],
       localization: ['translations', 'translation-vendors', 'translation-payouts'],
       workforce: ['leads', 'engagement', 'work-hub'],
-      commerce: ['orders', 'payments', 'customers', 'boards', 'products', 'pricing'],
+      commerce: ['finance', 'orders', 'payments', 'customers', 'boards', 'products', 'pricing'],
       web: ['microsites', 'menus', 'footers', 'footer-settings', 'sidebar', 'form-templates', 'submissions', 'affiliates', 'agencies', 'api-keys'],
     };
     var isOpen = function (key) { return OPERATE[key].includes(currentPage); };
@@ -154,11 +154,9 @@
           <i class="fas fa-chevron-down submenu-arrow"></i>
         </a>
         <ul class="submenu <%= isOpen('commerce') ? 'open' : '' %>">
-          <li><a href="/business/orders" class="<%= currentPage === 'orders' ? 'active' : '' %>"><i class="fas fa-receipt"></i> Orders</a></li>
-          <li><a href="/business/payments" class="<%= currentPage === 'payments' ? 'active' : '' %>"><i class="fas fa-credit-card"></i> Payments</a></li>
+          <li><a href="/business/finance" class="<%= currentPage === 'finance' || currentPage === 'payments' ? 'active' : '' %>"><i class="fas fa-scale-balanced"></i> Finance</a></li>
           <li><a href="/business/customers" class="<%= currentPage === 'customers' ? 'active' : '' %>"><i class="fas fa-user-group"></i> Clients</a></li>
-          <li><a href="/business/products" class="<%= currentPage === 'products' ? 'active' : '' %>"><i class="fas fa-box"></i> Products</a></li>
-          <li><a href="/business/pricing" class="<%= currentPage === 'pricing' ? 'active' : '' %>"><i class="fas fa-tags"></i> Packages</a></li>
+          <li><a href="/business/products" class="<%= currentPage === 'products' || currentPage === 'pricing' ? 'active' : '' %>"><i class="fas fa-box"></i> Products</a></li>
           <% if (typeof featureWhiteboard !== 'undefined' && featureWhiteboard) { %>
           <li><a href="/business/boards" class="<%= currentPage === 'boards' ? 'active' : '' %>"><i class="fas fa-chalkboard"></i> Boards</a></li>
           <% } %>

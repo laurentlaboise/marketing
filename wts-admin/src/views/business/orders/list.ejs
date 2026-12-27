@@ -37,6 +37,37 @@
       </div>
     </div>
 
+    <% if (typeof pendingBank !== 'undefined' && pendingBank.length) { %>
+    <div class="card" style="margin-bottom: 1rem; border-left: 4px solid #f59e0b;">
+      <div class="card-header"><h2 class="card-title">Bank transfers awaiting confirmation (<%= pendingBank.length %>)</h2></div>
+      <div class="card-body">
+        <p style="color:#64748b; font-size:0.88rem; margin-bottom:0.75rem;">
+          Match the reference in your BCEL One statement, then confirm. Mark Paid on the order also unlocks the download.
+        </p>
+        <table class="data-table">
+          <thead><tr><th>Reference</th><th>Client</th><th>Deliverable</th><th>Amount</th><th>Requested</th><th></th></tr></thead>
+          <tbody>
+            <% pendingBank.forEach(function (o) { %>
+            <tr>
+              <td><strong><%= o.reference || o.id.slice(0, 8) %></strong></td>
+              <td><%= o.customer_name || o.customer_email %></td>
+              <td><%= o.asset_title || '—' %></td>
+              <td><%= o.amount %> <%= o.currency %></td>
+              <td><%= new Date(o.created_at).toLocaleString() %></td>
+              <td>
+                <form method="POST" action="/business/payments/orders/<%= o.id %>/confirm" onsubmit="return confirm('Confirm this transfer was received and unlock the download?');">
+                  <input type="hidden" name="_csrf" value="<%= typeof csrfToken !== 'undefined' ? csrfToken : '' %>">
+                  <button type="submit" class="btn btn-primary" style="padding:0.3rem 0.8rem;">Confirm + unlock</button>
+                </form>
+              </td>
+            </tr>
+            <% }); %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <% } %>
+
     <div class="card">
       <div class="card-body" style="padding: 0;">
         <% if (typeof error !== 'undefined' && error) { %>
