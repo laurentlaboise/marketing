@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const { Pool } = require('pg');
 const { startServer, Session, TEST_DB_URL } = require('./helpers');
 
-const PORT = 3221;
+const PORT = 3232;
 let server;
 let pool;
 let orderId;
