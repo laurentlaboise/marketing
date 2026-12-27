@@ -205,7 +205,7 @@ router.get('/search', ensureAuthenticated, searchLimiter, async (req, res) => {
         items: submissions.rows.map((r) => ({
           title: r.name || r.email || 'Submission',
           meta: [r.form_type, r.email, r.status].filter(Boolean).join(' · '),
-          href: '/webdev/submissions',
+          href: `/webdev/submissions/${r.id}`,
         })),
       });
     }

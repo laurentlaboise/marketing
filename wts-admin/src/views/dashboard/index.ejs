@@ -222,9 +222,11 @@
               <% recentSubmissions.forEach(item => { %>
               <tr>
                 <td>
-                  <strong><%= item.name || item.email %></strong>
-                  <br>
-                  <small style="color: var(--gray-500);"><%= item.form_type %> · <%= new Date(item.created_at).toLocaleDateString() %></small>
+                  <a href="/webdev/submissions/<%= item.id %>" style="color: inherit; text-decoration: none;">
+                    <strong><%= item.name || item.email %></strong>
+                    <br>
+                    <small style="color: var(--gray-500);"><%= item.form_type %> · <%= new Date(item.created_at).toLocaleDateString() %></small>
+                  </a>
                 </td>
                 <td style="text-align: right;">
                   <span class="status-badge <%= item.status %>"><%= item.status %></span>

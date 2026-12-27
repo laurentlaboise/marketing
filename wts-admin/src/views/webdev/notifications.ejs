@@ -37,15 +37,24 @@
           <i class="fas fa-<%= n.type === 'success' ? 'check-circle' : n.type === 'warning' ? 'exclamation-triangle' : n.type === 'error' ? 'times-circle' : 'info-circle' %>"></i>
         </div>
         <div class="notification-content">
+          <% if (n.link) { %>
+          <a href="<%= n.link %>" style="color: inherit; text-decoration: none;">
+            <p class="notification-title"><%= n.title %></p>
+            <% if (n.message) { %>
+            <p class="notification-message"><%= n.message %></p>
+            <% } %>
+          </a>
+          <% } else { %>
           <p class="notification-title"><%= n.title %></p>
           <% if (n.message) { %>
           <p class="notification-message"><%= n.message %></p>
+          <% } %>
           <% } %>
           <span class="notification-time"><%= new Date(n.created_at).toLocaleString() %></span>
         </div>
         <div class="notification-actions">
           <% if (n.link) { %>
-          <a href="<%= n.link %>" class="btn btn-sm btn-secondary"><i class="fas fa-arrow-right"></i></a>
+          <a href="<%= n.link %>" class="btn btn-sm btn-secondary" title="Open message"><i class="fas fa-arrow-right"></i> Open</a>
           <% } %>
           <% if (!n.read) { %>
           <form action="/webdev/notifications/<%= n.id %>/read" method="POST" style="display: inline;">

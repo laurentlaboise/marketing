@@ -155,7 +155,7 @@ test('search returns grouped results for seeded content, translation, submission
     assert.ok(byLabel['Form Submissions'], 'Form Submissions group missing');
     const subItem = byLabel['Form Submissions'].find((i) => i.title === 'ZqTopbarZq Submitter');
     assert.ok(subItem, 'seeded submission missing');
-    assert.equal(subItem.href, '/webdev/submissions');
+    assert.match(subItem.href, /^\/webdev\/submissions\/[0-9a-f-]{36}$/i);
 
     // Leads group.
     assert.ok(byLabel['Leads'], 'Leads group missing');

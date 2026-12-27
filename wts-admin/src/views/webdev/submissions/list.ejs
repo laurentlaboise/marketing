@@ -57,6 +57,7 @@
                 <th>Name</th>
                 <th>Email</th>
                 <th>Company</th>
+                <th>Message</th>
                 <th>Status</th>
                 <th>Actions</th>
               </tr>
@@ -81,54 +82,40 @@
                     <%= typeLabels[sub.form_type] || sub.form_type %>
                   </span>
                 </td>
-                <td data-label="Name"><strong><%= sub.name %></strong></td>
+                <td data-label="Name"><a href="/webdev/submissions/<%= sub.id %>"><strong><%= sub.name %></strong></a></td>
                 <td data-label="Email"><a href="mailto:<%= sub.email %>" style="color: var(--color-primary-base);"><%= sub.email %></a></td>
                 <td data-label="Company"><%= sub.company || '-' %></td>
+                <td data-label="Message" style="max-width: 280px;">
+                  <% const preview = String(sub.message || '').replace(/\s+/g, ' ').trim(); %>
+                  <% if (preview) { %>
+                    <a href="/webdev/submissions/<%= sub.id %>" style="color: inherit; text-decoration: none;">
+                      <%= preview.length > 140 ? preview.slice(0, 140) + '…' : preview %>
+                    </a>
+                  <% } else { %>
+                    <span style="color: var(--color-slate-500);">No message</span>
+                  <% } %>
+                </td>
                 <td data-label="Status">
-                  <form action="/webdev/submissions/<%= sub.id %>/status" method="POST" style="display:inline;">
+                  <form action="/webdev/submissions/<%= sub.id %>/status" method="POST" style="display:flex; gap:0.35rem; align-items:center;">
                     <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-                    <select name="status" class="form-input" style="width: auto; min-width: 110px; padding: 0.25rem 0.5rem; font-size: 0.85rem;" onchange="this.form.submit()">
+                    <select name="status" class="form-input" style="width: auto; min-width: 110px; padding: 0.25rem 0.5rem; font-size: 0.85rem;">
                       <option value="new" <%= sub.status === 'new' ? 'selected' : '' %>>New</option>
                       <option value="in-crm" <%= sub.status === 'in-crm' ? 'selected' : '' %>>In CRM</option>
                       <option value="reviewed" <%= sub.status === 'reviewed' ? 'selected' : '' %>>Reviewed</option>
                       <option value="contacted" <%= sub.status === 'contacted' ? 'selected' : '' %>>Contacted</option>
                       <option value="closed" <%= sub.status === 'closed' ? 'selected' : '' %>>Closed</option>
                     </select>
+                    <button type="submit" class="btn btn-sm btn-secondary">Save</button>
                   </form>
                 </td>
                 <td data-label="Actions">
                   <div class="table-actions">
-                    <button type="button" class="btn btn-sm btn-secondary" onclick="toggleDetail(this)" title="View details"><i class="fas fa-eye"></i></button>
+                    <a href="/webdev/submissions/<%= sub.id %>" class="btn btn-sm btn-secondary" title="Read message"><i class="fas fa-envelope-open-text"></i> Read</a>
                     <form action="/webdev/submissions/<%= sub.id %>/delete" method="POST" style="display: inline;">
                       <input type="hidden" name="_csrf" value="<%= csrfToken %>">
                       <button type="submit" class="btn btn-sm btn-danger" data-confirm-delete><i class="fas fa-trash"></i></button>
                     </form>
                   </div>
-                </td>
-              </tr>
-              <!-- Expandable detail row -->
-              <tr class="detail-row" style="display: none;">
-                <td colspan="7" style="background: #f8fafc; padding: 1rem 1.5rem;">
-                  <div class="responsive-grid-2" style="max-width: 800px;">
-                    <% if (sub.phone) { %>
-                    <div><strong>Phone:</strong> <%= sub.phone %></div>
-                    <% } %>
-                    <% if (sub.company) { %>
-                    <div><strong>Company:</strong> <%= sub.company %></div>
-                    <% } %>
-                  </div>
-                  <% if (sub.message) { %>
-                  <div style="margin-top: 0.75rem;">
-                    <strong>Message:</strong>
-                    <p style="margin-top: 0.25rem; white-space: pre-wrap; color: var(--color-slate-700, #334155);"><%= sub.message %></p>
-                  </div>
-                  <% } %>
-                  <% if (sub.metadata && Object.keys(sub.metadata).length > 0) { %>
-                  <div style="margin-top: 0.75rem;">
-                    <strong>Additional Data:</strong>
-                    <pre style="margin-top: 0.25rem; font-size: 0.85rem; background: #e2e8f0; padding: 0.5rem; border-radius: 6px; overflow-x: auto;"><%= JSON.stringify(sub.metadata, null, 2) %></pre>
-                  </div>
-                  <% } %>
                 </td>
               </tr>
               <% }); %>
@@ -146,17 +133,5 @@
     </div>
   </div>
 </main>
-
-<script nonce="<%= cspNonce %>">
-function toggleDetail(btn) {
-  const row = btn.closest('tr');
-  const detailRow = row.nextElementSibling;
-  if (detailRow && detailRow.classList.contains('detail-row')) {
-    const isVisible = detailRow.style.display !== 'none';
-    detailRow.style.display = isVisible ? 'none' : 'table-row';
-    btn.querySelector('i').className = isVisible ? 'fas fa-eye' : 'fas fa-eye-slash';
-  }
-}
-</script>
 
 <%- include('../../partials/footer') %>

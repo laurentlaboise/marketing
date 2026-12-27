@@ -624,6 +624,7 @@ function initNotifications() {
     if (link.startsWith('/translations')) return 'Localization';
     if (link.startsWith('/partners')) return 'Partners';
     if (link.startsWith('/workforce')) return 'Workforce';
+    if (link.startsWith('/webdev/submissions')) return 'Inbox';
     return 'System';
   }
 

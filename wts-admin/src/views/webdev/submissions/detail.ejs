@@ -1,0 +1,104 @@
+<%- include('../../partials/head', { title, bodyClass: 'dashboard-layout' }) %>
+<%- include('../../partials/sidebar', { currentPage, user }) %>
+
+<main class="main-content">
+  <%- include('../../partials/header', { user, messages }) %>
+
+  <div class="page-content">
+    <nav class="breadcrumb">
+      <a href="/dashboard">Dashboard</a>
+      <i class="fas fa-chevron-right"></i>
+      <a href="/webdev/submissions">Submissions</a>
+      <i class="fas fa-chevron-right"></i>
+      <span><%= submission.name %></span>
+    </nav>
+
+    <div class="page-header">
+      <div>
+        <h1 class="page-title"><%= submission.name %></h1>
+        <p class="page-subtitle">
+          <%= submission.form_type %>
+          · <%= new Date(submission.created_at).toLocaleString() %>
+        </p>
+      </div>
+      <div class="page-actions">
+        <a href="mailto:<%= submission.email %>" class="btn btn-primary">
+          <i class="fas fa-reply"></i> Reply by email
+        </a>
+        <a href="/webdev/submissions" class="btn btn-secondary">Back to inbox</a>
+      </div>
+    </div>
+
+    <% if (typeof successMessage !== 'undefined' && successMessage) { %>
+    <div class="alert alert-success" style="margin-bottom: 1rem; padding: 0.75rem 1rem; background: #d1fae5; color: #065f46; border-radius: 8px;">
+      <i class="fas fa-check-circle"></i> <%= successMessage %>
+    </div>
+    <% } %>
+    <% if (typeof errorMessage !== 'undefined' && errorMessage) { %>
+    <div class="alert alert-danger" style="margin-bottom: 1rem; padding: 0.75rem 1rem; background: #fee2e2; color: #991b1b; border-radius: 8px;">
+      <i class="fas fa-exclamation-circle"></i> <%= errorMessage %>
+    </div>
+    <% } %>
+
+    <div class="card" style="margin-bottom: 1rem;">
+      <div class="card-body">
+        <div class="responsive-grid-2" style="gap: 1rem;">
+          <div><strong>Email:</strong> <a href="mailto:<%= submission.email %>"><%= submission.email %></a></div>
+          <div><strong>Phone:</strong> <%= submission.phone || '—' %></div>
+          <div><strong>Company:</strong> <%= submission.company || '—' %></div>
+          <div><strong>Status:</strong> <%= submission.status %></div>
+        </div>
+        <% if (lead) { %>
+        <p style="margin: 1rem 0 0;">
+          Also copied into Leads CRM as <a href="/workforce/leads"><%= lead.status %></a>.
+          Worker payout buttons there do not open this message.
+        </p>
+        <% } %>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom: 1rem;">
+      <div class="card-header">
+        <h2 class="card-title">Message</h2>
+      </div>
+      <div class="card-body">
+        <% if (submission.message) { %>
+        <p style="margin: 0; white-space: pre-wrap; color: var(--color-slate-700, #334155);"><%= submission.message %></p>
+        <% } else { %>
+        <p style="margin: 0; color: var(--color-slate-500);">This submission has no message text.</p>
+        <% } %>
+      </div>
+    </div>
+
+    <% if (submission.metadata && Object.keys(submission.metadata).length > 0) { %>
+    <div class="card" style="margin-bottom: 1rem;">
+      <div class="card-header">
+        <h2 class="card-title">Form answers</h2>
+      </div>
+      <div class="card-body">
+        <pre style="margin: 0; font-size: 0.85rem; background: #e2e8f0; padding: 0.75rem; border-radius: 6px; overflow-x: auto;"><%= JSON.stringify(submission.metadata, null, 2) %></pre>
+      </div>
+    </div>
+    <% } %>
+
+    <div class="card">
+      <div class="card-body">
+        <form action="/webdev/submissions/<%= submission.id %>/status" method="POST" style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <input type="hidden" name="return_to" value="/webdev/submissions/<%= submission.id %>">
+          <label for="submission-status"><strong>Status</strong></label>
+          <select id="submission-status" name="status" class="form-input" style="width:auto;">
+            <option value="new" <%= submission.status === 'new' ? 'selected' : '' %>>New</option>
+            <option value="in-crm" <%= submission.status === 'in-crm' ? 'selected' : '' %>>In CRM</option>
+            <option value="reviewed" <%= submission.status === 'reviewed' ? 'selected' : '' %>>Reviewed</option>
+            <option value="contacted" <%= submission.status === 'contacted' ? 'selected' : '' %>>Contacted</option>
+            <option value="closed" <%= submission.status === 'closed' ? 'selected' : '' %>>Closed</option>
+          </select>
+          <button type="submit" class="btn btn-secondary">Save status</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</main>
+
+<%- include('../../partials/footer') %>

@@ -1735,14 +1735,16 @@ router.post('/submissions', formLimiter, async (req, res) => {
     // so the notification builder never throws on an unlabeled form_type.
     const typeLabel = typeLabels[form_type] || 'Form Submission';
     const notifTitle = `New ${typeLabel}`;
-    const notifMessage = `${name} (${email})${company ? ' from ' + company : ''} submitted a ${typeLabel.toLowerCase()}.`;
+    const excerpt = String(message || '').replace(/\s+/g, ' ').trim().slice(0, 180);
+    const notifMessage = `${name} (${email})${company ? ' from ' + company : ''} submitted a ${typeLabel.toLowerCase()}.${excerpt ? ' ' + excerpt : ''}`;
+    const notifLink = `/webdev/submissions/${inserted.rows[0].id}`;
 
     const admins = await db.query("SELECT id FROM users WHERE role IN ('admin', 'superadmin')");
     for (const admin of admins.rows) {
       await db.query(
         `INSERT INTO notifications (user_id, type, title, message, link)
-         VALUES ($1, 'info', $2, $3, '/webdev/submissions')`,
-        [admin.id, notifTitle, notifMessage]
+         VALUES ($1, 'info', $2, $3, $4)`,
+        [admin.id, notifTitle, notifMessage, notifLink]
       );
     }
 
