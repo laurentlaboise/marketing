@@ -1,12 +1,13 @@
 /**
- * Central GA4 configuration for wordsthatsells.com.
+ * Central Google measurement configuration for wordsthatsells.com.
  *
- * Single source of truth consumed by scripts/inject-ga.js.
- * Measurement ID is the live gtag.js property (not a GTM container).
- * GA_MEASUREMENT_ID wins over the hard-coded default.
+ * GTM-MHF9BQ5D is the sitewide container. It loads GA4 G-LMRKC1VBBB.
+ * GA_MEASUREMENT_ID remains the Analytics property used by reporting.
+ * GTM_CONTAINER_ID wins over the hard-coded container default.
  */
 
 const MEASUREMENT_ID = process.env.GA_MEASUREMENT_ID || 'G-LMRKC1VBBB';
+const CONTAINER_ID = process.env.GTM_CONTAINER_ID || 'GTM-MHF9BQ5D';
 
 const GA_ENABLED = true;
 
@@ -14,9 +15,9 @@ const LANGS = ['en', 'th', 'fr', 'la', 'lo'];
 const LANG = LANGS.join('|');
 
 /**
- * Pages that were missing the shared gtag snippet (tool slugs + glossary
+ * Pages that were missing the shared measurement snippet (tool slugs + glossary
  * terms). Category indexes, homepage, articles, and marketing chrome already
- * include G-LMRKC1VBBB in their templates — do not re-inject there.
+ * include the snippet in their templates — do not re-inject there.
  */
 const INCLUDE_PATTERNS = [
   new RegExp(`^(?:${LANG})/resources/ai-tools/[^/]+/index\\.html$`),
@@ -35,6 +36,7 @@ const WALK_ROOTS = LANGS;
 
 module.exports = {
   MEASUREMENT_ID,
+  CONTAINER_ID,
   GA_ENABLED,
   LANGS,
   INCLUDE_PATTERNS,

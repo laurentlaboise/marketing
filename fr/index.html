@@ -1,6 +1,24 @@
 <!DOCTYPE html>
 <html lang="fr" id="top">
 <head>
+<!-- wts-consent:start -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+    functionality_storage: 'granted',
+    security_storage: 'granted',
+    wait_for_update: 500
+  });
+  gtag('set', 'ads_data_redaction', true);
+  gtag('set', 'url_passthrough', true);
+</script>
+<!-- wts-consent:end -->
+
     <meta charset="UTF-8">
     <meta name="google-adsense-account" content="ca-pub-8300153677207733">
 
@@ -188,8 +206,20 @@ src="https://www.facebook.com/tr?id=870830501505334&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
 <!-- wts-pixel:head:end -->
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-MHF9BQ5D');</script>
+<!-- End Google Tag Manager -->
+<!-- GA4 G-LMRKC1VBBB -->
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MHF9BQ5D"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 
     <header class="hero-section">
     <div class="hero-background">
@@ -496,17 +526,10 @@ src="https://www.facebook.com/tr?id=870830501505334&ev=PageView&noscript=1"
     </div>
 
     
-    <!-- Analytics after content so it never competes with LCP -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-LMRKC1VBBB"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-LMRKC1VBBB', { transport_type: 'beacon' });
-    </script>
     <script type="module" src="/js/main.js"></script>
     <script src="/js/services/page-sidebar.js" defer></script>
 
     <script src="/js/services/footer-loader.js"></script>
+<script src="/js/google-consent.js" defer></script>
 </body>
 </html>
