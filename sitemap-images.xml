@@ -1485,12 +1485,12 @@
       <image:caption>Pika logo</image:caption>
     </image:image>
   </url>
-  <url>
+    <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/pinecone/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Pinecone logo</image:title>
-      <image:caption>Pinecone logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/pinecone-featured.webp</image:loc>
+      <image:title>Pinecone Vector Database Architecture and RAG Workflow</image:title>
+      <image:caption>An illustration showing Pinecone vector database architecture, converting documents into embeddings, processing through a crystalline vector structure, and delivering semantic search results and RAG answers.</image:caption>
     </image:image>
   </url>
     <url>
