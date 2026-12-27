@@ -309,12 +309,12 @@
       <image:caption>Bardeen AI logo</image:caption>
     </image:image>
   </url>
-  <url>
+    <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/bardeen/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Bardeen logo</image:title>
-      <image:caption>Bardeen logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/bardeen-featured.webp</image:loc>
+      <image:title>Bardeen Browser Automation Workflow</image:title>
+      <image:caption>An overview of Bardeen browser automation showcasing task triggers, playbook steps, CRM updates, and run history in a visual workflow.</image:caption>
     </image:image>
   </url>
     <url>
