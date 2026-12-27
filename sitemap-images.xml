@@ -357,12 +357,12 @@
       <image:caption>Brevo logo</image:caption>
     </image:image>
   </url>
-  <url>
+    <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/bubble/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Bubble logo</image:title>
-      <image:caption>Bubble logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/bubble-featured.webp</image:loc>
+      <image:title>Bubble No-Code App Builder</image:title>
+      <image:caption>A developer using a laptop while conceptualizing an application with Bubble, the visual no-code app builder showing data schemas, workflows, and logic.</image:caption>
     </image:image>
   </url>
   <url>
