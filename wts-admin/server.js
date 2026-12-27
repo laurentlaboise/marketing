@@ -136,7 +136,9 @@ app.use((req, res, next) => {
   (allowsLargeBody(req) ? urlencodedLarge : urlencodedDefault)(req, res, next);
 });
 
-// Static files
+// Static files. /favicon.ico is served from public/favicon.ico by this
+// middleware, so browsers that request the default icon get the file
+// without a separate filesystem route.
 app.use(express.static(path.join(__dirname, 'public')));
 
 // The shared article-sidebar module (js/services/article-sidebar.js at the

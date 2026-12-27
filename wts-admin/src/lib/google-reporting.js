@@ -57,9 +57,18 @@ function loadServiceAccount() {
   return null;
 }
 
+function loadAdsenseOAuth() {
+  const clientId = (process.env.GOOGLE_CLIENT_ID || '').trim();
+  const clientSecret = (process.env.GOOGLE_CLIENT_SECRET || '').trim();
+  const refreshToken = (process.env.GOOGLE_REPORTING_REFRESH_TOKEN || '').trim();
+  if (!clientId || !clientSecret || !refreshToken) return null;
+  return { clientId, clientSecret, refreshToken };
+}
+
 function googleReportingStatus() {
   const serviceAccount = loadServiceAccount();
   const hasAccount = Boolean(serviceAccount && serviceAccount.client_email && serviceAccount.private_key);
+  const adsenseOAuth = loadAdsenseOAuth();
   return {
     ga4: {
       configured: Boolean(hasAccount),
@@ -71,7 +80,7 @@ function googleReportingStatus() {
       siteUrl: process.env.SEARCH_CONSOLE_SITE_URL || DEFAULT_SEARCH_CONSOLE_SITE,
     },
     adsense: {
-      configured: Boolean(hasAccount),
+      configured: Boolean(adsenseOAuth || hasAccount),
       publisherId: PUBLISHER_ID,
     },
     ads: {
@@ -116,6 +125,27 @@ async function getAccessToken(serviceAccount, scopes) {
   const payload = await response.json();
   if (!payload.access_token) {
     throw new Error('Google token response missing access_token');
+  }
+  return payload.access_token;
+}
+
+async function getRefreshTokenAccessToken(oauth) {
+  const response = await fetch(TOKEN_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({
+      client_id: oauth.clientId,
+      client_secret: oauth.clientSecret,
+      refresh_token: oauth.refreshToken,
+      grant_type: 'refresh_token',
+    }),
+  });
+  if (!response.ok) {
+    throw new Error(`Google refresh token request failed (${response.status})`);
+  }
+  const payload = await response.json();
+  if (!payload.access_token) {
+    throw new Error('Google refresh token response missing access_token');
   }
   return payload.access_token;
 }
@@ -228,48 +258,52 @@ async function loadGoogleDashboardStats() {
   };
 
   const serviceAccount = loadServiceAccount();
-  if (!serviceAccount) return result;
+  const adsenseOAuth = loadAdsenseOAuth();
+  if (!serviceAccount && !adsenseOAuth) return result;
 
-  try {
-    const token = await getAccessToken(serviceAccount, [
-      'https://www.googleapis.com/auth/analytics.readonly',
-      'https://www.googleapis.com/auth/webmasters.readonly',
-      'https://www.googleapis.com/auth/adsense.readonly',
-    ]);
+  if (serviceAccount) {
+    try {
+      const token = await getAccessToken(serviceAccount, [
+        'https://www.googleapis.com/auth/analytics.readonly',
+        'https://www.googleapis.com/auth/webmasters.readonly',
+      ]);
 
-    if (status.ga4.configured) {
-      try {
-        result.ga4 = { ...(await fetchGa4Stats(token, status.ga4.propertyId, range)), range };
-      } catch (error) {
-        result.ga4 = { connected: false, range, error: 'GA4 figures unavailable' };
+      if (status.ga4.configured) {
+        try {
+          result.ga4 = { ...(await fetchGa4Stats(token, status.ga4.propertyId, range)), range };
+        } catch (error) {
+          result.ga4 = { connected: false, range, error: 'GA4 figures unavailable' };
+        }
       }
-    }
 
-    if (status.searchConsole.configured) {
-      try {
-        result.searchConsole = {
-          ...(await fetchSearchConsoleStats(token, status.searchConsole.siteUrl, range)),
-          range,
-        };
-      } catch (error) {
-        result.searchConsole = { connected: false, range, error: 'Search Console figures unavailable' };
+      if (status.searchConsole.configured) {
+        try {
+          result.searchConsole = {
+            ...(await fetchSearchConsoleStats(token, status.searchConsole.siteUrl, range)),
+            range,
+          };
+        } catch (error) {
+          result.searchConsole = { connected: false, range, error: 'Search Console figures unavailable' };
+        }
       }
+    } catch (error) {
+      result.ga4 = { connected: false, range, error: 'Google reporting login failed' };
+      result.searchConsole = { connected: false, range, error: 'Google reporting login failed' };
     }
+  }
 
-    if (status.adsense.configured) {
-      try {
-        result.adsense = {
-          ...(await fetchAdsenseStats(token, process.env.ADSENSE_ACCOUNT_ID || PUBLISHER_ID, range)),
-          range,
-        };
-      } catch (error) {
-        result.adsense = { connected: false, range, error: 'AdSense figures unavailable' };
-      }
+  if (status.adsense.configured) {
+    try {
+      const adsenseToken = adsenseOAuth
+        ? await getRefreshTokenAccessToken(adsenseOAuth)
+        : await getAccessToken(serviceAccount, ['https://www.googleapis.com/auth/adsense.readonly']);
+      result.adsense = {
+        ...(await fetchAdsenseStats(adsenseToken, process.env.ADSENSE_ACCOUNT_ID || PUBLISHER_ID, range)),
+        range,
+      };
+    } catch (error) {
+      result.adsense = { connected: false, range, error: 'AdSense figures unavailable' };
     }
-  } catch (error) {
-    result.ga4 = { connected: false, range, error: 'Google reporting login failed' };
-    result.searchConsole = { connected: false, range, error: 'Google reporting login failed' };
-    result.adsense = { connected: false, range, error: 'Google reporting login failed' };
   }
 
   return result;

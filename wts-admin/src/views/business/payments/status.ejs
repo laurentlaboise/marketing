@@ -18,6 +18,18 @@
         <table class="data-table">
           <tbody>
             <tr>
+              <td>Stripe API connection</td>
+              <td>
+                <% if (stripe.apiReachable) { %>
+                  <span style="color:#16a34a;font-weight:600;">&#10003; connected</span>
+                  &middot; Stripe answered in <strong><%= stripe.apiLivemode ? 'live' : 'test' %></strong> mode
+                <% } else { %>
+                  <span style="color:#b91c1c;font-weight:600;">&#10007; not connected</span>
+                  <% if (stripe.apiError) { %> — <%= stripe.apiError %><% } %>
+                <% } %>
+              </td>
+            </tr>
+            <tr>
               <td>Stripe secret key</td>
               <td>
                 <% if (stripe.keyPresent) { %>
@@ -41,7 +53,7 @@
                 <% } %>
                 <div style="color:#64748b;font-size:0.85rem;margin-top:0.25rem;">
                   Endpoint: <code>https://admin.wordsthatsells.com/api/payments/webhook</code>
-                  &middot; events: <code>checkout.session.completed</code>, <code>checkout.session.expired</code>
+                  &middot; events: <code>checkout.session.completed</code>, <code>checkout.session.async_payment_succeeded</code>, <code>checkout.session.async_payment_failed</code>, <code>checkout.session.expired</code>
                 </div>
               </td>
             </tr>

@@ -10,6 +10,8 @@ const { normalizeTiers, normalizePriceOptions } = require('../utils/pricing');
 const { upsertCustomer, linkOrdersByEmail, issueLoginLink } = require('./portal');
 const { sendEmail } = require('../utils/mailer');
 const { translate } = require('../lib/i18n');
+const billingDocuments = require('../lib/billing-documents');
+const { formatMoney } = require('../lib/format');
 const multer = require('multer');
 const escapeHtml = require('escape-html');
 
@@ -925,12 +927,16 @@ router.get('/payments', async (req, res) => {
       const v = (r.rows[0] && r.rows[0].value) || '';
       if (PK_RE.test(v)) dbPk = v;
     } catch (e) { /* settings table missing = not configured */ }
+    const stripeLive = await billingDocuments.checkStripeConnection();
     const stripe = {
       keyPresent: !!key,
       keyMode: key.startsWith('sk_live') ? 'live' : (key.startsWith('sk_test') ? 'test' : (key ? 'unknown' : null)),
       keyLast4: key ? key.slice(-4) : null,
       webhookSecretPresent: !!whsec,
       webhookSecretLast4: whsec ? whsec.slice(-4) : null,
+      apiReachable: stripeLive.apiReachable,
+      apiLivemode: stripeLive.livemode,
+      apiError: stripeLive.error,
       publishable: {
         value: envPk || dbPk,
         source: envPk ? 'env' : (dbPk ? 'admin' : null),
@@ -1029,6 +1035,11 @@ router.post('/payments/orders/:id/confirm', async (req, res) => {
       req.flash && req.flash('error', 'Order not found or already confirmed.');
       return res.redirect('/business/payments');
     }
+    try {
+      await billingDocuments.issueDocumentsForOrder(order.id);
+    } catch (e) {
+      console.warn('Receipt issue after BCEL confirm failed:', e.message);
+    }
     const meta = order.metadata || {};
     if (meta.kind === 'board_asset' && meta.board_asset_id && process.env.FEATURE_WHITEBOARD === '1') {
       try {
@@ -1060,6 +1071,16 @@ router.get('/orders', async (req, res) => {
       params.push(method);
     }
     const where = conditions.length ? ' WHERE ' + conditions.join(' AND ') : '';
+    try {
+      await billingDocuments.reconcilePendingStripeOrders(50);
+    } catch (e) {
+      console.warn('Stripe order reconcile failed:', e.message);
+    }
+    try {
+      await billingDocuments.backfillRecentDocuments(200);
+    } catch (e) {
+      console.warn('Order document backfill failed:', e.message);
+    }
     const result = await db.query(
       `SELECT o.*, p.name AS product_name, p.slug AS product_slug
        FROM orders o LEFT JOIN products p ON o.product_id = p.id
@@ -1099,6 +1120,11 @@ router.post('/orders/:id/status', async (req, res) => {
       'UPDATE orders SET status = $1, updated_at = CURRENT_TIMESTAMP WHERE id = $2',
       [next, req.params.id]
     );
+    try {
+      await billingDocuments.issueDocumentsForOrder(req.params.id, { syncStripe: next === 'completed' });
+    } catch (e) {
+      console.warn('Billing documents after status change failed:', e.message);
+    }
     req.session.successMessage = next === 'completed'
       ? 'Order marked as paid'
       : `Order marked as ${next.replace('_', ' ')}`;
@@ -1111,6 +1137,89 @@ router.post('/orders/:id/status', async (req, res) => {
   if (req.body.filter_status) qs.set('status', req.body.filter_status);
   if (req.body.filter_method) qs.set('method', req.body.filter_method);
   res.redirect('/business/orders' + (qs.toString() ? '?' + qs.toString() : ''));
+});
+
+function orderDocumentView(order) {
+  const meta = order.metadata || {};
+  const amountLabel = order.amount != null
+    ? formatMoney(order.amount, order.currency || 'USD', 'en')
+    : 'Amount confirmed by Stripe';
+  const lakLabel = meta.price_lak
+    ? formatMoney(meta.price_lak, 'LAK', 'en')
+    : '';
+  return {
+    order,
+    seller: billingDocuments.SELLER,
+    customerLabel: billingDocuments.customerLabel(order),
+    paymentMethodLabel: billingDocuments.paymentMethodLabel(order),
+    amountLabel,
+    lakLabel,
+  };
+}
+
+async function loadOrderForDocuments(req, res, { receipt = false } = {}) {
+  if (!/^[0-9a-f-]{36}$/i.test(req.params.id)) {
+    res.status(404).send('Order not found');
+    return null;
+  }
+  const order = await billingDocuments.issueDocumentsForOrder(req.params.id, { syncStripe: true });
+  if (!order) {
+    res.status(404).send('Order not found');
+    return null;
+  }
+  if (receipt && !billingDocuments.canIssueReceipt(order)) {
+    req.session.errorMessage = 'A receipt is issued after the payment is completed.';
+    res.redirect('/business/orders/' + order.id);
+    return null;
+  }
+  return order;
+}
+
+router.get('/orders/:id', async (req, res) => {
+  try {
+    const order = await loadOrderForDocuments(req, res);
+    if (!order) return;
+    res.render('business/orders/detail', {
+      title: 'Order - WTS Admin',
+      currentPage: 'orders',
+      user: req.user,
+      ...orderDocumentView(order),
+    });
+  } catch (error) {
+    console.error('Order detail error:', error);
+    req.session.errorMessage = 'Failed to load the order';
+    res.redirect('/business/orders');
+  }
+});
+
+router.get('/orders/:id/invoice', async (req, res) => {
+  try {
+    const order = await loadOrderForDocuments(req, res);
+    if (!order) return;
+    res.render('business/orders/document', {
+      title: `${order.invoice_number || 'Invoice'} - WTS Admin`,
+      kind: 'invoice',
+      ...orderDocumentView(order),
+    });
+  } catch (error) {
+    console.error('Invoice error:', error);
+    res.status(500).send('Failed to load the invoice');
+  }
+});
+
+router.get('/orders/:id/receipt', async (req, res) => {
+  try {
+    const order = await loadOrderForDocuments(req, res, { receipt: true });
+    if (!order) return;
+    res.render('business/orders/document', {
+      title: `${order.receipt_number || 'Receipt'} - WTS Admin`,
+      kind: 'receipt',
+      ...orderDocumentView(order),
+    });
+  } catch (error) {
+    console.error('Receipt error:', error);
+    res.status(500).send('Failed to load the receipt');
+  }
 });
 
 // ==================== CUSTOMERS (portal accounts) ====================

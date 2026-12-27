@@ -9,6 +9,7 @@ const {
 const { sendEmail } = require('../utils/mailer');
 const { translate } = require('../lib/i18n');
 const { upsertCustomer, linkOrdersByEmail } = require('./portal');
+const billingDocuments = require('../lib/billing-documents');
 
 const router = express.Router();
 
@@ -87,7 +88,6 @@ router.post('/create-checkout-session', express.json(), async (req, res) => {
     };
 
     const sessionConfig = {
-      payment_method_types: ['card'],
       mode: isSubscription ? 'subscription' : 'payment',
       success_url: `${baseUrl}/en/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${baseUrl}/en/checkout/cancel`,
@@ -262,6 +262,11 @@ router.post('/create-checkout-session', express.json(), async (req, res) => {
       [product.id, 'pending@checkout.com', orderAmount, product.currency || 'USD', session.id, 'pending',
        product.sku || null, orderQuantity, orderUnitPrice]
     );
+    try {
+      await billingDocuments.issueDocumentsForSession(session.id);
+    } catch (e) {
+      console.warn('Invoice issue after checkout failed:', e.message);
+    }
 
     res.json({ url: session.url, session_id: session.id });
   } catch (error) {
@@ -361,6 +366,11 @@ router.post('/bcel-order', express.json(), async (req, res) => {
       `UPDATE orders SET metadata = metadata || $1 WHERE id = $2`,
       [JSON.stringify({ reference }), insert.rows[0].id]
     );
+    try {
+      await billingDocuments.issueDocumentsForOrder(insert.rows[0].id);
+    } catch (e) {
+      console.warn('Invoice issue after BCEL order failed:', e.message);
+    }
 
     res.json({
       order_id: insert.rows[0].id,
@@ -461,8 +471,21 @@ router.post('/webhook', express.raw({ type: 'application/json' }), async (req, r
 
   // Handle the event
   switch (event.type) {
-    case 'checkout.session.completed': {
+    case 'checkout.session.completed':
+    case 'checkout.session.async_payment_succeeded': {
       const session = event.data.object;
+
+      // Delayed methods can complete checkout before the money arrives.
+      // Leave those orders pending until Stripe confirms the payment.
+      if (session.payment_status === 'unpaid') {
+        try {
+          await db.query(
+            'INSERT INTO payment_webhook_events (event_type, stripe_session_id, outcome) VALUES ($1, $2, $3)',
+            [event.type, session.id, 'payment still unpaid']
+          );
+        } catch (e) { /* trail is best-effort */ }
+        break;
+      }
 
       // Orders paid via a durable Stripe Price ID are inserted with a null
       // amount (Stripe owns the price) — backfill the actually-charged total
@@ -476,13 +499,15 @@ router.post('/webhook', express.raw({ type: 'application/json' }), async (req, r
           customer_email = $1,
           customer_name = $2,
           stripe_payment_intent = $3,
-          amount = COALESCE(amount, $4),
+          stripe_payment_status = $4,
+          amount = COALESCE(amount, $5),
           updated_at = CURRENT_TIMESTAMP
-         WHERE stripe_session_id = $5`,
+         WHERE stripe_session_id = $6`,
         [
           session.customer_details?.email || session.customer_email || 'unknown',
           session.customer_details?.name || '',
-          session.payment_intent || '',
+          typeof session.payment_intent === 'string' ? session.payment_intent : '',
+          session.payment_status || 'paid',
           paidTotal,
           session.id
         ]
@@ -531,9 +556,31 @@ router.post('/webhook', express.raw({ type: 'application/json' }), async (req, r
         }
       }
       try {
+        await billingDocuments.issueDocumentsForSession(session.id);
+        outcome += ' + receipt issued';
+      } catch (e) {
+        console.warn('Receipt issue after Stripe payment failed:', e.message);
+      }
+      try {
         await db.query(
           'INSERT INTO payment_webhook_events (event_type, stripe_session_id, outcome) VALUES ($1, $2, $3)',
           [event.type, session.id, outcome.slice(0, 200)]
+        );
+      } catch (e) { /* trail is best-effort */ }
+      break;
+    }
+
+    case 'checkout.session.async_payment_failed': {
+      const session = event.data.object;
+      await db.query(
+        `UPDATE orders SET status = 'cancelled', stripe_payment_status = 'failed', updated_at = CURRENT_TIMESTAMP
+         WHERE stripe_session_id = $1 AND status <> 'completed'`,
+        [session.id]
+      );
+      try {
+        await db.query(
+          'INSERT INTO payment_webhook_events (event_type, stripe_session_id, outcome) VALUES ($1, $2, $3)',
+          [event.type, session.id, 'async payment failed']
         );
       } catch (e) { /* trail is best-effort */ }
       break;
@@ -577,7 +624,19 @@ router.get('/order-status/:session_id', async (req, res) => {
       return res.status(404).json({ error: 'Order not found' });
     }
 
-    const order = result.rows[0];
+    try {
+      await billingDocuments.syncStripeSession(req.params.session_id);
+    } catch (e) {
+      console.warn('Stripe session sync on order status failed:', e.message);
+    }
+    const refreshed = await db.query(
+      `SELECT o.*, p.name as product_name, p.download_url, p.product_type, p.service_page
+       FROM orders o
+       LEFT JOIN products p ON o.product_id = p.id
+       WHERE o.stripe_session_id = $1`,
+      [req.params.session_id]
+    );
+    const order = refreshed.rows[0] || result.rows[0];
     const responseData = {
       status: order.status,
       product_name: order.product_name,

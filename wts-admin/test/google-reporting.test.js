@@ -7,10 +7,12 @@ test('Google dashboard stays disconnected until Railway has reporting credential
     json: process.env.GOOGLE_SERVICE_ACCOUNT_JSON,
     creds: process.env.GOOGLE_APPLICATION_CREDENTIALS,
     ga4: process.env.GA4_PROPERTY_ID,
+    refresh: process.env.GOOGLE_REPORTING_REFRESH_TOKEN,
   };
   delete process.env.GOOGLE_SERVICE_ACCOUNT_JSON;
   delete process.env.GOOGLE_APPLICATION_CREDENTIALS;
   delete process.env.GA4_PROPERTY_ID;
+  delete process.env.GOOGLE_REPORTING_REFRESH_TOKEN;
   try {
     const status = googleReportingStatus();
     assert.equal(status.ga4.configured, false);
@@ -34,5 +36,7 @@ test('Google dashboard stays disconnected until Railway has reporting credential
     else process.env.GOOGLE_APPLICATION_CREDENTIALS = previous.creds;
     if (previous.ga4 === undefined) delete process.env.GA4_PROPERTY_ID;
     else process.env.GA4_PROPERTY_ID = previous.ga4;
+    if (previous.refresh === undefined) delete process.env.GOOGLE_REPORTING_REFRESH_TOKEN;
+    else process.env.GOOGLE_REPORTING_REFRESH_TOKEN = previous.refresh;
   }
 });
