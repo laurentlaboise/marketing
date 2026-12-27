@@ -485,12 +485,12 @@
       <image:caption>An operational setup highlighting CodeWP, an AI-powered coding tool for WordPress developers, featuring live code generation, debugging, and deployment options.</image:caption>
     </image:image>
   </url>
-  <url>
+    <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/cody-by-sourcegraph/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Cody by Sourcegraph logo</image:title>
-      <image:caption>Cody by Sourcegraph logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/cody-by-sourcegraph-featured.webp</image:loc>
+      <image:title>Cody by Sourcegraph Codebase-Aware Assistant Interface</image:title>
+      <image:caption>A promotional visualization of Cody by Sourcegraph, displaying codebase map features, automated citations, edit previews, and repository notes for AI-assisted development.</image:caption>
     </image:image>
   </url>
   <url>
