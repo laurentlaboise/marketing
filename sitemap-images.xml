@@ -749,12 +749,12 @@
       <image:caption>Firebase logo</image:caption>
     </image:image>
   </url>
-  <url>
+    <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/fireflies-ai/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Fireflies.ai logo</image:title>
-      <image:caption>Fireflies.ai logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/fireflies-ai-featured.webp</image:loc>
+      <image:title>Fireflies.ai Meeting Notes Assistant Dashboard</image:title>
+      <image:caption>An interface overview of Fireflies.ai meeting notes assistant, highlighting AI-generated meeting summaries, action items, and CRM sync features.</image:caption>
     </image:image>
   </url>
     <url>
