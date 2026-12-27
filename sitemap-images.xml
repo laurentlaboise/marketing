@@ -413,12 +413,12 @@
       <image:caption>Chroma logo</image:caption>
     </image:image>
   </url>
-  <url>
+    <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/civitai/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/AIDigitalMarketingthailandlaossoutheastasia-1280.jpg</image:loc>
-      <image:title>Civitai logo</image:title>
-      <image:caption>Civitai logo</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/civitai-featured.webp</image:loc>
+      <image:title>Civitai Open Model Marketplace</image:title>
+      <image:caption>A promotional image showcasing the Civitai open model marketplace, highlighting AI art generation interfaces, LoRA cards, and model listings in a futuristic setup.</image:caption>
     </image:image>
   </url>
   <url>
