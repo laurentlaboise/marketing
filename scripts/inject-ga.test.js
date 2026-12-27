@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * GA4 injector: tool slugs + glossary terms only, official gtag snippet,
- * single measurement ID, idempotency.
+ * GTM injector: tool slugs + glossary terms only, official container snippet,
+ * idempotency.
  */
 const { test, before, after } = require('node:test');
 const assert = require('node:assert/strict');
@@ -17,7 +17,7 @@ const {
   processFile,
   HEAD_START,
 } = require('./inject-ga.js');
-const { MEASUREMENT_ID } = require('../config/ga.config.js');
+const { CONTAINER_ID } = require('../config/ga.config.js');
 
 const PAGE = (opts = {}) => {
   const robots = opts.noindex
@@ -54,7 +54,7 @@ before(() => {
     'en/articles/guide.html': PAGE({ title: 'Article' }),
     'en/resources/glossary/already.html': PAGE({
       title: 'Already',
-      extraHead: headBlock(MEASUREMENT_ID) + '\n',
+      extraHead: headBlock(CONTAINER_ID) + '\n',
     }),
     'en/resources/glossary/secret.html': PAGE({ title: 'Noindex', noindex: true }),
   };
@@ -79,13 +79,13 @@ test('include list covers tool slugs and glossary terms only', () => {
   assert.match(classifyPath('en/articles/guide.html') || '', /not in include/);
 });
 
-test('official snippet is the live gtag.js property, not GTM', () => {
-  const snip = officialSnippet(MEASUREMENT_ID);
-  assert.match(snip, /googletagmanager\.com\/gtag\/js\?id=G-LMRKC1VBBB/);
-  assert.match(snip, /gtag\('config', 'G-LMRKC1VBBB'\)/);
+test('official snippet is the live GTM container, not standalone gtag.js', () => {
+  const snip = officialSnippet(CONTAINER_ID);
+  assert.match(snip, /googletagmanager\.com\/gtm\.js\?id=/);
+  assert.match(snip, /GTM-MHF9BQ5D/);
   assert.match(snip, /analytics_storage: 'denied'/);
   assert.match(snip, /\/js\/google-consent\.js/);
-  assert.doesNotMatch(snip, /GTM-/);
+  assert.doesNotMatch(snip, /gtag\/js\?id=G-/);
   assert.doesNotMatch(snip, /AW-/);
   assert.doesNotMatch(snip, /enable_page_level_ads/);
 });
@@ -96,7 +96,7 @@ test('injects once and stays idempotent', () => {
   assert.equal(first.status, 'INJECTED');
   const html = fs.readFileSync(path.join(tmp, rel), 'utf8');
   assert.equal(hasGa(html), true);
-  assert.equal((html.match(/G-LMRKC1VBBB/g) || []).length, 2);
+  assert.equal((html.match(/GTM-MHF9BQ5D/g) || []).length, 1);
   assert.ok(html.includes(HEAD_START));
   const second = processFile(rel, { root: tmp, dryRun: false, strip: false });
   assert.equal(second.status, 'SKIPPED: already injected (idempotent)');

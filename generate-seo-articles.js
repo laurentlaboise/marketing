@@ -563,7 +563,7 @@ function generateArticleHTML(article) {
     <link rel="alternate" hreflang="en" href="${canonicalUrl}">
     <link rel="alternate" hreflang="x-default" href="${canonicalUrl}">
 
-    <!-- Google tag (gtag.js) + Consent Mode v2 -->
+    <!-- Google Tag Manager + Consent Mode v2 -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
@@ -579,11 +579,12 @@ function generateArticleHTML(article) {
       gtag('set', 'ads_data_redaction', true);
       gtag('set', 'url_passthrough', true);
     </script>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-LMRKC1VBBB"></script>
-    <script>
-      gtag('js', new Date());
-      gtag('config', 'G-LMRKC1VBBB');
-    </script>
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-MHF9BQ5D');</script>
+    <!-- GA4 G-LMRKC1VBBB -->
     <script src="/js/google-consent.js" defer></script>
 
     <!-- Open Graph / Facebook / LinkedIn / WhatsApp / Pinterest / Slack / Discord -->
@@ -974,6 +975,10 @@ ${JSON.stringify(faqSchema, null, 2)}
     </style>
 </head>
 <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MHF9BQ5D"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
     <div class="container">
         <a href="../resources/articles/" class="back-link">
             <i class="fas fa-arrow-left"></i> Back to All Articles

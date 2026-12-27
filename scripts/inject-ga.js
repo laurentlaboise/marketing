@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 /**
- * GA4 (gtag.js) injection for AI-tool slug pages and glossary TERM pages.
+ * Google Tag Manager injection for AI-tool slug pages and glossary TERM pages.
  *
- * The marketing layout and article baker already emit G-LMRKC1VBBB. Tool and
+ * The marketing layout and article baker already emit GTM-MHF9BQ5D. Tool and
  * glossary generators historically omitted that block. This script backfills
  * existing HTML and is safe to re-run after every publish (`npm run inject:ga`).
  *
  * Idempotent, marker-based, string-anchored — never re-serializes the DOM.
- * Does not invent a GTM container. Does not add Google Ads AW- tags.
+ * Does not add Google Ads AW- tags.
  *
  * Usage:
  *   node scripts/inject-ga.js --dry-run          # classify + report, write nothing
@@ -39,6 +39,7 @@ for (let i = 0; i < argv.length; i++) {
 const CONFIG = require(path.join(DEFAULT_ROOT, 'config', 'ga.config.js'));
 const {
   MEASUREMENT_ID,
+  CONTAINER_ID,
   GA_ENABLED,
   INCLUDE_PATTERNS,
   EXCLUDE_PATTERNS,
@@ -49,10 +50,10 @@ const HEAD_START = '<!-- wts-ga:head:start -->';
 const HEAD_END = '<!-- wts-ga:head:end -->';
 const SNIPPET_PATH = path.join(DEFAULT_ROOT, 'partials', 'gtag.html');
 
-function officialSnippet(measurementId) {
+function officialSnippet(containerId) {
   const raw = fs.readFileSync(SNIPPET_PATH, 'utf8').trim();
-  if (measurementId === 'G-LMRKC1VBBB') return raw;
-  return raw.replace(/G-LMRKC1VBBB/g, measurementId);
+  if (!containerId || containerId === 'GTM-MHF9BQ5D') return raw;
+  return raw.replace(/GTM-MHF9BQ5D/g, containerId);
 }
 
 function headBlock(measurementId) {
@@ -80,6 +81,8 @@ function is404Page(rel, html) {
 
 function hasGa(html) {
   if (html.includes(HEAD_START)) return true;
+  if (html.includes(CONTAINER_ID)) return true;
+  if (/googletagmanager\.com\/gtm\.js\?id=GTM-/i.test(html)) return true;
   if (/googletagmanager\.com\/gtag\/js\?id=G-/i.test(html)) return true;
   if (/gtag\(\s*['"]config['"]\s*,\s*['"]G-/i.test(html)) return true;
   if (html.includes(MEASUREMENT_ID)) return true;
@@ -119,7 +122,7 @@ function discover(root) {
 
 function processFile(rel, opts) {
   const root = (opts && opts.root) || ROOT;
-  const measurementId = (opts && opts.measurementId) || MEASUREMENT_ID;
+  const measurementId = (opts && opts.measurementId) || CONTAINER_ID;
   const dryRun = opts && opts.dryRun !== undefined ? opts.dryRun : DRY_RUN;
   const strip = opts && opts.strip !== undefined ? opts.strip : STRIP;
   const abs = path.join(root, rel);
@@ -189,7 +192,7 @@ function main() {
   }
 
   const mode = STRIP ? 'STRIP' : DRY_RUN ? 'DRY RUN' : 'INJECT';
-  console.log(`\n=== GA4 injection report (${mode}) — ${MEASUREMENT_ID} ===\n`);
+  console.log(`\n=== GTM injection report (${mode}) — ${CONTAINER_ID} ===\n`);
 
   if (VERBOSE) {
     for (const r of results) {
@@ -244,4 +247,5 @@ module.exports = {
   discover,
   processFile,
   main,
+  CONTAINER_ID,
 };

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { upgradeHtml, MARKER_START } = require('./inject-google-tags.js');
+const { upgradeHtml, MARKER_START, CONTAINER_ID } = require('./inject-google-tags.js');
 
 const PAGE = `<!DOCTYPE html>
 <html lang="en">
@@ -30,21 +30,25 @@ const MISSING = `<!DOCTYPE html>
 </html>
 `;
 
-test('adds Consent Mode defaults before the existing Google tag', () => {
+test('replaces standalone gtag.js with GTM and keeps Consent Mode defaults first', () => {
   const result = upgradeHtml(PAGE);
   assert.equal(result.changed, true);
   assert.match(result.html, /wts-consent:start/);
   assert.match(result.html, /analytics_storage: 'denied'/);
   assert.match(result.html, /ad_user_data: 'denied'/);
   assert.match(result.html, /\/js\/google-consent\.js/);
-  assert.ok(result.html.indexOf(MARKER_START) < result.html.indexOf('G-LMRKC1VBBB'));
-  assert.match(result.html, /gtag\('config', 'G-LMRKC1VBBB'\)/);
+  assert.ok(result.html.indexOf(MARKER_START) < result.html.indexOf(CONTAINER_ID));
+  assert.match(result.html, /googletagmanager\.com\/gtm\.js\?id=/);
+  assert.match(result.html, new RegExp(CONTAINER_ID));
+  assert.match(result.html, /googletagmanager\.com\/ns\.html\?id=GTM-MHF9BQ5D/);
+  assert.doesNotMatch(result.html, /gtag\/js\?id=G-LMRKC1VBBB/);
+  assert.doesNotMatch(result.html, /gtag\('config', 'G-LMRKC1VBBB'\)/);
 });
 
-test('adds the live Google tag to public pages that are missing it', () => {
+test('adds the live GTM container to public pages that are missing it', () => {
   const result = upgradeHtml(MISSING);
   assert.equal(result.reason, 'added-tag');
-  assert.match(result.html, /G-LMRKC1VBBB/);
+  assert.match(result.html, /GTM-MHF9BQ5D/);
   assert.match(result.html, /analytics_storage: 'denied'/);
   assert.match(result.html, /\/js\/google-consent\.js/);
 });
@@ -55,6 +59,7 @@ test('is idempotent', () => {
   assert.equal(second.changed, false);
   assert.equal((second.html.match(/wts-consent:start/g) || []).length, 1);
   assert.equal((second.html.match(/google-consent\.js/g) || []).length, 1);
+  assert.equal((second.html.match(/GTM-MHF9BQ5D/g) || []).length, 2);
 });
 
 test('leaves fragments without a head unchanged', () => {

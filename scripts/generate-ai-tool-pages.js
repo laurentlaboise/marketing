@@ -453,6 +453,9 @@ function renderPage(tool, related) {
   </style>
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MHF9BQ5D" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
   <main class="wrap">
     <nav class="crumb" aria-label="Breadcrumb">
       <a href="/en/">Home</a> ·
