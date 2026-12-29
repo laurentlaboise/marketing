@@ -437,12 +437,12 @@
       <image:caption>Civitai open model marketplace promotional image with AI art generation tools</image:caption>
     </image:image>
   </url>
-  <url>
+    <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/claude/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/og/claude-featured.webp</image:loc>
-      <image:title>Claude</image:title>
-      <image:caption>Claude</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/ai-tools-claude.webp</image:loc>
+      <image:title>Claude featured image</image:title>
+      <image:caption>Editorial featured image for the Claude AI tool review</image:caption>
     </image:image>
   </url>
   <url>
