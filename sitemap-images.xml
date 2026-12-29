@@ -1421,12 +1421,12 @@
       <image:caption>Open WebUI logo</image:caption>
     </image:image>
   </url>
-  <url>
+    <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/openai-platform/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/og/openai-platform-featured.webp</image:loc>
-      <image:title>OpenAI Platform</image:title>
-      <image:caption>OpenAI Platform</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/ai-tools-openai-platform.webp</image:loc>
+      <image:title>OpenAI Platform Developer Workbench</image:title>
+      <image:caption>An image illustrating the OpenAI Platform model API workbench, showing code, audio inputs, generated images, and AI assistant traces.</image:caption>
     </image:image>
   </url>
   <url>
