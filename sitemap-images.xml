@@ -413,12 +413,12 @@
       <image:caption>ChatGLM logo</image:caption>
     </image:image>
   </url>
-  <url>
+    <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/chatgpt/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/og/chatgpt-featured.webp</image:loc>
-      <image:title>ChatGPT</image:title>
-      <image:caption>ChatGPT</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/ai-tools-chatgpt.webp</image:loc>
+      <image:title>ChatGPT featured image</image:title>
+      <image:caption>Editorial featured image for the ChatGPT AI tool review</image:caption>
     </image:image>
   </url>
   <url>
