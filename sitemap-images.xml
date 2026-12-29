@@ -1301,12 +1301,12 @@
       <image:caption>Microsoft Copilot</image:caption>
     </image:image>
   </url>
-  <url>
+    <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/midjourney/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/og/midjourney-featured.webp</image:loc>
-      <image:title>Midjourney</image:title>
-      <image:caption>Midjourney</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/ai-tools-midjourney.webp</image:loc>
+      <image:title>Midjourney featured image</image:title>
+      <image:caption>Editorial featured image for the Midjourney AI tool review</image:caption>
     </image:image>
   </url>
   <url>
