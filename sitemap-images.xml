@@ -917,12 +917,12 @@
       <image:caption>Grok</image:caption>
     </image:image>
   </url>
-  <url>
+    <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/groq/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/og/groq-featured.webp</image:loc>
+      <image:loc>https://wordsthatsells.com/images/og/ai-tools-groq.webp</image:loc>
       <image:title>Groq Fast Inference Engine</image:title>
-      <image:caption>Groq inference engine chip visualizing fast AI token processing and deployment</image:caption>
+      <image:caption>An illustration representing the Groq AI inference engine processing code and generating responses quickly for deployed applications.</image:caption>
     </image:image>
   </url>
   <url>
