@@ -1653,12 +1653,12 @@
       <image:caption>ResearchRabbit</image:caption>
     </image:image>
   </url>
-  <url>
+    <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/runway/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/og/runway-featured.webp</image:loc>
-      <image:title>Runway</image:title>
-      <image:caption>Runway</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/ai-tools-runway.webp</image:loc>
+      <image:title>Runway featured image</image:title>
+      <image:caption>Editorial featured image for the Runway AI tool review</image:caption>
     </image:image>
   </url>
   <url>
