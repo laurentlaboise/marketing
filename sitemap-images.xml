@@ -229,12 +229,12 @@
       <image:caption>Amplitude AI behavior analytics interface preview showing golden funnel data visualizations</image:caption>
     </image:image>
   </url>
-  <url>
+    <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/anthropic-api/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/og/anthropic-api-featured.webp</image:loc>
+      <image:loc>https://wordsthatsells.com/images/og/ai-tools-anthropic-api.webp</image:loc>
       <image:title>Anthropic API Developer Integration</image:title>
-      <image:caption>Developer using the Anthropic Claude API to process prompts and generate structured outputs.</image:caption>
+      <image:caption>An illustration showing a developer interacting with the Anthropic Claude API, demonstrating how system prompts, documents, and tool schemas flow into an AI brain to produce structured answers, summaries, and integration traces.</image:caption>
     </image:image>
   </url>
   <url>
