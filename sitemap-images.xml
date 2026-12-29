@@ -869,12 +869,12 @@
       <image:caption>Gemma logo</image:caption>
     </image:image>
   </url>
-  <url>
+    <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/github-copilot/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/og/github-copilot-featured.webp</image:loc>
-      <image:title>GitHub Copilot</image:title>
-      <image:caption>GitHub Copilot</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/ai-tools-github-copilot.webp</image:loc>
+      <image:title>Github Copilot featured image</image:title>
+      <image:caption>Editorial featured image for the Github Copilot AI tool review</image:caption>
     </image:image>
   </url>
   <url>
