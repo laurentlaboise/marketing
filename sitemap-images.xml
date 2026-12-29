@@ -789,12 +789,12 @@
       <image:caption>Fliki</image:caption>
     </image:image>
   </url>
-  <url>
+    <url>
     <loc>https://wordsthatsells.com/en/resources/ai-tools/flux/</loc>
     <image:image>
-      <image:loc>https://wordsthatsells.com/images/og/flux-featured.webp</image:loc>
-      <image:title>Flux</image:title>
-      <image:caption>Flux</image:caption>
+      <image:loc>https://wordsthatsells.com/images/og/ai-tools-flux.webp</image:loc>
+      <image:title>Flux Open Image Model Conceptualization</image:title>
+      <image:caption>An artistic illustration depicting a person interacting with an AI model that transforms text prompts and inputs into vivid visual imagery via futuristic holographic projections.</image:caption>
     </image:image>
   </url>
   <url>
